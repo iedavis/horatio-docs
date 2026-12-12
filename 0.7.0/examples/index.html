@@ -221,18 +221,43 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="operations/network-flow.html">Network flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/lot-sizing.html">Production planning and lot sizing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/facility-location.html">Facility location</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/workforce.html">Workforce scheduling, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/bin-packing.html">Bin packing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/travelling-salesman.html">The travelling salesman</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="conic/index.html">Conic and nonlinear</a><input aria-label="Toggle navigation of Conic and nonlinear" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="conic/depot-location.html">The best site for a depot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/maximum-entropy.html">Maximum entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/logistic-regression.html">Logistic regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/correlation-matrix.html">The nearest correlation matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="working/re-solve.html">Changing a model and solving again</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/parameters.html">Parameters and settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/warm-start.html">Starting from a known answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/sensitivity.html">Duals and sensitivity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="working/infeasible.html">Finding out why a model has no solution</a></li>
 <li class="toctree-l3"><a class="reference internal" href="working/column-generation.html">Column generation: cutting stock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/callbacks.html">Watching and stopping a search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/repeatable.html">Limits and repeatable runs</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="files/read-and-solve.html">Reading and solving problem files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files/write-model.html">Writing a model to a file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="puzzles/sudoku.html">Sudoku</a></li>
+<li class="toctree-l3"><a class="reference internal" href="puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
@@ -382,6 +407,14 @@ where there is much of it.</p>
 </tr>
 </thead>
 <tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="operations/network-flow.html"><span class="std std-doc">Network flow</span></a></p></td>
+<td><p>LP</p></td>
+<td><p>an incidence matrix, whole-number answers from a linear program, prices at the nodes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="operations/lot-sizing.html"><span class="std std-doc">Production planning and lot sizing</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>stock carried between periods, setup binaries, comparing with a simple policy</p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="operations/facility-location.html"><span class="std std-doc">Facility location</span></a></p></td>
 <td><p>MILP</p></td>
 <td><p>a two-index block of variables, on/off links, a callback that follows the search</p></td>
@@ -389,6 +422,57 @@ where there is much of it.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="operations/workforce.html"><span class="std std-doc">Workforce scheduling, step by step</span></a></p></td>
 <td><p>MILP</p></td>
 <td><p>building a model in stages, adding constraints and variables, seeing the price of each rule</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="operations/unit-commitment.html"><span class="std std-doc">Unit commitment</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>on/off and start-up variables, ramp limits, reserve</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="operations/bin-packing.html"><span class="std std-doc">Bin packing</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>assignment binaries, breaking symmetry, a lower bound that confirms the answer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="operations/travelling-salesman.html"><span class="std std-doc">The travelling salesman</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>adding constraints between solves, a model with far too many rules to write out</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="conic-and-nonlinear">
+<h2>Conic and nonlinear<a class="headerlink" href="#conic-and-nonlinear" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/depot-location.html"><span class="std std-doc">The best site for a depot</span></a></p></td>
+<td><p>SOCP</p></td>
+<td><p>one second-order cone per customer, the dual of a cone</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/maximum-entropy.html"><span class="std std-doc">Maximum entropy</span></a></p></td>
+<td><p>Exponential cone</p></td>
+<td><p>entr, constraints on probabilities, duals</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/power-cones.html"><span class="std std-doc">Fitting with other powers</span></a></p></td>
+<td><p>Power cone, LP, QP</p></td>
+<td><p>pow, abs, sum_squares</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/logistic-regression.html"><span class="std std-doc">Logistic regression</span></a></p></td>
+<td><p>Convex (exponential cones), mixed-integer</p></td>
+<td><p>exp cones, a penalty, binary switches on a convex nonlinear model</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/correlation-matrix.html"><span class="std std-doc">The nearest correlation matrix</span></a></p></td>
+<td><p>Semidefinite</p></td>
+<td><p>add_psd, a matrix variable, fixing entries</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/smooth-nonlinear.html"><span class="std std-doc">Smooth nonlinear problems through cvxpy</span></a></p></td>
+<td><p>Smooth nonlinear (NLP)</p></td>
+<td><p>cvxpy’s nlp=True, starting points, local optima, nlfunc</p></td>
 </tr>
 </tbody>
 </table>
@@ -409,13 +493,56 @@ where there is much of it.</p>
 <td><p>LP</p></td>
 <td><p>set_constraint_bounds, set_coeffs, set_objective_coeffs, Column, re-using a basis</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="working/infeasible.html"><span class="std std-doc">Finding out why a model has no solution</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="working/parameters.html"><span class="std std-doc">Parameters and settings</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>add_param, settings on the model and per solve, stopping at a gap or a node count</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="working/warm-start.html"><span class="std std-doc">Starting from a known answer</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>set_start, start_used, start= for one solve, as_start</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="working/sensitivity.html"><span class="std std-doc">Duals and sensitivity</span></a></p></td>
+<td><p>LP</p></td>
+<td><p>dual, slack, reduced_cost</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="working/infeasible.html"><span class="std std-doc">Finding out why a model has no solution</span></a></p></td>
 <td><p>LP</p></td>
 <td><p>status, farkas_dual, elastic variables</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="working/column-generation.html"><span class="std std-doc">Column generation: cutting stock</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="working/column-generation.html"><span class="std std-doc">Column generation: cutting stock</span></a></p></td>
 <td><p>LP and MILP</p></td>
 <td><p>Column, add_var with a column, duals as prices, a small integer model for pricing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="working/callbacks.html"><span class="std std-doc">Watching and stopping a search</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>callback events, stopping, the status and gap of a stopped solve</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="working/repeatable.html"><span class="std std-doc">Limits and repeatable runs</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>work_limit, work, repeatable, time_limit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="files">
+<h2>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="files/read-and-solve.html"><span class="std std-doc">Reading and solving problem files</span></a></p></td>
+<td><p>LP, MILP, convex nonlinear</p></td>
+<td><p>horatio.read, Model.read, gzipped files</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="files/write-model.html"><span class="std std-doc">Writing a model to a file</span></a></p></td>
+<td><p>MIQP, conic</p></td>
+<td><p>Model.write, reading it back</p></td>
 </tr>
 </tbody>
 </table>
@@ -435,6 +562,10 @@ where there is much of it.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="puzzles/sudoku.html"><span class="std std-doc">Sudoku</span></a></p></td>
 <td><p>MILP (feasibility)</p></td>
 <td><p>a large block of binaries, rules as matrix rows, drawing the answer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="puzzles/n-queens.html"><span class="std std-doc">N queens</span></a></p></td>
+<td><p>MILP (feasibility)</p></td>
+<td><p>constraints over rows, columns and diagonals, excluding an answer to find another</p></td>
 </tr>
 </tbody>
 </table>
@@ -502,7 +633,9 @@ where there is much of it.</p>
 <li><a class="reference internal" href="#getting-started">Getting started</a></li>
 <li><a class="reference internal" href="#portfolio-and-finance">Portfolio and finance</a></li>
 <li><a class="reference internal" href="#planning-and-operations">Planning and operations</a></li>
+<li><a class="reference internal" href="#conic-and-nonlinear">Conic and nonlinear</a></li>
 <li><a class="reference internal" href="#working-with-a-model">Working with a model</a></li>
+<li><a class="reference internal" href="#files">Files</a></li>
 <li><a class="reference internal" href="#puzzles">Puzzles</a></li>
 </ul>
 </li>
