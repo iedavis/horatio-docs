@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 --><title>Index - Horatio 0.7.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 --><title>Index - Horatio 0.7.6</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -194,6 +194,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user-guide.html">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html#parameters">Parameters</a></li>
@@ -253,13 +254,24 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
@@ -316,6 +328,10 @@
           <li><a href="reference/modelling.html#horatio.nlfunc.abs">(in module horatio.nlfunc)</a>
 </li>
         </ul></li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.acos">acos() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.acosh">acosh() (in module horatio.nlfunc)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.Column.add">add() (horatio.Column method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_constr">add_constr() (horatio.Model method)</a>
@@ -328,10 +344,10 @@
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_param">add_param() (horatio.Model method)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.Model.add_perspective">add_perspective() (horatio.Model method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.Model.add_psd">add_psd() (horatio.Model method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_psd_constraint">add_psd_constraint() (horatio.Model method)</a>
@@ -345,6 +361,14 @@
         <li><a href="reference/modelling.html#horatio.Model.add_vars">add_vars() (horatio.Model method)</a>
 </li>
         <li><a href="reference/cvxpy.html#horatio.Horatio.apply">apply() (horatio.Horatio method)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.asin">asin() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.asinh">asinh() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.atan">atan() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.atanh">atanh() (in module horatio.nlfunc)</a>
 </li>
     </ul></td>
   </tr></table>
@@ -395,6 +419,8 @@
 </li>
         </ul></li>
         <li><a href="reference/modelling.html#horatio.nlfunc.cos">cos() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.cosh">cosh() (in module horatio.nlfunc)</a>
 </li>
     </ul></td>
   </tr></table>
@@ -537,6 +563,8 @@
           <li><a href="reference/modelling.html#horatio.Var.lb">(horatio.Var attribute)</a>
 </li>
         </ul></li>
+        <li><a href="reference/files.html#horatio.LocalProblem">LocalProblem (class in horatio)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.log">log() (in module horatio)</a>
 
         <ul>
@@ -740,10 +768,10 @@
           <li><a href="reference/files.html#horatio.read">(in module horatio)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/errors.html#horatio.ReadError">ReadError</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/cvxpy.html#horatio.register">register() (in module horatio)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.remove">remove() (horatio.Model method)</a>
@@ -751,6 +779,8 @@
         <li><a href="reference/modelling.html#horatio.Model.replace_constraint">replace_constraint() (horatio.Model method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.reset">reset() (horatio.Model method)</a>
+</li>
+        <li><a href="reference/files.html#horatio.LocalProblem.route">route (horatio.LocalProblem attribute)</a>
 </li>
     </ul></td>
   </tr></table>
@@ -792,6 +822,8 @@
         </ul></li>
         <li><a href="reference/modelling.html#horatio.nlfunc.sin">sin() (in module horatio.nlfunc)</a>
 </li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.sinh">sinh() (in module horatio.nlfunc)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.ConeConstraint.size">size (horatio.ConeConstraint attribute)</a>
 
         <ul>
@@ -813,6 +845,8 @@
         <li><a href="reference/files.html#horatio.FileProblem.solve">solve() (horatio.FileProblem method)</a>
 
         <ul>
+          <li><a href="reference/files.html#horatio.LocalProblem.solve">(horatio.LocalProblem method)</a>
+</li>
           <li><a href="reference/modelling.html#horatio.Model.solve">(horatio.Model method)</a>
 </li>
         </ul></li>
@@ -849,6 +883,8 @@
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.nlfunc.tan">tan() (in module horatio.nlfunc)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.nlfunc.tanh">tanh() (in module horatio.nlfunc)</a>
 </li>
         <li><a href="reference/solving.html#horatio.Status.TIME_LIMIT">TIME_LIMIT (horatio.Status attribute)</a>
 </li>
@@ -985,7 +1021,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="_static/documentation_options.js?v=c3eff232"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

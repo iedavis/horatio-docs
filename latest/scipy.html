@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Settings" href="settings.html"><link rel="prev" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Settings" href="settings.html"><link rel="prev" title="Horatio from Pyomo, AMPL and JuMP" href="modelling-tools.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>SciPy-style linprog and milp - Horatio 0.7.0</title>
+        <title>SciPy-style linprog and milp - Horatio 0.7.6</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user-guide.html">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html#parameters">Parameters</a></li>
@@ -255,13 +256,24 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
@@ -351,14 +363,14 @@ SciPy’s do and are ignored.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="files.html">
+          <a class="prev-page" href="modelling-tools.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</div>
+                <div class="title">Horatio from Pyomo, AMPL and JuMP</div>
                 
               </div>
             </a>
@@ -385,7 +397,7 @@ SciPy’s do and are ignored.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="_static/documentation_options.js?v=c3eff232"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

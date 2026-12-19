@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Examples" href="examples/index.html"><link rel="prev" title="SciPy-style linprog and milp" href="scipy.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Settings - Horatio 0.7.0</title>
+        <title>Settings - Horatio 0.7.6</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="user-guide.html">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#parameters">Parameters</a></li>
@@ -255,13 +256,24 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
@@ -349,7 +361,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iteration_limit</span></code></p></td>
 <td><p>int</p></td>
 <td><p>inf</p></td>
-<td><p>Simplex iterations a continuous LP solve may take (default inf). Also accepted as <code class="docutils literal notranslate"><span class="pre">lp_max_iter</span></code>.</p></td>
+<td><p>Simplex iterations a continuous LP solve may take (default inf).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_iter_limit</span></code></p></td>
 <td><p>int | None</p></td>
@@ -359,42 +371,42 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">best_obj_stop</span></code></p></td>
 <td><p>float</p></td>
 <td><p>-inf</p></td>
-<td><p>Stop once a solution at least this good is found (default: never). The status is then ObjectiveTarget. Also accepted as <code class="docutils literal notranslate"><span class="pre">objective_target</span></code>.</p></td>
+<td><p>Stop once a solution at least this good is found (default: never). The status is then ObjectiveTarget.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mip_gap</span></code></p></td>
 <td><p>float</p></td>
 <td><p>1e-4</p></td>
-<td><p>Stop when the best solution is within this fraction of the bound (default 1e-4). Also accepted as <code class="docutils literal notranslate"><span class="pre">rel_gap</span></code>.</p></td>
+<td><p>Stop when the best solution is within this fraction of the bound (default 1e-4).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mip_gap_abs</span></code></p></td>
 <td><p>float</p></td>
 <td><p>1e-9</p></td>
-<td><p>Stop when the best solution is within this amount of the bound (default 1e-9). Also accepted as <code class="docutils literal notranslate"><span class="pre">abs_gap</span></code>.</p></td>
+<td><p>Stop when the best solution is within this amount of the bound (default 1e-9).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">feasibility_tol</span></code></p></td>
 <td><p>float</p></td>
 <td><p>1e-6</p></td>
-<td><p>How far a linear constraint may be violated (default 1e-6). Also accepted as <code class="docutils literal notranslate"><span class="pre">feas_tol</span></code>.</p></td>
+<td><p>How far a linear constraint may be violated (default 1e-6).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int_feas_tol</span></code></p></td>
 <td><p>float</p></td>
 <td><p>1e-6</p></td>
-<td><p>How far from a whole number an integer variable’s value may be (default 1e-6). Also accepted as <code class="docutils literal notranslate"><span class="pre">int_tol</span></code>.</p></td>
+<td><p>How far from a whole number an integer variable’s value may be (default 1e-6).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_conv_tol</span></code></p></td>
 <td><p>float | None</p></td>
 <td><p>None</p></td>
-<td><p>Interior point, continuous solves: relative gap to stop at (None: the engine’s default, 1e-8). Also accepted as <code class="docutils literal notranslate"><span class="pre">tol_gap_rel</span></code>.</p></td>
+<td><p>Interior point, continuous solves: relative gap to stop at (None: the engine’s default, 1e-8).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bar_conv_tol_abs</span></code></p></td>
 <td><p>float | None</p></td>
 <td><p>None</p></td>
-<td><p>Interior point, continuous solves: absolute gap to stop at (None: the engine’s default, 1e-8). Also accepted as <code class="docutils literal notranslate"><span class="pre">tol_gap_abs</span></code>.</p></td>
+<td><p>Interior point, continuous solves: absolute gap to stop at (None: the engine’s default, 1e-8).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_feas_tol</span></code></p></td>
 <td><p>float | None</p></td>
 <td><p>None</p></td>
-<td><p>Interior point, continuous solves: primal and dual feasibility tolerance (None: the engine’s default, 1e-8). Also accepted as <code class="docutils literal notranslate"><span class="pre">tol_feas</span></code>.</p></td>
+<td><p>Interior point, continuous solves: primal and dual feasibility tolerance (None: the engine’s default, 1e-8).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threads</span></code></p></td>
 <td><p>int</p></td>
@@ -404,7 +416,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_threads</span></code></p></td>
 <td><p>int</p></td>
 <td><p>0</p></td>
-<td><p>Threads for large interior-point systems (0, the default: one per core). The answer is the same on any number. Also accepted as <code class="docutils literal notranslate"><span class="pre">ipm_threads</span></code>.</p></td>
+<td><p>Threads for large interior-point systems (0, the default: one per core). The answer is the same on any number.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
 <td><p>int</p></td>
@@ -513,6 +525,26 @@
 <td><p>2</p></td>
 <td><p>Work allowed for root probing (default 2).</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>Find interchangeable column blocks (copies of one structure whose binaries form a packing or partitioning matrix) before the search and keep only the answers with the blocks in lexicographic order, by fixing matrix entries to 0 (default True). The optimal value is unchanged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry_work</span></code></p></td>
+<td><p>float</p></td>
+<td><p>0.05</p></td>
+<td><p>Work allowed for finding interchangeable blocks; past it the model is left as it is (default 0.05).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry_order</span></code></p></td>
+<td><p>‘weight’ | ‘given’</p></td>
+<td><p>“weight”</p></td>
+<td><p>How the matrix rows of interchangeable blocks are ranked for the order: ‘weight’ (default), by the largest coefficient of the row’s entry in its block’s own rows, or ‘given’, in the order of the columns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry_chains</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>With symmetry: recognise and keep a chain of ordering rows y[b] &gt;= y[b+1] over one integer column per block where every matrix entry at 1 forces its block’s column to its upper bound (default True).</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
@@ -573,165 +605,195 @@
 <td><p>100</p></td>
 <td><p>CMIR cuts kept per round (default 100).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_oa_rounds</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cover</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>Lifted cover cuts from rows on binary variables with unequal coefficients (default True).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cover_rounds</span></code></p></td>
+<td><p>int</p></td>
+<td><p>15</p></td>
+<td><p>Cover-cut rounds at the root (default 15).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_cover_per_round</span></code></p></td>
+<td><p>int</p></td>
+<td><p>100</p></td>
+<td><p>Cover cuts kept per round (default 100).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_oa_rounds</span></code></p></td>
 <td><p>int</p></td>
 <td><p>3</p></td>
 <td><p>Outer-approximation rounds at fractional nodes (default 3).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adaptive_node_oa</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adaptive_node_oa</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>At fractional nodes, separate only when a tighter approximation could prune the node (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_node_oa_cuts</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_node_oa_cuts</span></code></p></td>
 <td><p>int</p></td>
 <td><p>20</p></td>
 <td><p>Most violated outer-approximation cuts kept per round at fractional nodes (default 20).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_oa_cuts_per_group</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_oa_cuts_per_group</span></code></p></td>
 <td><p>int</p></td>
 <td><p>10</p></td>
 <td><p>At fractional nodes, outer-approximation cuts per round at most this many times the number of cones and convex terms (with max_node_oa_cuts the smaller limit); 0 for no such limit (default 10).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rot_companion_cuts</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rot_companion_cuts</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>With each outer-approximation cut on a breached rotated cone, a second tangent along another ray, outside the root’s cut loop and not on cones whose head is in the objective (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">small_root_max_ints</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">small_root_max_ints</span></code></p></td>
 <td><p>int</p></td>
 <td><p>100</p></td>
-<td><p>With at most this many integer variables still free at the root, the search runs without RINS sub-searches and dives only until it has a first solution (overriding rins and dive_freq there); 0 for never (default 100).</p></td>
+<td><p>With at most this many integer variables still free at the root, and no node limit of 500 or fewer, the search runs without RINS sub-searches and dives only until it has a first solution (overriding rins and dive_freq there); 0 for never (default 100).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_oa_rounds_integral</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_oa_rounds_integral</span></code></p></td>
 <td><p>int</p></td>
 <td><p>100</p></td>
 <td><p>Outer-approximation rounds allowed at integral nodes (default 100).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">integral_cut_rounds</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">integral_cut_rounds</span></code></p></td>
 <td><p>int</p></td>
 <td><p>2</p></td>
 <td><p>Separation rounds at an integral node point before it is polished (default 2).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">purge_root_cuts</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">purge_root_cuts</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Remove cuts that are slack at the end of the root (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cut_age</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cut_age</span></code></p></td>
 <td><p>int</p></td>
 <td><p>100</p></td>
 <td><p>Remove cuts slack for this many node solves; 0 is never (default 100).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_lp_rows</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_lp_rows</span></code></p></td>
 <td><p>int</p></td>
 <td><p>40000</p></td>
 <td><p>Stop adding cuts at fractional nodes once the LP has this many rows (default 40000).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path_rows</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path_rows</span></code></p></td>
 <td><p>‘auto’ | ‘on’ | ‘off’</p></td>
 <td><p>“auto”</p></td>
-<td><p>Node LPs hold only the cuts their own path kept: ‘auto’ (default), ‘on’ or ‘off’.</p></td>
+<td><p>Node LPs hold only the cuts their own path kept: ‘auto’ (default), ‘on’ or ‘off’. With ‘auto’ and a convex term in the objective, they come on after 1,000 nodes on one thread with LP node relaxations unless a node limit of 3,000 or less is set.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strong_branching</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strong_branching</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Strong branching (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reliability</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reliability</span></code></p></td>
 <td><p>int</p></td>
 <td><p>1</p></td>
 <td><p>Observations per side before pseudo-costs replace strong branching (default 1).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sb_max_candidates</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sb_max_candidates</span></code></p></td>
 <td><p>int</p></td>
 <td><p>20</p></td>
 <td><p>Candidates strong branching evaluates (default 20).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sb_lookahead</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sb_lookahead</span></code></p></td>
 <td><p>int</p></td>
 <td><p>6</p></td>
 <td><p>Candidates without improvement before strong branching stops (default 6).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sb_iter_limit</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sb_iter_limit</span></code></p></td>
 <td><p>int</p></td>
 <td><p>60</p></td>
 <td><p>Simplex iterations per strong-branching child (default 60).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_plunge_depth</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_plunge_depth</span></code></p></td>
 <td><p>int</p></td>
 <td><p>64</p></td>
 <td><p>Deepest plunge before the search jumps to the best node (default 64).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plunge_gap</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plunge_gap</span></code></p></td>
 <td><p>float</p></td>
 <td><p>0.25</p></td>
 <td><p>Plunge only while the child’s bound is within this fraction of the gap (default 0.25).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_stored_bases</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_stored_bases</span></code></p></td>
 <td><p>int</p></td>
 <td><p>20000</p></td>
 <td><p>Node bases kept for warm starts (default 20000).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restore_basis</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restore_basis</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Re-install a node’s stored basis when switching subtrees (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_relax</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_relax</span></code></p></td>
 <td><p>‘auto’ | ‘lp’ | ‘qp’ | ‘nlp’</p></td>
 <td><p>“auto”</p></td>
 <td><p>Node relaxation: ‘auto’ (default), ‘lp’, ‘qp’ or ‘nlp’.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conic_polish</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conic_polish</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Use the interior point for the root relaxation and polishing (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heuristics</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">heuristics</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Primal heuristics (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">heur_freq</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heur_freq</span></code></p></td>
 <td><p>int</p></td>
 <td><p>20</p></td>
 <td><p>Run node heuristics every this many nodes (default 20).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dive_freq</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dive_freq</span></code></p></td>
 <td><p>int</p></td>
 <td><p>40</p></td>
 <td><p>LP diving every this many nodes; 0 is off (default 40).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>RINS sub-searches (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rens</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rens</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>False</p></td>
 <td><p>RENS sub-search around the root point (default False).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lattice_rounding</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lattice_rounding</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
-<td><p>Rounding onto integer equality rows, such as whole lots that spend a budget exactly (default True).</p></td>
+<td><p>Rounding onto integer equality rows, such as integer multiples of steps that sum exactly to a fixed total (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_freq</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_freq</span></code></p></td>
 <td><p>int</p></td>
 <td><p>200</p></td>
 <td><p>RINS every this many nodes (default 200).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_nodes</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_nodes</span></code></p></td>
 <td><p>int</p></td>
 <td><p>300</p></td>
 <td><p>Nodes a RINS or RENS sub-search may take (default 300).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_work</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_work</span></code></p></td>
 <td><p>float</p></td>
 <td><p>5</p></td>
 <td><p>Work a RINS or RENS sub-search may take (default 5).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nbhd_work</span></code></p></td>
+<td><p>float</p></td>
+<td><p>30</p></td>
+<td><p>Work the root’s neighbourhood sub-search may take on a large cardinality-limited model; 0 is off (default 30).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selector_share</span></code></p></td>
+<td><p>float</p></td>
+<td><p>1</p></td>
+<td><p>Work the sub-searches over small groups of integers that switch the same rows may take, as a ratio to the rest of the search’s work; 0 is off (default 1).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_repair</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>Repair a mixed-integer start that gives no answer: its integers are kept but for those in the rules it breaks, and the rest is searched briefly (default True).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">heur_lp_frac</span></code></p></td>
 <td><p>float</p></td>
@@ -763,10 +825,20 @@
 <td><p>True</p></td>
 <td><p>Write a variance over binary-linked variables in perspective form (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">impact_perspectives</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Add the perspective of a power-cost deviation of a variable switched off by a binary (default True).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>Cut a convex cost of a variable that keeps a constant value unless an up or a down binary is on in perspective form about that value (default True).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code></p></td>
+<td><p>int</p></td>
+<td><p>5</p></td>
+<td><p>With square_tangents: the tangents are used only once a fractional node’s relaxation point breaches at least this many of the links they cut; 0 to use them from the start (default 5).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
 <td><p>bool</p></td>
@@ -882,7 +954,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="_static/documentation_options.js?v=c3eff232"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

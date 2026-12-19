@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html"><link rel="prev" title="Getting started with Horatio from cvxpy" href="cvxpy.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Horatio user guide - Horatio 0.7.0</title>
+        <title>Horatio user guide - Horatio 0.7.6</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="settings.html#parameters">Parameters</a></li>
@@ -255,13 +256,24 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
@@ -327,7 +339,7 @@ the cvxpy interface. It needs no external solver library and no licence key.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">horatio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Horatio</span>
 
 <span class="n">prob</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>          <span class="c1"># LP, QP, SOCP, SDP, exponential and power cones; with integers too</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">())</span>                        <span class="c1"># defaults: rel_gap 1e-4, no time limit</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">())</span>                        <span class="c1"># defaults: mip_gap 1e-4, no time limit</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">(),</span> <span class="n">time_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">(),</span> <span class="n">warm_start</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># the variables' current values seed the search</span>
 <span class="n">stats</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">solver_stats</span><span class="o">.</span><span class="n">extra_stats</span>                <span class="c1"># nodes, bound, gap, cut counts, …</span>
@@ -377,7 +389,7 @@ it off.</p></li>
 <td><p><code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> (the answer found; <code class="docutils literal notranslate"><span class="pre">solver_stats.extra_stats[&quot;status&quot;]</span></code> says <code class="docutils literal notranslate"><span class="pre">SolutionLimit</span></code> or <code class="docutils literal notranslate"><span class="pre">ObjectiveTarget</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td><p>interior point stopped short of its tolerances, answer meets the reduced ones</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> or <code class="docutils literal notranslate"><span class="pre">UNBOUNDED_INACCURATE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> or <code class="docutils literal notranslate"><span class="pre">UNBOUNDED_INACCURATE</span></code> (with an answer, <code class="docutils literal notranslate"><span class="pre">solver_stats.extra_stats[&quot;stats&quot;][&quot;stopped_short&quot;]</span></code> says what stopped it: <code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">TimeLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkLimit</span></code> or <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>numerical failure, with an answer in hand</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code></p></td>
@@ -453,8 +465,9 @@ Rejected: indicator constraints (<code class="docutils literal notranslate"><spa
 <li><p><strong>CBF</strong> (the Conic Benchmark Format, versions 1 to 3): VAR, CON, INT, OBJSENSE, OBJACOORD, OBJBCOORD, ACOORD,
 BCOORD and POWCONES, with the cones F, L+, L-, L=, Q, QR (as a second-order cone), EXP (CBF’s order (t, s, r),
 t ≥ s·exp(r/s), mapped onto <code class="docutils literal notranslate"><span class="pre">(&quot;ep&quot;,</span> <span class="pre">1)</span></code>’s (r, s, t)) and the 3-dimensional power cone with two parameters, and
-the dual cones EXP* and POW* (with POW*CONES), mapped exactly onto the primal ones. Rejected: the semidefinite parts
-(PSDVAR, PSDCON and their coefficients) and power cones of other shapes.</p></li>
+the dual cones EXP* and POW* (with POW*CONES), mapped exactly onto the primal ones, and the semidefinite parts:
+matrix variables (PSDVAR, one variable per entry of the lower triangle) and matrix constraints (PSDCON), with their
+coefficients (OBJFCOORD, FCOORD, HCOORD, DCOORD). Rejected: power cones of other shapes.</p></li>
 </ul>
 <p>A semi-continuous variable (x = 0 or l ≤ x ≤ u, l &gt; 0; MPS’s SC and SI, LP’s semi-continuous section) is read as a
 binary z after the file’s variables with l·z ≤ x ≤ u·z, so <code class="docutils literal notranslate"><span class="pre">num_vars</span></code> counts z while <code class="docutils literal notranslate"><span class="pre">var_names</span></code> and <code class="docutils literal notranslate"><span class="pre">solve</span></code>’s <code class="docutils literal notranslate"><span class="pre">x</span></code>
@@ -471,6 +484,15 @@ constraints, a quadratic objective) or a CBF file (with cones; a quadratic objec
 variable), by the extension, optionally <code class="docutils literal notranslate"><span class="pre">.gz</span></code>; <code class="docutils literal notranslate"><span class="pre">FileProblem.write(path)</span></code> writes a read problem back, and cvxpy’s
 <code class="docutils literal notranslate"><span class="pre">save_file=&quot;model.cbf&quot;</span></code> writes the problem Horatio receives before solving it. What a format cannot hold raises
 ValueError naming it.</p>
+<section id="from-ampl-pyomo-and-jump-the-horatio-command">
+<h3>From AMPL, Pyomo and JuMP (the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command)<a class="headerlink" href="#from-ampl-pyomo-and-jump-the-horatio-command" title="Link to this heading">¶</a></h3>
+<p>Installing Horatio installs a command, <code class="docutils literal notranslate"><span class="pre">horatio</span></code>, that follows the AMPL solver conventions: <code class="docutils literal notranslate"><span class="pre">horatio</span> <span class="pre">stub</span> <span class="pre">-AMPL</span></code>
+solves <code class="docutils literal notranslate"><span class="pre">stub.nl</span></code> and writes <code class="docutils literal notranslate"><span class="pre">stub.sol</span></code>. So <code class="docutils literal notranslate"><span class="pre">SolverFactory(&quot;horatio&quot;)</span></code> in Pyomo and <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">solver</span> <span class="pre">horatio;</span></code> in AMPL
+work once the package is installed, with any Horatio setting passed as an option (<code class="docutils literal notranslate"><span class="pre">opt.options[&quot;time_limit&quot;]</span> <span class="pre">=</span> <span class="pre">60</span></code>).
+Continuous models return duals and reduced costs (Pyomo’s <code class="docutils literal notranslate"><span class="pre">dual</span></code> and <code class="docutils literal notranslate"><span class="pre">rc</span></code> suffixes); SOS sets are taken. What <code class="docutils literal notranslate"><span class="pre">.nl</span></code>
+models Horatio solves, the status codes and the settings route are in
+<a class="reference internal" href="modelling-tools.html"><span class="std std-doc">modelling-tools</span></a>.</p>
+</section>
 </section>
 <section id="building-a-model-in-python-horatio-model">
 <span id="building-a-model-in-python-horatiomodel"></span><h2>Building a model in Python (<code class="docutils literal notranslate"><span class="pre">horatio.Model</span></code>)<a class="headerlink" href="#building-a-model-in-python-horatio-model" title="Link to this heading">¶</a></h2>
@@ -514,6 +536,39 @@ be used in its convex direction (a convex atom <code class="docutils literal not
 <code class="docutils literal notranslate"><span class="pre">m.add_perspective(t,</span> <span class="pre">v,</span> <span class="pre">coef,</span> <span class="pre">z)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.add_univariate(t,</span> <span class="pre">v,</span> <span class="pre">kind,</span> <span class="pre">p=,</span> <span class="pre">on=)</span></code>.</p></li>
 <li><p>Semidefinite blocks: <code class="docutils literal notranslate"><span class="pre">m.add_psd(n)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.add_psd_constraint(...)</span></code>.</p></li>
 </ul>
+</section>
+<section id="nonlinear-terms-with-or-without-integers">
+<h3>Nonlinear terms, with or without integers<a class="headerlink" href="#nonlinear-terms-with-or-without-integers" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">horatio.nlfunc</span></code> (<code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">log</span></code>, <code class="docutils literal notranslate"><span class="pre">log2</span></code>, <code class="docutils literal notranslate"><span class="pre">log10</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">square</span></code>, <code class="docutils literal notranslate"><span class="pre">abs</span></code>, <code class="docutils literal notranslate"><span class="pre">pow</span></code>, <code class="docutils literal notranslate"><span class="pre">cosh</span></code>, <code class="docutils literal notranslate"><span class="pre">logistic</span></code>, <code class="docutils literal notranslate"><span class="pre">sin</span></code>, <code class="docutils literal notranslate"><span class="pre">cos</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tan</span></code>, <code class="docutils literal notranslate"><span class="pre">sinh</span></code>, <code class="docutils literal notranslate"><span class="pre">tanh</span></code>, <code class="docutils literal notranslate"><span class="pre">asin</span></code>, <code class="docutils literal notranslate"><span class="pre">acos</span></code>, <code class="docutils literal notranslate"><span class="pre">atan</span></code>, <code class="docutils literal notranslate"><span class="pre">asinh</span></code>, <code class="docutils literal notranslate"><span class="pre">acosh</span></code> and <code class="docutils literal notranslate"><span class="pre">atanh</span></code>) makes nonlinear expressions from variables, expressions and numbers. Combine them with <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">/</span> <span class="pre">**</span></code> and use them in
+<code class="docutils literal notranslate"><span class="pre">add_constraint</span></code> and in the objective, on variables of any type:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">horatio</span><span class="w"> </span><span class="kn">import</span> <span class="n">nlfunc</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"I"</span><span class="p">)</span>        <span class="c1"># an integer</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="mf">3.3</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">nlfunc</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">nlfunc</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">nlfunc</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span><span class="p">))</span>
+<span class="n">m</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>                                      <span class="c1"># a mixed-integer nonlinear model, solved to a proven optimum</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Every nonlinear term must be proved convex</strong> on the variables’ bounds: a convex term where it is minimised or
+limited from above, a concave one (<code class="docutils literal notranslate"><span class="pre">log</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">**</span> <span class="pre">p</span></code> for 0 &lt; p &lt; 1) where it is maximised or limited from
+below, with any domain condition (<code class="docutils literal notranslate"><span class="pre">log(x)</span></code> needs x &gt; 0) checked on the bounds. <code class="docutils literal notranslate"><span class="pre">cosh(x)</span></code> is taken where x is
+affine or keeps one sign on the bounds. A term that no rule takes, such as <code class="docutils literal notranslate"><span class="pre">sin</span></code>, <code class="docutils literal notranslate"><span class="pre">tanh</span></code> or the inverse
+functions, makes <code class="docutils literal notranslate"><span class="pre">solve</span></code> raise <code class="docutils literal notranslate"><span class="pre">UnsupportedError</span></code>, naming the term.</p></li>
+<li><p><strong>With integer or binary variables</strong> the model is solved by the same branch-and-bound as any mixed-integer
+problem, so the result has a bound and a gap, and <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> and the other settings
+apply. <code class="docutils literal notranslate"><span class="pre">node_relax</span></code> and <code class="docutils literal notranslate"><span class="pre">nl_tol</span></code> (see Settings) control the node problems and the tolerance on each nonlinear
+constraint.</p></li>
+<li><p><strong>Without integers</strong> the same terms are solved too, under the same convexity rule.</p></li>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file (AMPL, Pyomo, JuMP; see <a class="reference internal" href="files.html"><span class="std std-doc">files</span></a>) is the other way in to the same
+engine: <code class="docutils literal notranslate"><span class="pre">horatio.read(&quot;model.nl&quot;)</span></code> gives a model with the same rules. There, a continuous model with no convex
+form is solved too, by the local NLP engine, to a local optimum with no bound; with integers, a branch-and-bound
+search over them gives the best integer-feasible point it finds, again with no bound.</p></li>
+<li><p>Through cvxpy, a smooth nonlinear (<code class="docutils literal notranslate"><span class="pre">nlp=True</span></code>) problem with integer or boolean variables gets the same search (see
+<em>Nonlinear problems</em> below).</p></li>
+</ul>
 <p>A quadratic objective must be convex when minimised and concave when maximised. Otherwise <code class="docutils literal notranslate"><span class="pre">solve</span></code> raises
 <code class="docutils literal notranslate"><span class="pre">ModelError</span></code>. The rule: no eigenvalue of the quadratic part’s matrix
 below −1e-9 of its largest entry (in the objective’s sense). An objective that is indefinite by less than that is
@@ -526,7 +581,10 @@ linear and quadratic part, and <code class="docutils literal notranslate"><span 
 <p><code class="docutils literal notranslate"><span class="pre">m.solve(**settings)</span></code> (or <code class="docutils literal notranslate"><span class="pre">m.optimize()</span></code>) takes any setting by name for that solve only (see Settings). It also takes:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">start=</span></code>: a start for this solve only. This can be a result, an array of one value per variable (NaN for none), or
-a list of <code class="docutils literal notranslate"><span class="pre">(variables,</span> <span class="pre">values)</span></code> pairs. <code class="docutils literal notranslate"><span class="pre">m.set_start(...)</span></code> sets the model’s own start, which every later solve uses.</p></li>
+a list of <code class="docutils literal notranslate"><span class="pre">(variables,</span> <span class="pre">values)</span></code> pairs. <code class="docutils literal notranslate"><span class="pre">m.set_start(...)</span></code> sets the model’s own start, which every later solve uses.
+A mixed-integer start that gives no answer of its own is repaired by a short search (setting <code class="docutils literal notranslate"><span class="pre">start_repair</span></code>, on by
+default): <code class="docutils literal notranslate"><span class="pre">r.start_used</span></code> says whether the start became an incumbent, and <code class="docutils literal notranslate"><span class="pre">r.start_repaired</span></code> whether the repaired
+answer did (None when no repair ran).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">callback=</span></code> and <code class="docutils literal notranslate"><span class="pre">log_callback=</span></code>: progress reports from a mixed-integer search (below). <code class="docutils literal notranslate"><span class="pre">log=True</span></code> is the setting
 that prints the progress log; <code class="docutils literal notranslate"><span class="pre">log_file=&quot;run.log&quot;</span></code> appends it to a file, whether or not <code class="docutils literal notranslate"><span class="pre">log</span></code> prints it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">basis=</span></code>: where a linear program’s dual simplex starts, from <code class="docutils literal notranslate"><span class="pre">r.basis</span></code> of an earlier solve.</p></li>
@@ -534,6 +592,9 @@ that prints the progress log; <code class="docutils literal notranslate"><span c
 <p>The result holds:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">r.status</span></code> (a <code class="docutils literal notranslate"><span class="pre">hz.Status</span></code>), <code class="docutils literal notranslate"><span class="pre">r.primal_status</span></code> and <code class="docutils literal notranslate"><span class="pre">r.dual_status</span></code>, and <code class="docutils literal notranslate"><span class="pre">r.has_solution()</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r.stopped_short</span></code>: for a continuous solve by interior point that stopped short of its tolerances and returned its
+answer with reduced accuracy (primal status <code class="docutils literal notranslate"><span class="pre">INACCURATE</span></code>), what stopped it: <code class="docutils literal notranslate"><span class="pre">ITERATION_LIMIT</span></code>, <code class="docutils literal notranslate"><span class="pre">TIME_LIMIT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">WORK_LIMIT</span></code> or <code class="docutils literal notranslate"><span class="pre">NUMERICAL_ERROR</span></code> (too little progress included). <code class="docutils literal notranslate"><span class="pre">None</span></code> otherwise;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">r.objective</span></code>, <code class="docutils literal notranslate"><span class="pre">r.bound</span></code>, <code class="docutils literal notranslate"><span class="pre">r.gap</span></code>, <code class="docutils literal notranslate"><span class="pre">r.nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">r.work</span></code>, <code class="docutils literal notranslate"><span class="pre">r.iterations</span></code>, <code class="docutils literal notranslate"><span class="pre">r.solve_time</span></code>;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">r.x</span></code>, every variable’s value in the order added, and <code class="docutils literal notranslate"><span class="pre">r.value(e)</span></code> for an expression;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">r.dual(c)</span></code> and <code class="docutils literal notranslate"><span class="pre">r.reduced_cost(w)</span></code> for a continuous problem. A dual is d objective / d right-hand side (cvxpy’s
@@ -604,9 +665,8 @@ constraint used as <code class="docutils literal notranslate"><span class="pre">
 </section>
 <section id="settings">
 <h2>Settings<a class="headerlink" href="#settings" title="Link to this heading">¶</a></h2>
-<p>The same names work as keyword arguments to <code class="docutils literal notranslate"><span class="pre">prob.solve(solver=Horatio(),</span> <span class="pre">...)</span></code>. The table below lists the names these took first; they stay accepted for good, with the same
-meaning. Every name in <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a> is accepted as well (<code class="docutils literal notranslate"><span class="pre">mip_gap</span></code> for <code class="docutils literal notranslate"><span class="pre">rel_gap</span></code>, for example, and
-the tuning parameters by name). An unknown name raises <code class="docutils literal notranslate"><span class="pre">horatio.UnknownSettingError</span></code>, which is both a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (as before 0.6.0)
+<p>The same names work as keyword arguments to <code class="docutils literal notranslate"><span class="pre">prob.solve(solver=Horatio(),</span> <span class="pre">...)</span></code>. The table below lists the settings most used there; every name in <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a>
+is accepted as well (the tuning parameters by name). An unknown name raises <code class="docutils literal notranslate"><span class="pre">horatio.UnknownSettingError</span></code>, which is both a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (as before 0.6.0)
 and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (as cvxpy’s solver interfaces raise for an unknown option). Nonlinear solves have their own
 settings, under <em>Nonlinear problems</em> below.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -634,11 +694,11 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p>∞</p></td>
 <td><p>stop once the search has found this many answers, each better than the last (a feasible start counts as one); 1 stops at the first feasible answer. Status <code class="docutils literal notranslate"><span class="pre">SolutionLimit</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">objective_target</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">best_obj_stop</span></code></p></td>
 <td><p>−∞</p></td>
-<td><p>stop once an answer’s objective is at most this. The value is in the minimisation form Horatio solves: for a cvxpy <code class="docutils literal notranslate"><span class="pre">Maximize</span></code>, pass minus the value wanted (<code class="docutils literal notranslate"><span class="pre">objective_target=-0.08</span></code> stops at a return of 0.08 or more). Status <code class="docutils literal notranslate"><span class="pre">ObjectiveTarget</span></code></p></td>
+<td><p>stop once an answer’s objective is at most this. The value is in the minimisation form Horatio solves: for a cvxpy <code class="docutils literal notranslate"><span class="pre">Maximize</span></code>, pass minus the value wanted (<code class="docutils literal notranslate"><span class="pre">best_obj_stop=-0.08</span></code> stops at a return of 0.08 or more). Status <code class="docutils literal notranslate"><span class="pre">ObjectiveTarget</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rel_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">abs_gap</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mip_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">mip_gap_abs</span></code></p></td>
 <td><p>1e-4, 1e-9</p></td>
 <td><p>stop when the incumbent is this close to the bound</p></td>
 </tr>
@@ -682,7 +742,7 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;on&quot;</span></code>: each node’s LP keeps only the cuts its own path kept (slack cuts leave when a node branches, and a node taken from elsewhere gets its rows back before its basis), and every node separates; <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>: one LP for the whole tree, its aged cuts purged now and then; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: on for models with cones and no convex term in the objective, on one thread or with deterministic threads (each thread keeps its own rows; a node passed to another thread takes its rows with it)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lp_max_iter</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iteration_limit</span></code></p></td>
 <td><p>∞</p></td>
 <td><p>dual simplex iterations an LP solve may take; at the limit the status is <code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code></p></td>
 </tr>
@@ -698,7 +758,7 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p>None</p></td>
 <td><p>append the progress log to this file, whether or not <code class="docutils literal notranslate"><span class="pre">verbose</span></code> prints it</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">feas_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">int_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">nl_tol</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">feasibility_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">int_feas_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">nl_tol</span></code></p></td>
 <td><p>1e-6, 1e-6, 1e-6</p></td>
 <td><p>a mixed-integer answer’s tolerances: on each linear constraint, on each integer’s distance from a whole number, and (relative) on each nonlinear constraint</p></td>
 </tr>
@@ -710,7 +770,7 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p>True, 200, 300</p></td>
 <td><p>RINS: the integers on which the best answer and a node’s relaxation agree are fixed, and the rest searched as a small problem of at most <code class="docutils literal notranslate"><span class="pre">rins_nodes</span></code> nodes, at the root and then every <code class="docutils literal notranslate"><span class="pre">rins_freq</span></code> nodes while the best answer improves</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tol_gap_abs</span></code>, <code class="docutils literal notranslate"><span class="pre">tol_gap_rel</span></code>, <code class="docutils literal notranslate"><span class="pre">tol_feas</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_conv_tol_abs</span></code>, <code class="docutils literal notranslate"><span class="pre">bar_conv_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">bar_feas_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
 <td><p></p></td>
 <td><p>the interior point’s tolerances and iteration limit, for continuous problems</p></td>
 </tr>
@@ -746,35 +806,39 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p>True</p></td>
 <td><p>a quadratic over a dense matrix root, with variables tied to binaries, has its largest diagonal moved into perspective form (see <em>Writing models that solve fast</em>, point 4)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">impact_perspectives</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
 <td><p>True</p></td>
 <td><p>a variable switched off by a binary, whose deviation from a constant is split into two nonnegative parts each with a convex power cost, has that cost added in perspective form, including its value when the binary is off: the same optimum, a tighter bound</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
+<td><p>True</p></td>
+<td><p>a convex cost of a variable that keeps a held value unless a buy or a sell binary is on (a held position with a minimum trade) is cut in perspective form about the held value, in the binary on the side it moves to: the same optimum, a tighter bound</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
 <td><p>True</p></td>
 <td><p>read 3-dimensional cones of the perspective shape ‖(βw, α(s − z))‖ ≤ α(s + z), over a binary z linked by a row w ≤ u·z (w nonnegative by its bound or a floor row w ≥ l·z), as Horatio’s own perspective terms</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eliminate_copies</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eliminate_copies</span></code></p></td>
 <td><p>True</p></td>
 <td><p>the interior point takes out a variable that is an affine copy of another, such as a difference <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">==</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">x0</span></code> used nowhere else, and puts it back after the solve, duals included. This also covers the residuals of a least-squares term (<code class="docutils literal notranslate"><span class="pre">sum_squares(A</span> <span class="pre">&#64;</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">y)</span></code> with many rows per column)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
 <td><p>True</p></td>
 <td><p>take a large PSD block out of the system where that is cheaper</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
 <td><p>True</p></td>
 <td><p>split a sparse LMI into its cliques’ cones where that is cheaper</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
 <td><p>True</p></td>
 <td><p>solve the nearest correlation matrix by semismooth Newton</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
 <td><p>1048576</p></td>
 <td><p>a continuous problem whose interior-point system has at least this many rows (variables plus constraint rows) is large: its factorisation is reordered (the same fill) so that it can run on threads. This setting, not the number of threads, decides a large problem’s arithmetic</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ipm_threads</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bar_threads</span></code></p></td>
 <td><p>0</p></td>
 <td><p>threads for a large problem’s factorisation, solves and per-cone work (0: the environment variable <code class="docutils literal notranslate"><span class="pre">HORATIO_NUM_THREADS</span></code> where it is set, else one per core; 1: one thread). The answer is the same on any number of threads. Batches that run many solves side by side should use 1, or the cores divided by the workers: <code class="docutils literal notranslate"><span class="pre">HORATIO_NUM_THREADS=1</span></code> sets it without code changes</p></td>
 </tr>
@@ -862,6 +926,27 @@ default. A nonconvex problem gets a local optimum, which can depend on the start
 <p>A problem found locally infeasible (the restoration phase ends at a point that minimises the violation without
 reaching zero) is reported <code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>; an unbounded objective <code class="docutils literal notranslate"><span class="pre">UNBOUNDED</span></code>; a breakdown with no answer
 <code class="docutils literal notranslate"><span class="pre">SOLVER_ERROR</span></code>. Only exact Hessians are supported (<code class="docutils literal notranslate"><span class="pre">hessian_approximation=&quot;exact&quot;</span></code>).</p>
+<p><strong>Integer and boolean variables.</strong> With them, Horatio searches over their values by branch-and-bound, solving the
+problem’s continuous form with the local engine at each node (the settings above apply to each node’s solve). A
+node is set aside when its local optimum is no better than the best point found, which is a proof only for a convex
+problem: the answer is the best integer-feasible point the search found, with no bound. It is reported <code class="docutils literal notranslate"><span class="pre">OPTIMAL</span></code>,
+in the local sense <code class="docutils literal notranslate"><span class="pre">nlp=True</span></code> uses, where it is a local optimum in the continuous variables at its integers (a
+re-solve with the integers fixed converged), else <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>. Variable values given before the solve are the root’s start (a different start can
+find a different answer). <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> (default 1000), <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> and <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> limit the whole search
+(<code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> when reached with a point; <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> when reached before any point was found). No integer-feasible point found is reported
+<code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>, which is a proof only where the integer variables’ bounds hold no integer.
+<code class="docutils literal notranslate"><span class="pre">prob.solver_stats.extra_stats</span></code> gives <code class="docutils literal notranslate"><span class="pre">nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">solutions</span></code> (better points accepted), <code class="docutils literal notranslate"><span class="pre">pruned_infeasible</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dropped_numerical</span></code> (nodes whose solve failed, parts of the search skipped), <code class="docutils literal notranslate"><span class="pre">root_status</span></code> and <code class="docutils literal notranslate"><span class="pre">reason</span></code>. A convex
+mixed-integer problem in disciplined convex form solves faster and with a proven bound without <code class="docutils literal notranslate"><span class="pre">nlp=True</span></code>.</p>
+<p><strong>Declaring a problem convex.</strong> <code class="docutils literal notranslate"><span class="pre">prob.solve(nlp=True,</span> <span class="pre">solver=&quot;HORATIO&quot;,</span> <span class="pre">convex=True)</span></code> declares the problem convex
+(the objective convex, each constraint <code class="docutils literal notranslate"><span class="pre">g(x)</span> <span class="pre">&lt;=</span> <span class="pre">c</span></code> convex, each <code class="docutils literal notranslate"><span class="pre">g(x)</span> <span class="pre">&gt;=</span> <span class="pre">c</span></code> concave), with or without integers: the
+search then proves, and <code class="docutils literal notranslate"><span class="pre">OPTIMAL</span></code> means optimal within <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code> (default 0.0001), with
+<code class="docutils literal notranslate"><span class="pre">prob.solver_stats.extra_stats[&quot;bound&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">[&quot;gap&quot;]</span></code>. The bound is only as good as the declaration: on a problem
+that is not convex it can be wrong, and the reason in the stats says so. Each node’s bound comes from its solve by weak
+duality and needs every variable bounded on the side its gradient points to: give variables finite bounds where you
+can (a variable with no bound, an epigraph variable say, can leave a node without one, and the result is then
+<code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code> with the gap not reached). No integer-feasible point with every node closed by a proof is
+<code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>; with nodes left open, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code>.</p>
 </section>
 <section id="writing-models-that-solve-fast">
 <h2>Writing models that solve fast<a class="headerlink" href="#writing-models-that-solve-fast" title="Link to this heading">¶</a></h2>
@@ -986,9 +1071,13 @@ model, the big-M links probably don’t have the plain two-variable form.</p>
 <li><a class="reference internal" href="#what-it-takes">What it takes</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#reading-and-writing-files-horatio-read-horatio-write">Reading and writing files (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li><a class="reference internal" href="#reading-and-writing-files-horatio-read-horatio-write">Reading and writing files (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a><ul>
+<li><a class="reference internal" href="#from-ampl-pyomo-and-jump-the-horatio-command">From AMPL, Pyomo and JuMP (the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command)</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#building-a-model-in-python-horatio-model">Building a model in Python (<code class="docutils literal notranslate"><span class="pre">horatio.Model</span></code>)</a><ul>
 <li><a class="reference internal" href="#variables-expressions-and-constraints">Variables, expressions and constraints</a></li>
+<li><a class="reference internal" href="#nonlinear-terms-with-or-without-integers">Nonlinear terms, with or without integers</a></li>
 <li><a class="reference internal" href="#solving-and-the-result">Solving and the result</a></li>
 <li><a class="reference internal" href="#changing-a-model-and-solving-again">Changing a model and solving again</a></li>
 <li><a class="reference internal" href="#copies-and-pickling">Copies and pickling</a></li>
@@ -1011,7 +1100,7 @@ model, the big-M links probably don’t have the plain two-variable form.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="_static/documentation_options.js?v=c3eff232"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

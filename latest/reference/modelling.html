@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Solving and results" href="solving.html"><link rel="prev" title="N queens" href="../examples/puzzles/n-queens.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Solving and results" href="solving.html"><link rel="prev" title="What’s new" href="../whats-new.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Modelling - Horatio 0.7.0</title>
+        <title>Modelling - Horatio 0.7.6</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="../index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user-guide.html">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../settings.html">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../settings.html#parameters">Parameters</a></li>
@@ -255,13 +256,24 @@
 <li class="toctree-l3"><a class="reference internal" href="../examples/files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../examples/puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../examples/puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="current">
@@ -1097,9 +1109,52 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.acos">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">acos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.acos" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse cosine (needs -1 &lt;= x &lt;= 1; not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.acosh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">acosh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.acosh" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse hyperbolic cosine (needs x &gt;= 1; not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.asin">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">asin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.asin" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse sine (needs -1 &lt;= x &lt;= 1; not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.asinh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">asinh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.asinh" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse hyperbolic sine (not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.atan">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">atan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.atan" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse tangent (not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.atanh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">atanh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.atanh" title="Link to this definition">¶</a></dt>
+<dd><p>The inverse hyperbolic tangent (needs -1 &lt; x &lt; 1; not certified convex: a model with it is refused when
+solving).</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="horatio.nlfunc.cos">
 <span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">cos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.cos" title="Link to this definition">¶</a></dt>
 <dd><p>The cosine (not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.cosh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">cosh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.cosh" title="Link to this definition">¶</a></dt>
+<dd><p>The hyperbolic cosine (convex; taken where x is affine, or keeps one sign on the bounds).</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1145,6 +1200,12 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.sinh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">sinh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.sinh" title="Link to this definition">¶</a></dt>
+<dd><p>The hyperbolic sine (not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="horatio.nlfunc.sqrt">
 <span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">sqrt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.sqrt" title="Link to this definition">¶</a></dt>
 <dd><p>The square root (concave; needs x &gt;= 0).</p>
@@ -1160,6 +1221,12 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
 <dt class="sig sig-object py" id="horatio.nlfunc.tan">
 <span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">tan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.tan" title="Link to this definition">¶</a></dt>
 <dd><p>The tangent (not certified convex: a model with it is refused when solving).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.nlfunc.tanh">
+<span class="sig-prename descclassname"><span class="pre">horatio.nlfunc.</span></span><span class="sig-name descname"><span class="pre">tanh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.nlfunc.tanh" title="Link to this definition">¶</a></dt>
+<dd><p>The hyperbolic tangent (not certified convex: a model with it is refused when solving).</p>
 </dd></dl>
 
 </section>
@@ -1179,14 +1246,14 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../examples/puzzles/n-queens.html">
+          <a class="prev-page" href="../whats-new.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">N queens</div>
+                <div class="title">What’s new</div>
                 
               </div>
             </a>
@@ -1366,7 +1433,14 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
 </li>
 <li><a class="reference internal" href="#module-horatio.nlfunc">Nonlinear functions (nlfunc)</a><ul>
 <li><a class="reference internal" href="#horatio.nlfunc.abs"><code class="docutils literal notranslate"><span class="pre">abs()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.acos"><code class="docutils literal notranslate"><span class="pre">acos()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.acosh"><code class="docutils literal notranslate"><span class="pre">acosh()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.asin"><code class="docutils literal notranslate"><span class="pre">asin()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.asinh"><code class="docutils literal notranslate"><span class="pre">asinh()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.atan"><code class="docutils literal notranslate"><span class="pre">atan()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.atanh"><code class="docutils literal notranslate"><span class="pre">atanh()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.cos"><code class="docutils literal notranslate"><span class="pre">cos()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.cosh"><code class="docutils literal notranslate"><span class="pre">cosh()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.exp"><code class="docutils literal notranslate"><span class="pre">exp()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.log10"><code class="docutils literal notranslate"><span class="pre">log10()</span></code></a></li>
@@ -1374,9 +1448,11 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
 <li><a class="reference internal" href="#horatio.nlfunc.logistic"><code class="docutils literal notranslate"><span class="pre">logistic()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.pow"><code class="docutils literal notranslate"><span class="pre">pow()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.sin"><code class="docutils literal notranslate"><span class="pre">sin()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.sinh"><code class="docutils literal notranslate"><span class="pre">sinh()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.sqrt"><code class="docutils literal notranslate"><span class="pre">sqrt()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.square"><code class="docutils literal notranslate"><span class="pre">square()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.nlfunc.tan"><code class="docutils literal notranslate"><span class="pre">tan()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.nlfunc.tanh"><code class="docutils literal notranslate"><span class="pre">tanh()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1390,7 +1466,7 @@ takes is refused when solving, with UnsupportedError naming the term.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../_static/documentation_options.js?v=c3eff232"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Files" href="../files/index.html"><link rel="prev" title="Watching and stopping a search" href="callbacks.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Limits and repeatable runs - Horatio 0.7.0</title>
+        <title>Limits and repeatable runs - Horatio 0.7.6</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Horatio 0.7.0</div></a>
+      <a href="../../index.html"><div class="brand">Horatio 0.7.6</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.0</span>
+  <span class="sidebar-brand-text">Horatio 0.7.6</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,6 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../cvxpy.html">Getting started with Horatio from cvxpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">Horatio user guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../settings.html#parameters">Parameters</a></li>
@@ -255,13 +256,24 @@
 <li class="toctree-l3"><a class="reference internal" href="../files/write-model.html">Writing a model to a file</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../puzzles/sudoku.html">Sudoku</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../puzzles/n-queens.html">N queens</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../whats-new.html">What’s new</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
@@ -331,9 +343,9 @@ counts the solver’s own operations, so the same model stops at the same point 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"run </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">  value </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">objective</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  nodes </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">nodes</span><span class="si">}</span><span class="s2">  work </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">work</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  repeatable </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">repeatable</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>run 1: WORK_LIMIT  value 1947.9  nodes 9328  work 0.500  repeatable True
-run 2: WORK_LIMIT  value 1947.9  nodes 9328  work 0.500  repeatable True
-run 3: WORK_LIMIT  value 1947.9  nodes 9328  work 0.500  repeatable True
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>run 1: WORK_LIMIT  value 1944.7  nodes 6650  work 0.500  repeatable True
+run 2: WORK_LIMIT  value 1944.7  nodes 6650  work 0.500  repeatable True
+run 3: WORK_LIMIT  value 1944.7  nodes 6650  work 0.500  repeatable True
 </pre></div>
 </div>
 <p>More work, a better or better-proven answer:</p>
@@ -342,9 +354,9 @@ run 3: WORK_LIMIT  value 1947.9  nodes 9328  work 0.500  repeatable True
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"work limit </span><span class="si">{</span><span class="n">limit</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">: value </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">objective</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  bound </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">bound</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  gap </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">gap</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>work limit  0.1: value 1931.8  bound 1968.7  gap 1.91%
-work limit  0.5: value 1947.9  bound 1966.5  gap 0.95%
-work limit  2.0: value 1947.9  bound 1963.5  gap 0.80%
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>work limit  0.1: value 1944.7  bound 1968.7  gap 1.23%
+work limit  0.5: value 1944.7  bound 1966.7  gap 1.13%
+work limit  2.0: value 1944.7  bound 1964.7  gap 1.03%
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">time_limit</span></code> is still there for when you need an answer by a deadline; a result stopped by it has
@@ -399,7 +411,7 @@ work limit  2.0: value 1947.9  bound 1963.5  gap 0.80%
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=423e15eb"></script>
+</div><script src="../../_static/documentation_options.js?v=c3eff232"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -62,7 +62,7 @@ print("turnover  ", f"{(r.value(buy).sum() + r.value(sell).sum()):.2%}")
 
 # %% [markdown]
 # ## The same model in cvxpy
-# cvxpy calls the gap setting `rel_gap`.
+# Horatio's gap setting is `mip_gap`.
 
 # %%
 import cvxpy as cp
@@ -71,5 +71,5 @@ wc, zc = cp.Variable(n), cp.Variable(n, boolean=True)
 prob = cp.Problem(cp.Maximize(u["mu"] @ wc - (lam / 2) * cp.quad_form(wc, u["Sigma"], assume_PSD=True)
                               - cost * cp.norm1(wc - w0)),
                   [cp.sum(wc) == 1, wc >= 0, wc <= 0.10 * zc, wc >= 0.01 * zc, cp.sum(zc) <= K])
-prob.solve(solver=hz.Horatio(), rel_gap=1e-4, time_limit=60)
+prob.solve(solver=hz.Horatio(), mip_gap=1e-4, time_limit=60)
 print("objective", round(prob.value, 6), " same names:", set(np.flatnonzero(zc.value > 0.5)) == set(held))
