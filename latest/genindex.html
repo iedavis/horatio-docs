@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
 
-    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 --><title>Index - Horatio 0.7.6</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 --><title>Index - Horatio 0.7.7</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -334,6 +334,10 @@
 </li>
         <li><a href="reference/modelling.html#horatio.Column.add">add() (horatio.Column method)</a>
 </li>
+        <li><a href="reference/modelling.html#horatio.Model.add_and">add_and() (horatio.Model method)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.Model.add_complementarity">add_complementarity() (horatio.Model method)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.Model.add_constr">add_constr() (horatio.Model method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_constraint">add_constraint() (horatio.Model method)</a>
@@ -342,17 +346,25 @@
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_factor_quad">add_factor_quad() (horatio.Model method)</a>
 </li>
-        <li><a href="reference/modelling.html#horatio.Model.add_param">add_param() (horatio.Model method)</a>
+        <li><a href="reference/modelling.html#horatio.Model.add_indicator">add_indicator() (horatio.Model method)</a>
 </li>
-        <li><a href="reference/modelling.html#horatio.Model.add_perspective">add_perspective() (horatio.Model method)</a>
+        <li><a href="reference/modelling.html#horatio.Model.add_or">add_or() (horatio.Model method)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.Model.add_param">add_param() (horatio.Model method)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/modelling.html#horatio.Model.add_perspective">add_perspective() (horatio.Model method)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.Model.add_psd">add_psd() (horatio.Model method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_psd_constraint">add_psd_constraint() (horatio.Model method)</a>
 </li>
+        <li><a href="reference/modelling.html#horatio.Model.add_pwl">add_pwl() (horatio.Model method)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.Model.add_rows">add_rows() (horatio.Model method)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.Model.add_sos">add_sos() (horatio.Model method)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.add_univariate">add_univariate() (horatio.Model method)</a>
 </li>
@@ -490,6 +502,8 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/solving.html#horatio.Status.GAP_NOT_REACHED">GAP_NOT_REACHED (horatio.Status attribute)</a>
 </li>
+        <li><a href="reference/modelling.html#horatio.GenConstr">GenConstr (class in horatio)</a>
+</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.Model.get_objective">get_objective() (horatio.Model method)</a>
@@ -563,16 +577,20 @@
           <li><a href="reference/modelling.html#horatio.Var.lb">(horatio.Var attribute)</a>
 </li>
         </ul></li>
+        <li><a href="reference/solving.html#horatio.Status.LOCALLY_INFEASIBLE">LOCALLY_INFEASIBLE (horatio.Status attribute)</a>
+</li>
+        <li><a href="reference/solving.html#horatio.Status.LOCALLY_OPTIMAL">LOCALLY_OPTIMAL (horatio.Status attribute)</a>
+</li>
         <li><a href="reference/files.html#horatio.LocalProblem">LocalProblem (class in horatio)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.log">log() (in module horatio)</a>
 
         <ul>
           <li><a href="reference/modelling.html#horatio.nlfunc.log">(in module horatio.nlfunc)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/modelling.html#horatio.nlfunc.log10">log10() (in module horatio.nlfunc)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.nlfunc.log2">log2() (in module horatio.nlfunc)</a>
@@ -665,6 +683,8 @@
         <li><a href="reference/modelling.html#horatio.Model.num_live_constraints">num_live_constraints (horatio.Model attribute)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.Model.num_live_vars">num_live_vars (horatio.Model attribute)</a>
+</li>
+        <li><a href="reference/modelling.html#horatio.Model.num_objectives">num_objectives (horatio.Model attribute)</a>
 </li>
         <li><a href="reference/modelling.html#horatio.QuadExpr.num_quad_terms">num_quad_terms (horatio.QuadExpr attribute)</a>
 </li>
@@ -804,6 +824,8 @@
 </li>
         <li><a href="reference/modelling.html#horatio.Model.set_objective_coeffs">set_objective_coeffs() (horatio.Model method)</a>
 </li>
+        <li><a href="reference/modelling.html#horatio.Model.set_objective_n">set_objective_n() (horatio.Model method)</a>
+</li>
         <li><a href="reference/modelling.html#horatio.Model.set_param">set_param() (horatio.Model method)</a>
 </li>
         <li><a href="reference/settings.html#horatio.Params.set_raw">set_raw() (horatio.Params method)</a>
@@ -827,6 +849,8 @@
         <li><a href="reference/modelling.html#horatio.ConeConstraint.size">size (horatio.ConeConstraint attribute)</a>
 
         <ul>
+          <li><a href="reference/modelling.html#horatio.GenConstr.size">(horatio.GenConstr attribute)</a>
+</li>
           <li><a href="reference/modelling.html#horatio.MConstraint.size">(horatio.MConstraint attribute)</a>
 </li>
           <li><a href="reference/modelling.html#horatio.MLinExpr.size">(horatio.MLinExpr attribute)</a>
@@ -1021,7 +1045,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

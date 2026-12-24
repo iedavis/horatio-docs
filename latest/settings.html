@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Examples" href="examples/index.html"><link rel="prev" title="SciPy-style linprog and milp" href="scipy.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Settings - Horatio 0.7.6</title>
+        <title>Settings - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -346,7 +346,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">work_limit</span></code></p></td>
 <td><p>float</p></td>
 <td><p>inf</p></td>
-<td><p>Counted work the solve may take (default inf): stops at the same point on every run and every machine.</p></td>
+<td><p>Counted work the solve may take (default inf): stops at the same point on every run on the same operating system and processor family.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_limit</span></code></p></td>
 <td><p>int</p></td>
@@ -431,19 +431,24 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">presolve</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
-<td><p>Presolve (default True).</p></td>
+<td><p>Presolve (default True). The codes -1 or ‘auto’ (True) and 0 or ‘off’ (False) are accepted too.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">warm</span></code></p></td>
 <td><p>‘off’ | ‘explicit’ | ‘session’</p></td>
 <td><p>“explicit”</p></td>
 <td><p>What a re-solve may reuse: ‘off’, ‘explicit’ (default for Model: only what is passed in) or ‘session’.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nonconvex</span></code></p></td>
+<td><p>‘refuse’ | ‘local’</p></td>
+<td><p>“refuse”</p></td>
+<td><p>A model with no convex form (a quadratic objective not convex in its sense, a nonlinear term no convexity rule takes): ‘refuse’ (default) raises, naming the term; ‘local’ solves it with the local NLP engine: a local optimum, with no bound and no duals (with integer variables, a heuristic search over them), status locally_optimal or locally_infeasible. Integer codes are refused: this route gives a local optimum, never a proved global one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>False</p></td>
 <td><p>Print a progress log on the screen (default False). Also accepted as <code class="docutils literal notranslate"><span class="pre">verbose</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
 <td><p>str | None</p></td>
 <td><p>None</p></td>
 <td><p>Write the progress log to this file, appending to it, whether or not <code class="docutils literal notranslate"><span class="pre">log</span></code> prints it (default None).</p></td>
@@ -765,137 +770,142 @@
 <td><p>True</p></td>
 <td><p>Rounding onto integer equality rows, such as integer multiples of steps that sum exactly to a fixed total (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_freq</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">feasibility_pump</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>True</p></td>
+<td><p>Objective feasibility pump while there is no integer-feasible point: round the integers of the relaxation’s point, solve the relaxation again for a point near that rounding (the objective mixed in at a decaying weight), and repeat until the point is integral; at most once per search, at the root or later in the tree; LP node relaxations only (default True).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_freq</span></code></p></td>
 <td><p>int</p></td>
 <td><p>200</p></td>
 <td><p>RINS every this many nodes (default 200).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_nodes</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_nodes</span></code></p></td>
 <td><p>int</p></td>
 <td><p>300</p></td>
 <td><p>Nodes a RINS or RENS sub-search may take (default 300).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rins_work</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rins_work</span></code></p></td>
 <td><p>float</p></td>
 <td><p>5</p></td>
 <td><p>Work a RINS or RENS sub-search may take (default 5).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nbhd_work</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nbhd_work</span></code></p></td>
 <td><p>float</p></td>
 <td><p>30</p></td>
 <td><p>Work the root’s neighbourhood sub-search may take on a large cardinality-limited model; 0 is off (default 30).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selector_share</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selector_share</span></code></p></td>
 <td><p>float</p></td>
 <td><p>1</p></td>
 <td><p>Work the sub-searches over small groups of integers that switch the same rows may take, as a ratio to the rest of the search’s work; 0 is off (default 1).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_repair</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_repair</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Repair a mixed-integer start that gives no answer: its integers are kept but for those in the rules it breaks, and the rest is searched briefly (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">heur_lp_frac</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heur_lp_frac</span></code></p></td>
 <td><p>float</p></td>
 <td><p>0.2</p></td>
 <td><p>Largest share of LP iterations the heuristics may use (default 0.2).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heur_call_frac</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">heur_call_frac</span></code></p></td>
 <td><p>float</p></td>
 <td><p>0.05</p></td>
 <td><p>Heuristic calls per node (default 0.05).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polish_frac</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">polish_frac</span></code></p></td>
 <td><p>float</p></td>
 <td><p>0.02</p></td>
 <td><p>Interior-point polishes per node (default 0.02).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_polishes_outside_budget</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_polishes_outside_budget</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Node polishes are not counted against the heuristics’ polish budget (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">one_opt_work</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">one_opt_work</span></code></p></td>
 <td><p>float</p></td>
 <td><p>0</p></td>
 <td><p>Work per one-opt improvement call; 0 is off (default 0).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_split</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_split</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Write a variance over binary-linked variables in perspective form (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Add the perspective of a power-cost deviation of a variable switched off by a binary (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Cut a convex cost of a variable that keeps a constant value unless an up or a down binary is on in perspective form about that value (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code></p></td>
 <td><p>int</p></td>
 <td><p>5</p></td>
 <td><p>With square_tangents: the tangents are used only once a fractional node’s relaxation point breaches at least this many of the links they cut; 0 to use them from the start (default 5).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Read 3-dimensional perspective-shaped cones as perspective terms (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>With node_relax ‘auto’, QP-simplex nodes where they suit the model (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto_max_curved</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto_max_curved</span></code></p></td>
 <td><p>int</p></td>
 <td><p>500</p></td>
 <td><p>Most curved columns for qp_auto (default 500).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto_persp_limit</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_auto_persp_limit</span></code></p></td>
 <td><p>int</p></td>
 <td><p>150</p></td>
 <td><p>Models with fewer perspective terms than this keep the interior point under qp_auto; 0 is off (default 150).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_max_curved</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_max_curved</span></code></p></td>
 <td><p>int</p></td>
 <td><p>2000</p></td>
 <td><p>With node_relax ‘qp’: most curved columns the QP view takes (default 2000).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_lean</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_lean</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>False</p></td>
 <td><p>QP-simplex nodes in the lean form (default False).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qp_lean_auto</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qp_lean_auto</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>With node_relax ‘auto’, small dense-quadratic models try the lean QP-simplex search first (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Take a large PSD block out of the interior-point system (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Nearest correlation matrix by semismooth Newton (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Split sparse PSD constraints into their cliques’ cones (default True).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ipm_rotated_cones</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ipm_rotated_cones</span></code></p></td>
 <td><p>bool</p></td>
 <td><p>True</p></td>
 <td><p>Treat rotated quadratic cones as symmetric cones in the interior point (default True).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
 <td><p>int</p></td>
 <td><p>1048576</p></td>
 <td><p>Interior-point systems at least this large are postordered and threaded (default 2^20).</p></td>
@@ -954,7 +964,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

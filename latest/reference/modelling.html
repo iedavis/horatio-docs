@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Solving and results" href="solving.html"><link rel="prev" title="What’s new" href="../whats-new.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Modelling - Horatio 0.7.6</title>
+        <title>Modelling - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="../index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -326,6 +326,25 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model" title="Link to this definition">¶</a></dt>
 <dd><p>An optimisation model (prototype: variables, linear expressions and ranged rows; no solve yet).</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_and">
+<span class="sig-name descname"><span class="pre">add_and</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_and" title="Link to this definition">¶</a></dt>
+<dd><p>An AND constraint: binary <code class="code docutils literal notranslate"><span class="pre">r</span></code> is 1 exactly when every binary in <code class="code docutils literal notranslate"><span class="pre">vars</span></code> is 1.
+Rows on the binaries alone (no big-M). With <code class="code docutils literal notranslate"><span class="pre">add_or</span></code>, <code class="code docutils literal notranslate"><span class="pre">add_indicator</span></code> and <code class="code docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">z</span></code> for “not”, any logical
+condition can be written; an if-then-else value w is two indicator constraints (<code class="code docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">⇒</span> <span class="pre">w</span> <span class="pre">==</span> <span class="pre">a</span></code>,
+<code class="code docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">⇒</span> <span class="pre">w</span> <span class="pre">==</span> <span class="pre">b</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_complementarity">
+<span class="sig-name descname"><span class="pre">add_complementarity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_complementarity" title="Link to this definition">¶</a></dt>
+<dd><p>Complementarity constraints (as Pyomo’s <code class="code docutils literal notranslate"><span class="pre">complements</span></code>): <code class="code docutils literal notranslate"><span class="pre">c1</span></code> and <code class="code docutils literal notranslate"><span class="pre">c2</span></code> are inequalities (<code class="code docutils literal notranslate"><span class="pre">expr</span> <span class="pre">&gt;=</span> <span class="pre">b</span></code> or
+<code class="code docutils literal notranslate"><span class="pre">expr</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code>, rows paired one to one) that both hold, at least one of each pair with equality: <code class="code docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> with
+<code class="code docutils literal notranslate"><span class="pre">f</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> gives x, f ≥ 0 and x·f = 0. A binary per pair chooses the side held with equality, by big-M rows from
+the variables’ bounds as they stand at each solve, so each variable in a row needs a finite bound on the side
+that can move the row away from equality; a solve without one says which.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="horatio.Model.add_constr">
 <span class="sig-name descname"><span class="pre">add_constr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_constr" title="Link to this definition">¶</a></dt>
 <dd><p>Another name for <code class="code docutils literal notranslate"><span class="pre">add_constraint</span></code>.</p>
@@ -351,6 +370,21 @@ it.</p>
 <dd><p><code class="code docutils literal notranslate"><span class="pre">w'(B</span> <span class="pre">F</span> <span class="pre">B'</span> <span class="pre">+</span> <span class="pre">D)</span> <span class="pre">w</span> <span class="pre">&lt;=</span> <span class="pre">t</span></code> kept in factor form: B (n × k exposures), F (k × k factor covariance, positive
 semidefinite), D (the n specific variances). One cone with n·k + n entries instead of the n² of the full
 covariance. Returns the <code class="code docutils literal notranslate"><span class="pre">ConeConstraint</span></code>; its dual is the derivative with respect to a constant added to t.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_indicator">
+<span class="sig-name descname"><span class="pre">add_indicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_indicator" title="Link to this definition">¶</a></dt>
+<dd><p>Indicator constraints: <code class="code docutils literal notranslate"><span class="pre">c</span></code> (<code class="code docutils literal notranslate"><span class="pre">expr</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code>, <code class="code docutils literal notranslate"><span class="pre">expr</span> <span class="pre">&gt;=</span> <span class="pre">b</span></code> or <code class="code docutils literal notranslate"><span class="pre">expr</span> <span class="pre">==</span> <span class="pre">b</span></code>; each
+row of a block) holds where the binary <code class="code docutils literal notranslate"><span class="pre">z</span></code> (one variable, or one per row) equals <code class="code docutils literal notranslate"><span class="pre">val</span></code> (0 or 1), and is free
+otherwise. Lowered to big-M rows with M taken from the variables’ bounds as they stand at each solve, so each
+variable in a row needs a finite bound on the side that can break the row; a solve without one says which.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_or">
+<span class="sig-name descname"><span class="pre">add_or</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_or" title="Link to this definition">¶</a></dt>
+<dd><p>An OR constraint: binary <code class="code docutils literal notranslate"><span class="pre">r</span></code> is 1 exactly when at least one binary in <code class="code docutils literal notranslate"><span class="pre">vars</span></code> is 1.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -388,9 +422,27 @@ expression (for <code class="code docutils literal notranslate"><span class="pre
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_pwl">
+<span class="sig-name descname"><span class="pre">add_pwl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xpts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ypts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sense</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_pwl" title="Link to this definition">¶</a></dt>
+<dd><p>A piecewise-linear constraint: <code class="code docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">f(x)</span></code> (<code class="code docutils literal notranslate"><span class="pre">sense</span></code> “=”, the default), or
+<code class="code docutils literal notranslate"><span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">f(x)</span></code> / <code class="code docutils literal notranslate"><span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">f(x)</span></code>, for the f through the points (<code class="code docutils literal notranslate"><span class="pre">xpts</span></code> increasing), extended beyond the end points by
+the end segments’ slopes. <code class="code docutils literal notranslate"><span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">f(x)</span></code> with f convex (a cost rising faster and faster, say), <code class="code docutils literal notranslate"><span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">f(x)</span></code> with f
+concave, or f a straight line, are rows only; anything else takes binaries to choose the segment, and then x
+needs finite bounds where they lie beyond the end points.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="horatio.Model.add_rows">
 <span class="sig-name descname"><span class="pre">add_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_rows" title="Link to this definition">¶</a></dt>
 <dd><p>Raw rows <code class="code docutils literal notranslate"><span class="pre">lo</span> <span class="pre">&lt;=</span> <span class="pre">A</span> <span class="pre">x</span> <span class="pre">&lt;=</span> <span class="pre">hi</span></code> for a dense or SciPy sparse <code class="code docutils literal notranslate"><span class="pre">A</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.add_sos">
+<span class="sig-name descname"><span class="pre">add_sos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sos_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.add_sos" title="Link to this definition">¶</a></dt>
+<dd><p>An SOS set: <code class="code docutils literal notranslate"><span class="pre">sos_type</span></code> 1 (at most one of <code class="code docutils literal notranslate"><span class="pre">vars</span></code> nonzero) or 2 (at most two, adjacent in
+the weights’ order). <code class="code docutils literal notranslate"><span class="pre">weights</span></code> order the members (distinct; default 1, 2, …). Lowered to binaries, so each
+member needs finite bounds on the sides of 0 it can reach.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -501,6 +553,12 @@ repeatable. No effect when nothing is running.</p>
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="horatio.Model.num_objectives">
+<span class="sig-name descname"><span class="pre">num_objectives</span></span><a class="headerlink" href="#horatio.Model.num_objectives" title="Link to this definition">¶</a></dt>
+<dd><p>How many objectives the model has (1 unless <code class="code docutils literal notranslate"><span class="pre">set_objective_n</span></code> added others).</p>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="horatio.Model.num_vars">
 <span class="sig-name descname"><span class="pre">num_vars</span></span><a class="headerlink" href="#horatio.Model.num_vars" title="Link to this definition">¶</a></dt>
 <dd><p>see <code class="code docutils literal notranslate"><span class="pre">num_live_vars</span></code>.</p>
@@ -552,15 +610,22 @@ unchanged since that solve.</p>
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.read" title="Link to this definition">¶</a></dt>
 <dd><p>Read a problem file (MPS, LP, CBF or <code class="code docutils literal notranslate"><span class="pre">.nl</span></code>, by the extension, optionally <code class="code docutils literal notranslate"><span class="pre">.gz</span></code>, unless <code class="code docutils literal notranslate"><span class="pre">format</span></code> names it) as
 a <code class="code docutils literal notranslate"><span class="pre">Model</span></code>: its columns (bounds, types, an MPS or LP file’s names), rows, second-order cones and objective in
-the file’s sense; exponential and power cones as the cones themselves. Semidefinite cones are refused for now
-(<code class="code docutils literal notranslate"><span class="pre">horatio.read</span></code> takes them). A file that cannot be opened raises OSError.</p>
+the file’s sense; exponential, power and semidefinite cones as the cones themselves, and rotated cones as power
+cones with exponent ½. Indicator constraints,
+SOS sets and semi-continuous columns (MPS, LP), and piecewise-linear terms, logical and conditional
+expressions, logical constraints and complementarity rows (<code class="code docutils literal notranslate"><span class="pre">.nl</span></code>) become the model’s general constraints,
+lowered from the bounds at each solve, so a bound changed after the read is followed; their big-Ms come from
+the variables’ own bounds, and where a file relies on a bound only its constraints imply, the solve names the
+variable that needs one. An <code class="code docutils literal notranslate"><span class="pre">.nl</span></code> if-then-else whose two values differ by more than a constant is refused
+(<code class="code docutils literal notranslate"><span class="pre">horatio.read</span></code> takes it). A file that cannot be opened raises OSError.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="horatio.Model.remove">
 <span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.remove" title="Link to this definition">¶</a></dt>
-<dd><p>Removes a constraint (a row block or an atom constraint) or a variable block. Other handles keep their meaning;
-a later result gives a removed constraint a dual of 0. A removed variable stays in place at 0 with no entries
+<dd><p>Removes a constraint (a row block, an atom constraint, or a general constraint: indicator, SOS,
+piecewise-linear, complementarity, AND, OR) or a variable block. Other handles keep their meaning; a later
+result gives a removed constraint a dual of 0. A removed variable stays in place at 0 with no entries
 (its coefficients in rows and in the objective go with it) and is refused in any later use; a cone constraint
 or objective term on it is refused, naming it: remove that first.</p>
 </dd></dl>
@@ -624,6 +689,18 @@ are kept).</p>
 <span class="sig-name descname"><span class="pre">set_objective_coeffs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.set_objective_coeffs" title="Link to this definition">¶</a></dt>
 <dd><p>Sets the linear objective coefficients of variables <code class="code docutils literal notranslate"><span class="pre">x</span></code> (one value or one per variable); the rest of the
 objective is kept.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.Model.set_objective_n">
+<span class="sig-name descname"><span class="pre">set_objective_n</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rel_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.Model.set_objective_n" title="Link to this definition">¶</a></dt>
+<dd><p>Objective <code class="code docutils literal notranslate"><span class="pre">index</span></code> of a model with several: a linear <code class="code docutils literal notranslate"><span class="pre">expr</span></code> with its <code class="code docutils literal notranslate"><span class="pre">priority</span></code>
+(higher is solved first), <code class="code docutils literal notranslate"><span class="pre">weight</span></code> (objectives of one priority are summed with their weights) and tolerances.
+Every objective takes the model’s sense, set by <code class="code docutils literal notranslate"><span class="pre">minimize</span></code>, <code class="code docutils literal notranslate"><span class="pre">maximize</span></code> or <code class="code docutils literal notranslate"><span class="pre">set_objective</span></code>; a negative weight
+turns an objective the other way. Index 0 is the model’s own objective: <code class="code docutils literal notranslate"><span class="pre">expr</span></code> replaces it, or None keeps it and
+sets only its priority, weight and tolerances. None for another index removes that objective. Once a
+priority’s stage is solved, later stages keep its weighted sum within max(abs_tol, rel_tol·abs(value)) of the
+value found. <code class="code docutils literal notranslate"><span class="pre">r.objectives</span></code> gives each objective’s value, in index order.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -986,6 +1063,17 @@ variable bound, or as the scale of a quadratic term.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="horatio.GenConstr">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">GenConstr</span></span><a class="headerlink" href="#horatio.GenConstr" title="Link to this definition">¶</a></dt>
+<dd><p>A block of general constraints (<code class="code docutils literal notranslate"><span class="pre">add_indicator</span></code>, <code class="code docutils literal notranslate"><span class="pre">add_sos</span></code>, <code class="code docutils literal notranslate"><span class="pre">add_pwl</span></code>): what <code class="code docutils literal notranslate"><span class="pre">remove</span></code> takes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="horatio.GenConstr.size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#horatio.GenConstr.size" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="horatio.NLConstraint">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">NLConstraint</span></span><a class="headerlink" href="#horatio.NLConstraint" title="Link to this definition">¶</a></dt>
 <dd><p>A nonlinear constraint of a model (<code class="code docutils literal notranslate"><span class="pre">add_constraint(f</span> <span class="pre">&lt;=</span> <span class="pre">b)</span></code> with f an <code class="code docutils literal notranslate"><span class="pre">NLExpr</span></code>).</p>
@@ -1289,15 +1377,21 @@ solving).</p>
 <li><a class="reference internal" href="#">Modelling</a><ul>
 <li><a class="reference internal" href="#model">Model</a><ul>
 <li><a class="reference internal" href="#horatio.Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul>
+<li><a class="reference internal" href="#horatio.Model.add_and"><code class="docutils literal notranslate"><span class="pre">Model.add_and()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.add_complementarity"><code class="docutils literal notranslate"><span class="pre">Model.add_complementarity()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_constr"><code class="docutils literal notranslate"><span class="pre">Model.add_constr()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_constraint"><code class="docutils literal notranslate"><span class="pre">Model.add_constraint()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_constrs"><code class="docutils literal notranslate"><span class="pre">Model.add_constrs()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_factor_quad"><code class="docutils literal notranslate"><span class="pre">Model.add_factor_quad()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.add_indicator"><code class="docutils literal notranslate"><span class="pre">Model.add_indicator()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.add_or"><code class="docutils literal notranslate"><span class="pre">Model.add_or()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_param"><code class="docutils literal notranslate"><span class="pre">Model.add_param()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_perspective"><code class="docutils literal notranslate"><span class="pre">Model.add_perspective()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_psd"><code class="docutils literal notranslate"><span class="pre">Model.add_psd()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_psd_constraint"><code class="docutils literal notranslate"><span class="pre">Model.add_psd_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.add_pwl"><code class="docutils literal notranslate"><span class="pre">Model.add_pwl()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_rows"><code class="docutils literal notranslate"><span class="pre">Model.add_rows()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.add_sos"><code class="docutils literal notranslate"><span class="pre">Model.add_sos()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_univariate"><code class="docutils literal notranslate"><span class="pre">Model.add_univariate()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_var"><code class="docutils literal notranslate"><span class="pre">Model.add_var()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.add_vars"><code class="docutils literal notranslate"><span class="pre">Model.add_vars()</span></code></a></li>
@@ -1313,6 +1407,7 @@ solving).</p>
 <li><a class="reference internal" href="#horatio.Model.num_constraints"><code class="docutils literal notranslate"><span class="pre">Model.num_constraints</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.num_live_constraints"><code class="docutils literal notranslate"><span class="pre">Model.num_live_constraints</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.num_live_vars"><code class="docutils literal notranslate"><span class="pre">Model.num_live_vars</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.num_objectives"><code class="docutils literal notranslate"><span class="pre">Model.num_objectives</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.num_vars"><code class="docutils literal notranslate"><span class="pre">Model.num_vars</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.optimize"><code class="docutils literal notranslate"><span class="pre">Model.optimize()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.param_by_name"><code class="docutils literal notranslate"><span class="pre">Model.param_by_name()</span></code></a></li>
@@ -1331,6 +1426,7 @@ solving).</p>
 <li><a class="reference internal" href="#horatio.Model.set_factor_data"><code class="docutils literal notranslate"><span class="pre">Model.set_factor_data()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.set_objective"><code class="docutils literal notranslate"><span class="pre">Model.set_objective()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.set_objective_coeffs"><code class="docutils literal notranslate"><span class="pre">Model.set_objective_coeffs()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.Model.set_objective_n"><code class="docutils literal notranslate"><span class="pre">Model.set_objective_n()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.set_param"><code class="docutils literal notranslate"><span class="pre">Model.set_param()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.set_start"><code class="docutils literal notranslate"><span class="pre">Model.set_start()</span></code></a></li>
 <li><a class="reference internal" href="#horatio.Model.solve"><code class="docutils literal notranslate"><span class="pre">Model.solve()</span></code></a></li>
@@ -1408,6 +1504,10 @@ solving).</p>
 <li><a class="reference internal" href="#horatio.ConeConstraint.size"><code class="docutils literal notranslate"><span class="pre">ConeConstraint.size</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#horatio.GenConstr"><code class="docutils literal notranslate"><span class="pre">GenConstr</span></code></a><ul>
+<li><a class="reference internal" href="#horatio.GenConstr.size"><code class="docutils literal notranslate"><span class="pre">GenConstr.size</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#horatio.NLConstraint"><code class="docutils literal notranslate"><span class="pre">NLConstraint</span></code></a></li>
 <li><a class="reference internal" href="#horatio.NLExpr"><code class="docutils literal notranslate"><span class="pre">NLExpr</span></code></a><ul>
 <li><a class="reference internal" href="#horatio.NLExpr.X"><code class="docutils literal notranslate"><span class="pre">NLExpr.X</span></code></a></li>
@@ -1466,7 +1566,7 @@ solving).</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="../_static/documentation_options.js?v=a7202276"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

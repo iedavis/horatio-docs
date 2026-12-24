@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html"><link rel="prev" title="Getting started with Horatio from cvxpy" href="cvxpy.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Horatio user guide - Horatio 0.7.6</title>
+        <title>Horatio user guide - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -383,13 +383,13 @@ it off.</p></li>
 <td><p><code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> (the best answer found, not proven optimal)</p></td>
 </tr>
 <tr class="row-even"><td><p>time, node, work or iteration limit, no answer found</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SOLVER_ERROR</span></code> (cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>; see below)</p></td>
 </tr>
 <tr class="row-odd"><td><p>solution limit or objective target reached</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> (the answer found; <code class="docutils literal notranslate"><span class="pre">solver_stats.extra_stats[&quot;status&quot;]</span></code> says <code class="docutils literal notranslate"><span class="pre">SolutionLimit</span></code> or <code class="docutils literal notranslate"><span class="pre">ObjectiveTarget</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td><p>interior point stopped short of its tolerances, answer meets the reduced ones</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> or <code class="docutils literal notranslate"><span class="pre">UNBOUNDED_INACCURATE</span></code> (with an answer, <code class="docutils literal notranslate"><span class="pre">solver_stats.extra_stats[&quot;stats&quot;][&quot;stopped_short&quot;]</span></code> says what stopped it: <code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">TimeLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkLimit</span></code> or <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code> (<code class="docutils literal notranslate"><span class="pre">solver_stats.extra_stats[&quot;stats&quot;][&quot;stopped_short&quot;]</span></code> says what stopped it: <code class="docutils literal notranslate"><span class="pre">IterationLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">TimeLimit</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkLimit</span></code> or <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>numerical failure, with an answer in hand</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code></p></td>
@@ -400,8 +400,18 @@ it off.</p></li>
 </tbody>
 </table>
 </div>
-<p>The interior point’s reduced tolerances are 5e-5 on the gap and 1e-4 on feasibility. A constraint whose variables
-cancel and whose constant cannot hold makes the problem <code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>.</p>
+<p>The interior point’s reduced tolerances are 5e-5 on the gap and 1e-4 on feasibility. <code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code> and <code class="docutils literal notranslate"><span class="pre">UNBOUNDED</span></code>
+are given only where they are proved on the problem as given. A constraint whose variables cancel and whose constant
+cannot hold makes the problem <code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>.</p>
+<p>When a limit is reached before any answer is found, cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>. Its message does not name the limit,
+and the problem’s <code class="docutils literal notranslate"><span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">solver_stats</span></code> are not updated; with <code class="docutils literal notranslate"><span class="pre">verbose=True</span></code> Horatio’s log names the limit
+reached. To try again with more room:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">(),</span> <span class="n">time_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">cp</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">SolverError</span><span class="p">:</span>
+    <span class="n">prob</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">Horatio</span><span class="p">(),</span> <span class="n">time_limit</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>  <span class="c1"># no answer in 10 s (or a numerical failure)</span>
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">prob.solver_stats.num_iters</span></code> counts branch-and-bound nodes for a mixed-integer problem, simplex iterations for an LP
 and interior-point iterations otherwise.</p>
 </section>
@@ -463,7 +473,7 @@ side and ranged rows <code class="docutils literal notranslate"><span class="pre
 constraints, <code class="docutils literal notranslate"><span class="pre">SOS</span></code> (<code class="docutils literal notranslate"><span class="pre">S1::</span></code>/<code class="docutils literal notranslate"><span class="pre">S2::</span></code> sets), and quadratic terms in constraints (<code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">x</span> <span class="pre">^</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">]</span></code>, no <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">2</span></code>).
 Rejected: indicator constraints (<code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>).</p></li>
 <li><p><strong>CBF</strong> (the Conic Benchmark Format, versions 1 to 3): VAR, CON, INT, OBJSENSE, OBJACOORD, OBJBCOORD, ACOORD,
-BCOORD and POWCONES, with the cones F, L+, L-, L=, Q, QR (as a second-order cone), EXP (CBF’s order (t, s, r),
+BCOORD and POWCONES, with the cones F, L+, L-, L=, Q, QR (as a power cone with exponent ½), EXP (CBF’s order (t, s, r),
 t ≥ s·exp(r/s), mapped onto <code class="docutils literal notranslate"><span class="pre">(&quot;ep&quot;,</span> <span class="pre">1)</span></code>’s (r, s, t)) and the 3-dimensional power cone with two parameters, and
 the dual cones EXP* and POW* (with POW*CONES), mapped exactly onto the primal ones, and the semidefinite parts:
 matrix variables (PSDVAR, one variable per entry of the lower triangle) and matrix constraints (PSDCON), with their
@@ -575,6 +585,67 @@ below −1e-9 of its largest entry (in the objective’s sense). An objective th
 accepted and handed to the solver as given.</p>
 <p><code class="docutils literal notranslate"><span class="pre">m.minimize(e)</span></code>, <code class="docutils literal notranslate"><span class="pre">m.maximize(e)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.set_objective(e,</span> <span class="pre">sense=)</span></code> set the objective. <code class="docutils literal notranslate"><span class="pre">m.get_objective()</span></code> returns its
 linear and quadratic part, and <code class="docutils literal notranslate"><span class="pre">m.sense</span></code> is “minimize” or “maximize”.</p>
+</section>
+<section id="general-constraints-indicators-sos-sets-piecewise-linear-functions-complementarity-and-and-or">
+<h3>General constraints: indicators, SOS sets, piecewise-linear functions, complementarity, AND and OR<a class="headerlink" href="#general-constraints-indicators-sos-sets-piecewise-linear-functions-complementarity-and-and-or" title="Link to this heading">¶</a></h3>
+<p>Each of these returns a <code class="docutils literal notranslate"><span class="pre">GenConstr</span></code>, which <code class="docutils literal notranslate"><span class="pre">m.remove</span></code>, <code class="docutils literal notranslate"><span class="pre">m.constraint(name)</span></code>, copies and pickling take. They become
+rows, with binary variables where needed, at each solve, from the variables’ bounds as they stand then: a bound
+changed later is followed. A bound they need that is infinite is refused at the solve, naming the constraint and the
+variable.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">m.add_indicator(z,</span> <span class="pre">val,</span> <span class="pre">c)</span></code>: the constraint <code class="docutils literal notranslate"><span class="pre">c</span></code> (<code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">&gt;=</span> <span class="pre">b</span></code> or <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">==</span> <span class="pre">b</span></code>; a block of rows takes one binary
+<code class="docutils literal notranslate"><span class="pre">z</span></code> for all of them or one per row) holds where <code class="docutils literal notranslate"><span class="pre">z</span></code> equals <code class="docutils literal notranslate"><span class="pre">val</span></code> (0 or 1), and is free otherwise. Each variable in
+<code class="docutils literal notranslate"><span class="pre">c</span></code> needs a finite bound on the side that can break the row.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m.add_sos(sos_type,</span> <span class="pre">vars,</span> <span class="pre">weights=None)</span></code>: type 1 allows at most one of <code class="docutils literal notranslate"><span class="pre">vars</span></code> to be nonzero; type 2 at most two,
+next to each other in the order of <code class="docutils literal notranslate"><span class="pre">weights</span></code> (distinct; 1, 2, … by default). Each member needs finite bounds on
+the sides of 0 it can reach.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m.add_pwl(x,</span> <span class="pre">y,</span> <span class="pre">xpts,</span> <span class="pre">ypts,</span> <span class="pre">sense=&quot;=&quot;)</span></code>: <code class="docutils literal notranslate"><span class="pre">y</span></code> equal to (<code class="docutils literal notranslate"><span class="pre">&quot;=&quot;</span></code>), at least (<code class="docutils literal notranslate"><span class="pre">&quot;&gt;=&quot;</span></code>) or at most (<code class="docutils literal notranslate"><span class="pre">&quot;&lt;=&quot;</span></code>) the
+piecewise-linear function through the points (<code class="docutils literal notranslate"><span class="pre">xpts</span></code> increasing), continued past the end points by the end
+segments’ slopes. <code class="docutils literal notranslate"><span class="pre">y</span></code> at least a convex function, or at most a concave one, needs rows only; anything else takes
+binaries to choose the segment, and <code class="docutils literal notranslate"><span class="pre">x</span></code> then needs finite bounds where they lie past the end points.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m.add_complementarity(c1,</span> <span class="pre">c2)</span></code>: two inequalities (<code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">&gt;=</span> <span class="pre">b</span></code> or <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code>, rows paired one to one) that both hold,
+at least one of each pair with equality: <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> with <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> gives x, f ≥ 0 and x·f = 0. A binary per pair
+chooses the side that holds with equality, so each variable needs a finite bound on the side that can move its row
+away from equality.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m.add_and(r,</span> <span class="pre">vars)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.add_or(r,</span> <span class="pre">vars)</span></code>: the binary <code class="docutils literal notranslate"><span class="pre">r</span></code> is 1 exactly when every binary in <code class="docutils literal notranslate"><span class="pre">vars</span></code> is 1 (AND),
+or when at least one is (OR). These are rows on the binaries alone. With indicator constraints, and <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">z</span></code> for
+“not”, they write any logical condition; an if-then-else value is two indicator constraints.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">hz</span><span class="o">.</span><span class="n">Model</span><span class="p">()</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_vars</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_vars</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_indicator</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span>                  <span class="c1"># x_i = 0 unless z_i = 1</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">()</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">q</span> <span class="o">==</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_pwl</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"&gt;="</span><span class="p">)</span>    <span class="c1"># c at least 1 per unit up to 5, then 2 per unit</span>
+<span class="n">m</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">m.write(path)</span></code> writes these as their rows (binaries included), so the file solves to the same answer.
+<code class="docutils literal notranslate"><span class="pre">hz.Model.read(path)</span></code> takes indicator constraints, SOS sets and semi-continuous columns from MPS and LP files, and
+piecewise-linear terms, logical and conditional expressions, logical constraints and complementarity rows from <code class="docutils literal notranslate"><span class="pre">.nl</span></code>
+files, as general constraints. Their big-Ms come from the variables’ own bounds: where a file relies on a bound that
+only its constraints imply, the solve names the variable that needs one (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> uses the implied bounds).</p>
+</section>
+<section id="several-objectives">
+<h3>Several objectives<a class="headerlink" href="#several-objectives" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">m.set_objective_n(e,</span> <span class="pre">index,</span> <span class="pre">priority=0,</span> <span class="pre">weight=1.0,</span> <span class="pre">abs_tol=1e-6,</span> <span class="pre">rel_tol=0.0)</span></code> sets objective <code class="docutils literal notranslate"><span class="pre">index</span></code> of a model
+with several. Each is linear and takes the model’s sense, set by <code class="docutils literal notranslate"><span class="pre">minimize</span></code>, <code class="docutils literal notranslate"><span class="pre">maximize</span></code> or <code class="docutils literal notranslate"><span class="pre">set_objective</span></code> (a negative
+<code class="docutils literal notranslate"><span class="pre">weight</span></code> turns one the other way). Objectives are solved in priority order, highest first, and those of one priority
+are added with their weights. Once a priority is solved, later ones keep its weighted sum within
+max(<code class="docutils literal notranslate"><span class="pre">abs_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">rel_tol</span></code>·|value|) of the value found. Index 0 is the model’s own objective: <code class="docutils literal notranslate"><span class="pre">e</span></code> replaces it, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> keeps it and sets only its priority, weight and tolerances; <code class="docutils literal notranslate"><span class="pre">None</span></code> for another index removes that objective.
+<code class="docutils literal notranslate"><span class="pre">m.num_objectives</span></code> counts them, and <code class="docutils literal notranslate"><span class="pre">r.objectives</span></code> gives each one’s value at the answer, in index order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">set_objective_n</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>         <span class="c1"># the objective above: cost, solved second</span>
+<span class="n">m</span><span class="o">.</span><span class="n">set_objective_n</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>      <span class="c1"># fewest names held, solved first</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="n">r</span><span class="o">.</span><span class="n">objectives</span>                                   <span class="c1"># [cost, names held]</span>
+</pre></div>
+</div>
 </section>
 <section id="solving-and-the-result">
 <h3>Solving and the result<a class="headerlink" href="#solving-and-the-result" title="Link to this heading">¶</a></h3>
@@ -933,7 +1004,7 @@ problem: the answer is the best integer-feasible point the search found, with no
 in the local sense <code class="docutils literal notranslate"><span class="pre">nlp=True</span></code> uses, where it is a local optimum in the continuous variables at its integers (a
 re-solve with the integers fixed converged), else <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>. Variable values given before the solve are the root’s start (a different start can
 find a different answer). <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> (default 1000), <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> and <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> limit the whole search
-(<code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> when reached with a point; <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> when reached before any point was found). No integer-feasible point found is reported
+(<code class="docutils literal notranslate"><span class="pre">USER_LIMIT</span></code> when reached with a point; <code class="docutils literal notranslate"><span class="pre">SOLVER_ERROR</span></code>, so that cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>, when reached before any point was found). No integer-feasible point found is reported
 <code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>, which is a proof only where the integer variables’ bounds hold no integer.
 <code class="docutils literal notranslate"><span class="pre">prob.solver_stats.extra_stats</span></code> gives <code class="docutils literal notranslate"><span class="pre">nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">solutions</span></code> (better points accepted), <code class="docutils literal notranslate"><span class="pre">pruned_infeasible</span></code>,
 <code class="docutils literal notranslate"><span class="pre">dropped_numerical</span></code> (nodes whose solve failed, parts of the search skipped), <code class="docutils literal notranslate"><span class="pre">root_status</span></code> and <code class="docutils literal notranslate"><span class="pre">reason</span></code>. A convex
@@ -946,7 +1017,7 @@ that is not convex it can be wrong, and the reason in the stats says so. Each no
 duality and needs every variable bounded on the side its gradient points to: give variables finite bounds where you
 can (a variable with no bound, an epigraph variable say, can leave a node without one, and the result is then
 <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code> with the gap not reached). No integer-feasible point with every node closed by a proof is
-<code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>; with nodes left open, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">INFEASIBLE</span></code>; with nodes left open, <code class="docutils literal notranslate"><span class="pre">SOLVER_ERROR</span></code> (cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>).</p>
 </section>
 <section id="writing-models-that-solve-fast">
 <h2>Writing models that solve fast<a class="headerlink" href="#writing-models-that-solve-fast" title="Link to this heading">¶</a></h2>
@@ -1078,6 +1149,8 @@ model, the big-M links probably don’t have the plain two-variable form.</p>
 <li><a class="reference internal" href="#building-a-model-in-python-horatio-model">Building a model in Python (<code class="docutils literal notranslate"><span class="pre">horatio.Model</span></code>)</a><ul>
 <li><a class="reference internal" href="#variables-expressions-and-constraints">Variables, expressions and constraints</a></li>
 <li><a class="reference internal" href="#nonlinear-terms-with-or-without-integers">Nonlinear terms, with or without integers</a></li>
+<li><a class="reference internal" href="#general-constraints-indicators-sos-sets-piecewise-linear-functions-complementarity-and-and-or">General constraints: indicators, SOS sets, piecewise-linear functions, complementarity, AND and OR</a></li>
+<li><a class="reference internal" href="#several-objectives">Several objectives</a></li>
 <li><a class="reference internal" href="#solving-and-the-result">Solving and the result</a></li>
 <li><a class="reference internal" href="#changing-a-model-and-solving-again">Changing a model and solving again</a></li>
 <li><a class="reference internal" href="#copies-and-pickling">Copies and pickling</a></li>
@@ -1100,7 +1173,7 @@ model, the big-M links probably don’t have the plain two-variable form.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

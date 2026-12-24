@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Modelling" href="reference/modelling.html"><link rel="prev" title="N queens" href="examples/puzzles/n-queens.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>What’s new - Horatio 0.7.6</title>
+        <title>What’s new - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -320,11 +320,121 @@
           <section id="what-s-new">
 <span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>0.7.6 replaces 0.7.5, which was withdrawn from PyPI on the day it was released (see the first item under Fixes).
-This list covers both, compared with 0.7.0.</p>
+<span id="077-2026-12-24"></span><h2>0.7.7 (2026-12-24)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="changes-that-may-need-action">
 <h3>Changes that may need action<a class="headerlink" href="#changes-that-may-need-action" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>A limit reached before any answer now raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code> in cvxpy.</strong> A time, node, work or iteration limit
+reached before any answer was found used to give cvxpy’s <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code>, though nothing about
+infeasibility had been shown. It is now <code class="docutils literal notranslate"><span class="pre">SOLVER_ERROR</span></code>, so cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>, as for a numerical failure
+with no answer. The same holds for cvxpy’s nonlinear route (<code class="docutils literal notranslate"><span class="pre">nlp=True</span></code>) stopped at a limit with no point. A short
+limit on a hard mixed-integer problem can now raise where it returned before: wrap such solves in
+<code class="docutils literal notranslate"><span class="pre">try:</span> <span class="pre">...</span> <span class="pre">except</span> <span class="pre">cvxpy.error.SolverError:</span> <span class="pre">...</span></code>. cvxpy raises before it records the solve’s status and statistics,
+and its message does not name the limit; <code class="docutils literal notranslate"><span class="pre">verbose=True</span></code> shows Horatio’s log, which does. Results from <code class="docutils literal notranslate"><span class="pre">Model</span></code>,
+<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> and the SciPy-style functions are unchanged.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Infeasible</span></code> and <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> only when proved.</strong> The interior point’s own test could call a feasible problem
+with large data infeasible (min ½x² over x ≥ 10⁸ was one), and a search could drop the optimum of a mixed-integer
+problem on such a verdict. A verdict is now checked on the problem as given before it is returned; where it cannot
+be proved, the problem is solved once more with no verdict allowed, and returns its answer or <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>.
+What this changes in results:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Infeasible</span></code> and <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> are never of reduced accuracy now. Through cvxpy, <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">UNBOUNDED_INACCURATE</span></code> from the interior point become <code class="docutils literal notranslate"><span class="pre">infeasible</span></code> or <code class="docutils literal notranslate"><span class="pre">unbounded</span></code>, or a <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>.</p></li>
+<li><p>A solve stopped by an iteration, work or time limit reports the limit, never <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code>.</p></li>
+<li><p>The dual status <code class="docutils literal notranslate"><span class="pre">CertificateInaccurate</span></code> is no longer given (the name stays).</p></li>
+<li><p>A solve that ends on a verdict does extra solves for the check, within the limits you set.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">GapNotReached</span></code>, not <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>,</strong> where a mixed-integer search fell short of closing a node only by the
+solver’s dual tolerance. Nothing failed, so the answer and bound are returned (cvxpy: <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>).</p></li>
+<li><p><strong>Answers are checked on the constraints they break.</strong> Beside constraints that are nearly parallel, or with a
+nearly singular quadratic objective, an answer that used to come back <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> may now be marked inaccurate
+(<code class="docutils literal notranslate"><span class="pre">stopped_short</span></code> is <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>; cvxpy: <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>), and the objective and bound are recomputed on
+the problem as given. An answer that breaks them by more than reduced accuracy allows is solved again, first
+without scaling and then with a smaller regularization, and otherwise ends with <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code> and no answer
+(cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code>).</p></li>
+<li><p><strong>A search that reaches its time limit reports <code class="docutils literal notranslate"><span class="pre">TimeLimit</span></code>.</strong> Where the work limit and the time limit were both
+reached, a mixed-integer search reported <code class="docutils literal notranslate"><span class="pre">WorkLimit</span></code>, though a step before it could have been cut short by the
+clock. It now reports <code class="docutils literal notranslate"><span class="pre">TimeLimit</span></code>, and a <code class="docutils literal notranslate"><span class="pre">Model</span></code> result whose search ran to its time limit is marked
+<code class="docutils literal notranslate"><span class="pre">repeatable=False</span></code> whatever its status.</p></li>
+<li><p><strong>Stopping points move.</strong> A solve repeated with the same <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> or <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> can stop at a different
+point than on 0.7.6: cut separation at the root now counts as work, and the RINS and swap heuristics run again
+only after a real improvement of the answer.</p></li>
+<li><p><strong>Messages.</strong> A refusal while converting a problem is its message alone, no longer wrapped as
+<code class="docutils literal notranslate"><span class="pre">Unsupported(&quot;...&quot;)</span></code>.</p></li>
+<li><p><strong>Statistics.</strong> The <code class="docutils literal notranslate"><span class="pre">qp_fixed_switches</span></code> entry is removed (it was always 0).</p></li>
+</ul>
+</section>
+<section id="building-models">
+<h3>Building models<a class="headerlink" href="#building-models" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>General constraints in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">m.add_indicator(z,</span> <span class="pre">1,</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">4)</span></code> holds a constraint only where a binary
+takes a value; <code class="docutils literal notranslate"><span class="pre">m.add_sos</span></code> adds SOS1 and SOS2 sets; <code class="docutils literal notranslate"><span class="pre">m.add_pwl(x,</span> <span class="pre">y,</span> <span class="pre">xs,</span> <span class="pre">ys)</span></code> makes <code class="docutils literal notranslate"><span class="pre">y</span></code> equal to, at least or at
+most the piecewise-linear function through the points; <code class="docutils literal notranslate"><span class="pre">m.add_complementarity(x</span> <span class="pre">&gt;=</span> <span class="pre">0,</span> <span class="pre">f</span> <span class="pre">&gt;=</span> <span class="pre">0)</span></code> makes both hold,
+at least one with equality; <code class="docutils literal notranslate"><span class="pre">m.add_and</span></code> and <code class="docutils literal notranslate"><span class="pre">m.add_or</span></code> make a binary the AND or OR of others. Each returns a
+<code class="docutils literal notranslate"><span class="pre">GenConstr</span></code>, which <code class="docutils literal notranslate"><span class="pre">m.remove</span></code>, copies and pickling take. They become rows from the variables’ bounds at each solve,
+so a changed bound is followed; a bound they need that is infinite is refused, naming it.</p></li>
+<li><p><strong>Several objectives.</strong> <code class="docutils literal notranslate"><span class="pre">m.set_objective_n(expr,</span> <span class="pre">index,</span> <span class="pre">priority,</span> <span class="pre">weight,</span> <span class="pre">abs_tol,</span> <span class="pre">rel_tol)</span></code> gives a model several
+linear objectives, solved in priority order with each held within its tolerance while the next is solved, and
+added by weight within a priority. <code class="docutils literal notranslate"><span class="pre">r.objectives</span></code> gives each one’s value.</p></li>
+<li><p><strong>Non-convex models on request.</strong> <code class="docutils literal notranslate"><span class="pre">m.solve(nonconvex=&quot;local&quot;)</span></code> sends a model whose quadratic objective is not
+convex in its sense, or that has a nonlinear term with no convex form, to the smooth nonlinear (NLP) engine: a
+local optimum with no bound, or with integers the best integer-feasible point a search found. The new statuses are
+<code class="docutils literal notranslate"><span class="pre">LocallyOptimal</span></code> and <code class="docutils literal notranslate"><span class="pre">LocallyInfeasible</span></code>. <code class="docutils literal notranslate"><span class="pre">horatio.read(path,</span> <span class="pre">nonconvex=&quot;local&quot;)</span></code> does the same for an MPS or LP
+file. The default is still to refuse, and the message says how to ask.</p></li>
+<li><p><strong>New setting <code class="docutils literal notranslate"><span class="pre">feasibility_pump</span></code></strong> (default on) turns the feasibility pump of a mixed-integer search on or off.</p></li>
+</ul>
+</section>
+<section id="files-pyomo-ampl-and-jump">
+<h3>Files, Pyomo, AMPL and JuMP<a class="headerlink" href="#files-pyomo-ampl-and-jump" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Indicator constraints in MPS and LP files</strong> (<code class="docutils literal notranslate"><span class="pre">INDICATORS</span></code>, and <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-&gt;</span> <span class="pre">…</span></code>), read as big-M rows from the
+variables’ bounds.</p></li>
+<li><p><strong>More of the <code class="docutils literal notranslate"><span class="pre">.nl</span></code> format.</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">objno=k</span></code> (in <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> and on the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command) solves the k-th objective.</p></li>
+<li><p>Piecewise-linear terms (AMPL’s <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">pl_linearize</span> <span class="pre">0</span></code>).</p></li>
+<li><p>Logical conditions and complementarity: comparisons, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, if-then-else, implications, <code class="docutils literal notranslate"><span class="pre">count</span></code>
+and <code class="docutils literal notranslate"><span class="pre">numberof</span></code>, AMPL’s logical constraints and <code class="docutils literal notranslate"><span class="pre">complements</span></code>, Pyomo’s <code class="docutils literal notranslate"><span class="pre">pyomo.mpec</span></code> and <code class="docutils literal notranslate"><span class="pre">Expr_if</span></code>, JuMP’s <code class="docutils literal notranslate"><span class="pre">⟂</span></code>
+and <code class="docutils literal notranslate"><span class="pre">ifelse</span></code>, all held exactly with binary variables. A strict comparison on continuous values is held with a
+margin, the new setting <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code> (default 0.001).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">ceil</span></code> and <code class="docutils literal notranslate"><span class="pre">round</span></code> of a linear expression, held exactly.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Model.read</span></code> takes general constraints</strong>: indicator constraints, SOS sets and semi-continuous columns from MPS
+and LP files, and the constructs above from <code class="docutils literal notranslate"><span class="pre">.nl</span></code> files.</p></li>
+<li><p><strong>AMPL.</strong> The solution file repeats the <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file’s options as AMPL expects; reduced costs are no longer sent to
+AMPL, which computes <code class="docutils literal notranslate"><span class="pre">.rc</span></code> itself; <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code> passes the names to Horatio’s messages.</p></li>
+</ul>
+</section>
+<section id="fixes">
+<h3>Fixes<a class="headerlink" href="#fixes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Model.read</span></code> keeps a file’s rotated cones (CBF <code class="docutils literal notranslate"><span class="pre">QR</span></code>, rotated quadratic rows in MPS and LP files) as power cones
+with exponent ½, as <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> does. As second-order cones they could report <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> below the true minimum
+where one of the first two members was large and the other small.</p></li>
+<li><p>A continuous problem whose interior-point solve stops short (a numerical breakdown, too little progress, or the
+default iteration limit) is solved once more without its scaling, and the better answer is kept. Where that falls
+short too, it is solved a third time with a smaller regularization of its linear systems, and that answer is kept
+only where it meets the full tolerances: a problem whose objective coefficients are far larger than its
+constraints’ terms could end with no answer, or with an answer of reduced accuracy whose objective was well below
+the true minimum. Each further attempt counts toward the limits you set, so a problem that fails every way takes up
+to about three times as long. Where the time limit stops a further attempt, the result names it.</p></li>
+<li><p>The simplex root of a mixed-integer search no longer reports a feasible problem infeasible.</p></li>
+<li><p>An unbounded problem is no longer reported <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> where one very large bound made the residuals look small.</p></li>
+<li><p>A least-squares problem over a semidefinite matrix with a fixed diagonal reports a bound that holds when it stops
+short, and now stops at the time limit.</p></li>
+<li><p>When a problem is solved again after its data change, a change refused as invalid stays refused until that data
+is replaced; before, a later accepted change cleared the refusal and the solve answered for the earlier data.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>0.7.6 replaces 0.7.5, which was withdrawn from PyPI on the day it was released (see the first item under Fixes).
+This list covers both, compared with 0.7.0.</p>
+<section id="id3">
+<span id="changes-that-may-need-action-1"></span><h3>Changes that may need action<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>One name for each setting.</strong> Ten earlier setting names are retired. Using one now raises <code class="docutils literal notranslate"><span class="pre">UnknownSettingError</span></code>,
 which names its replacement:</p>
@@ -484,8 +594,8 @@ the best answer improve it (setting <code class="docutils literal notranslate"><
 A new setting, <code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code>, holds back square-tangent cuts until enough of them are violated.</p></li>
 </ul>
 </section>
-<section id="fixes">
-<h3>Fixes<a class="headerlink" href="#fixes" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>0.7.5 could report an infeasible problem as <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> with reduced accuracy</strong> (cvxpy: <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>),
 returning a point from early in the solve that broke the constraints. Such a solve now ends with <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code>
@@ -560,13 +670,20 @@ now refused there.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">What’s new</a><ul>
-<li><a class="reference internal" href="#id1">0.7.6 (2026-12-19)</a><ul>
+<li><a class="reference internal" href="#id1">0.7.7 (2026-12-24)</a><ul>
 <li><a class="reference internal" href="#changes-that-may-need-action">Changes that may need action</a></li>
+<li><a class="reference internal" href="#building-models">Building models</a></li>
+<li><a class="reference internal" href="#files-pyomo-ampl-and-jump">Files, Pyomo, AMPL and JuMP</a></li>
+<li><a class="reference internal" href="#fixes">Fixes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">0.7.6 (2026-12-19)</a><ul>
+<li><a class="reference internal" href="#id3">Changes that may need action</a></li>
 <li><a class="reference internal" href="#pyomo-ampl-and-jump">Pyomo, AMPL and JuMP</a></li>
 <li><a class="reference internal" href="#smooth-nonlinear-nlp-models-with-integers">Smooth nonlinear (NLP) models with integers</a></li>
 <li><a class="reference internal" href="#files">Files</a></li>
 <li><a class="reference internal" href="#faster-and-stronger-mixed-integer-searches">Faster and stronger mixed-integer searches</a></li>
-<li><a class="reference internal" href="#fixes">Fixes</a></li>
+<li><a class="reference internal" href="#id4">Fixes</a></li>
 </ul>
 </li>
 </ul>
@@ -580,7 +697,7 @@ now refused there.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

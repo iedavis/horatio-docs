@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Horatio user guide" href="user-guide.html"><link rel="prev" title="Horatio" href="index.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Getting started with Horatio from cvxpy - Horatio 0.7.6</title>
+        <title>Getting started with Horatio from cvxpy - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -428,7 +428,8 @@ warns that it did.</p>
 <li><p><strong>The gap.</strong> Horatio stops when its answer is proved within a relative gap of 1e-4 of the best possible. Set
 <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code> smaller, such as <code class="docutils literal notranslate"><span class="pre">mip_gap=1e-6</span></code>, to prove more.</p></li>
 <li><p><strong>Limits.</strong> With <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> or <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> reached, the status is <code class="docutils literal notranslate"><span class="pre">user_limit</span></code> and the variables hold the best
-answer found so far, not a proven optimum. If no answer was found, the status is <code class="docutils literal notranslate"><span class="pre">infeasible_inaccurate</span></code>.</p></li>
+answer found so far, not a proven optimum. If no answer was found, cvxpy raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code> (solve with
+<code class="docutils literal notranslate"><span class="pre">verbose=True</span></code> to see which limit was reached).</p></li>
 <li><p><strong>Statistics.</strong> <code class="docutils literal notranslate"><span class="pre">prob.solver_stats.num_iters</span></code> is the number of branch-and-bound nodes, and
 <code class="docutils literal notranslate"><span class="pre">prob.solver_stats.extra_stats</span></code> holds the bound, the gap, the nodes and further counters.</p></li>
 <li><p><strong>Duals.</strong> Mixed-integer problems return no duals. Continuous problems return them as cvxpy expects.</p></li>
@@ -653,7 +654,7 @@ started with <code class="docutils literal notranslate"><span class="pre">spawn<
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

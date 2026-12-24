@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Horatio from Pyomo, AMPL and JuMP" href="modelling-tools.html"><link rel="prev" title="Horatio user guide" href="user-guide.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Reading and writing problem files with Horatio (horatio.read, horatio.write) - Horatio 0.7.6</title>
+        <title>Reading and writing problem files with Horatio (horatio.read, horatio.write) - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -496,6 +496,14 @@ To look up a variable by name:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])}</span>
 </pre></div>
 </div>
+<p>To change a model and solve it again, read the file as a <code class="docutils literal notranslate"><span class="pre">Model</span></code> instead: <code class="docutils literal notranslate"><span class="pre">horatio.Model.read(&quot;model.mps&quot;)</span></code> (MPS, LP,
+CBF or <code class="docutils literal notranslate"><span class="pre">.nl</span></code>; see the user guide’s <em>Building a model in Python</em>). Indicator constraints, SOS sets and
+semi-continuous columns (MPS, LP), and piecewise-linear terms, logical and conditional expressions, logical
+constraints and complementarity rows (<code class="docutils literal notranslate"><span class="pre">.nl</span></code>), become the model’s general constraints, made into rows from the
+bounds at each solve, so a bound changed after the read is followed. Their big-Ms come from the variables’ own
+bounds: where a file relies on a bound that only its constraints imply, the solve names the variable that needs
+one (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> uses the implied bounds). An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> if-then-else whose two values differ by more than a constant
+is refused (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> takes it).</p>
 </section>
 <section id="each-format-in-detail">
 <span id="5-each-format-in-detail"></span><h2>5. Each format in detail<a class="headerlink" href="#each-format-in-detail" title="Link to this heading">¶</a></h2>
@@ -522,6 +530,8 @@ the objective row (each off-diagonal entry once, the lower or upper triangle), o
 <li><p><code class="docutils literal notranslate"><span class="pre">SC</span></code> makes a column semi-continuous (x = 0 or lower ≤ x ≤ upper, the bound’s value the upper bound), and <code class="docutils literal notranslate"><span class="pre">SI</span></code>
 semi-integer (the same, and integer). See <em>Semi-continuous variables</em> below.</p></li>
 <li><p>An <code class="docutils literal notranslate"><span class="pre">SOS</span></code> (or <code class="docutils literal notranslate"><span class="pre">SETS</span></code>) section gives SOS1 and SOS2 sets. See <em>SOS sets</em> below.</p></li>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">INDICATORS</span></code> section, one <code class="docutils literal notranslate"> <span class="pre">IF</span> <span class="pre">row</span> <span class="pre">z</span> <span class="pre">1</span></code> line per constraint, makes the row hold only where the binary <code class="docutils literal notranslate"><span class="pre">z</span></code>
+takes the value (1 or 0). See <em>Indicator constraints</em> below.</p></li>
 <li><p>A <code class="docutils literal notranslate"><span class="pre">QCMATRIX</span> <span class="pre">row</span></code> section gives that constraint’s quadratic part, every entry listed (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">1.5</span></code> adds 1.5·x·y, with no
 ½). See <em>Quadratic constraints</em> below.</p></li>
 </ul>
@@ -555,6 +565,8 @@ with no bounds is nonnegative, as in CPLEX.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">General</span></code> (integer), <code class="docutils literal notranslate"><span class="pre">Binary</span></code> and <code class="docutils literal notranslate"><span class="pre">Semi-continuous</span></code> (also <code class="docutils literal notranslate"><span class="pre">semi</span></code>, <code class="docutils literal notranslate"><span class="pre">semis</span></code>) sections, and <code class="docutils literal notranslate"><span class="pre">End</span></code>. A semi-continuous
 variable takes its bounds from <code class="docutils literal notranslate"><span class="pre">Bounds</span></code>; see <em>Semi-continuous variables</em> below.</p></li>
 <li><p>An <code class="docutils literal notranslate"><span class="pre">SOS</span></code> section gives SOS1 and SOS2 sets, <code class="docutils literal notranslate"><span class="pre">s1:</span> <span class="pre">S1::</span> <span class="pre">x:1</span> <span class="pre">y:2</span></code>; see <em>SOS sets</em> below.</p></li>
+<li><p>An indicator constraint, <code class="docutils literal notranslate"><span class="pre">c1:</span> <span class="pre">z</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-&gt;</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">4</span></code> (also <code class="docutils literal notranslate"><span class="pre">z=1-&gt;</span></code>), holds only where the binary <code class="docutils literal notranslate"><span class="pre">z</span></code> takes the
+value; see <em>Indicator constraints</em> below.</p></li>
 <li><p>A constraint may have quadratic terms in square brackets, <code class="docutils literal notranslate"><span class="pre">q1:</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">[</span> <span class="pre">x</span> <span class="pre">^</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">]</span> <span class="pre">&lt;=</span> <span class="pre">4</span></code>, with no <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">2</span></code>; see
 <em>Quadratic constraints</em> below.</p></li>
 </ul>
@@ -588,7 +600,7 @@ and the coefficients (OBJACOORD, OBJBCOORD, ACOORD, BCOORD), with semidefinite m
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QR</span></code></p></td>
 <td><p>rotated second-order: 2x₁x₂ ≥ ‖(x₃, …)‖², x₁, x₂ ≥ 0</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">(&quot;q&quot;,</span> <span class="pre">d)</span></code>, through ((x₁+x₂)/√2, (x₁−x₂)/√2, x₃, …)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(&quot;p&quot;,</span> <span class="pre">0.5)</span></code> on the three members, the 2 on one of the first two; with more, an added variable w ≥ ‖(x₃, …)‖ (a <code class="docutils literal notranslate"><span class="pre">(&quot;q&quot;,</span> <span class="pre">d</span> <span class="pre">−</span> <span class="pre">1)</span></code> cone) and <code class="docutils literal notranslate"><span class="pre">(&quot;p&quot;,</span> <span class="pre">0.5)</span></code> on (x₁, x₂, w)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXP</span></code></p></td>
 <td><p>exponential: t ≥ s·exp(r/s) for (t, s, r)</p></td>
@@ -656,6 +668,24 @@ followed by the extra variables of its cones (in the data and in <code class="do
 <p>SOS sets come as the suffixes <code class="docutils literal notranslate"><span class="pre">sosno</span></code> (a variable’s set: positive for SOS1, negative for SOS2) and <code class="docutils literal notranslate"><span class="pre">ref</span></code> (its weight),
 as Pyomo writes them, and are read as the binaries of <a class="reference internal" href="#sos-sets">SOS sets</a> below. A variable in two sets, an SOS2
 with weights on only some members, and the suffixes <code class="docutils literal notranslate"><span class="pre">sos</span></code>, <code class="docutils literal notranslate"><span class="pre">sosref</span></code> and <code class="docutils literal notranslate"><span class="pre">sospri</span></code> are refused.</p>
+<p><strong>Several objectives.</strong> <code class="docutils literal notranslate"><span class="pre">horatio.read(path,</span> <span class="pre">objno=2)</span></code> solves the file’s second objective (the first by default;
+<code class="docutils literal notranslate"><span class="pre">objno=0</span></code> looks for a feasible point only), and so does <code class="docutils literal notranslate"><span class="pre">objno=2</span></code> on the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command.</p>
+<p><strong>Piecewise-linear terms</strong>, which AMPL writes under <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">pl_linearize</span> <span class="pre">0</span></code>, are read exactly: as rows where the
+term is convex where it is minimised or bounded above (concave where maximised or bounded below), otherwise with
+SOS2 binaries over its variable’s range, which must then be finite (given, or implied by the constraints).</p>
+<p><strong>Logical conditions and complementarity.</strong> Comparisons, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, if-then-else, implications, iff,
+<code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">numberof</span></code>, AMPL’s logical constraints, and complementarity rows (written by AMPL’s <code class="docutils literal notranslate"><span class="pre">complements</span></code>,
+Pyomo’s <code class="docutils literal notranslate"><span class="pre">pyomo.mpec</span></code> and <code class="docutils literal notranslate"><span class="pre">Expr_if</span></code>, JuMP’s <code class="docutils literal notranslate"><span class="pre">⟂</span></code> and <code class="docutils literal notranslate"><span class="pre">ifelse</span></code>) are read exactly, as rows with binary variables.
+Their big-Ms come from the variables’ bounds or those the constraints imply (a complementarity row’s own sign
+included); an expression with no finite bounds, or one that is not affine, is refused, naming it. A strict
+comparison is exact on whole-number values (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">4</span></code>) and held with a margin on continuous ones:
+<code class="docutils literal notranslate"><span class="pre">strict_eps</span></code>, default 0.001 and at least 1e-5 (<code class="docutils literal notranslate"><span class="pre">horatio.read(path,</span> <span class="pre">strict_eps=1e-4)</span></code>; on the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command
+<code class="docutils literal notranslate"><span class="pre">strict_eps</span></code>, or AMPL’s <code class="docutils literal notranslate"><span class="pre">cvt:mip:eps</span></code>). AMPL’s <code class="docutils literal notranslate"><span class="pre">atleast</span></code>, <code class="docutils literal notranslate"><span class="pre">atmost</span></code> and <code class="docutils literal notranslate"><span class="pre">exactly</span></code> are refused, naming them. Such
+models have no duals.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">ceil</span></code> and <code class="docutils literal notranslate"><span class="pre">round</span></code></strong> of a linear expression are held exactly, each as an integer variable with rows
+on its argument, and need no bounds; <code class="docutils literal notranslate"><span class="pre">round</span></code> takes a halfway value to the even number, as AMPL does (2.5 to 2,
+3.5 to 4). Of a whole-number expression each is that expression; of any other nonlinear expression each is
+refused. <code class="docutils literal notranslate"><span class="pre">trunc</span></code>, remainders and integer division are refused, naming them.</p>
 <p>For a continuous model solved to optimality, the result also has the duals in the file’s own terms:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">row_dual</span></code>: one per row of the file, the change in the objective per unit change of the row’s bound (for a
@@ -668,7 +698,13 @@ minimisation, ≤ 0 where an upper side binds and ≥ 0 where a lower side binds
 <p>A model with no convex form and no SOS sets is solved by the local NLP engine, a primal-dual
 interior point with a filter line search, on the file’s own functions and their exact first and second derivatives.
 <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> returns a <code class="docutils literal notranslate"><span class="pre">LocalProblem</span></code> (its <code class="docutils literal notranslate"><span class="pre">route</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code> and its <code class="docutils literal notranslate"><span class="pre">reason</span></code> says why the convex route does not
-take the model), and its <code class="docutils literal notranslate"><span class="pre">solve</span></code> starts from the file’s start values (0 moved into the bounds where it gives none).</p>
+take the model), and its <code class="docutils literal notranslate"><span class="pre">solve</span></code> starts from the file’s start values (0 moved into the bounds where it gives none).
+<code class="docutils literal notranslate"><span class="pre">horatio.read(path,</span> <span class="pre">nonconvex=&quot;refuse&quot;)</span></code> refuses such an <code class="docutils literal notranslate"><span class="pre">.nl</span></code> model instead.</p>
+<p>An MPS or LP file whose quadratic objective, or one of whose quadratic constraints, is not convex in its sense takes
+this route on request: <code class="docutils literal notranslate"><span class="pre">horatio.read(path,</span> <span class="pre">nonconvex=&quot;local&quot;)</span></code> returns a <code class="docutils literal notranslate"><span class="pre">LocalProblem</span></code> over the file’s own variables
+and rows, in its order and sense (the file has no start values: 0 moved into the bounds), solved as below.
+Semi-continuous variables, SOS sets and indicator constraints are not taken there. Without the request such a file is
+refused, a constraint when it is read and the objective when it is solved, and the message says how to ask.</p>
 <p>The answer is a local optimum: no point near it is better, but another start may find a better one, and no bound is
 proved (<code class="docutils literal notranslate"><span class="pre">bound</span></code> and <code class="docutils literal notranslate"><span class="pre">gap</span></code> are NaN). The status says so:</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -766,7 +802,7 @@ result and writes <code class="docutils literal notranslate"><span class="pre">s
 <a class="reference internal" href="modelling-tools.html"><span class="std std-doc">Pyomo, AMPL and JuMP</span></a> covers using the command from each tool.</p>
 <p>Start values in the file (AMPL’s and Pyomo’s initial values) seed a mixed-integer search, completed from their
 integer values as any start is, and are where the local route starts. Where the modelling tool writes <code class="docutils literal notranslate"><span class="pre">stub.row</span></code> and <code class="docutils literal notranslate"><span class="pre">stub.col</span></code> beside the file (AMPL’s
-<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">auxfiles</span> <span class="pre">rc;</span></code>, Pyomo’s <code class="docutils literal notranslate"><span class="pre">symbolic_solver_labels=True</span></code>), refusals name the constraint, and <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> gives
+<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code>, Pyomo’s <code class="docutils literal notranslate"><span class="pre">symbolic_solver_labels=True</span></code>), refusals name the constraint, and <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> gives
 the names in <code class="docutils literal notranslate"><span class="pre">var_names</span></code> and <code class="docutils literal notranslate"><span class="pre">row_names</span></code>.</p>
 <p>The status goes back as AMPL’s <code class="docutils literal notranslate"><span class="pre">solve_result_num</span></code>:</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -854,6 +890,14 @@ quadratic cost, presolve recognises this shape and strengthens it into perspecti
 over the file’s variables only. The upper bound u must be finite: a semi-continuous variable without one is refused,
 naming it. A lower bound of 0 or below needs no binary, since x = 0 is then within the bounds already.</p>
 </section>
+<section id="indicator-constraints">
+<h3>Indicator constraints<a class="headerlink" href="#indicator-constraints" title="Link to this heading">¶</a></h3>
+<p>An indicator constraint holds only where its binary variable takes the given value, and is free otherwise. Horatio
+reads it as a big-M row: <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-&gt;</span> <span class="pre">a·x</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code> becomes a·x − b ≤ M·(1 − z), with M the largest value a·x − b takes on
+the variables’ bounds (for <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">-&gt;</span></code>, z in place of 1 − z; an equality gives both sides). A bound that M needs and
+that is infinite, a variable that is not binary, a quadratic row and the reverse forms (<code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;-&gt;</span></code>) are refused,
+naming them.</p>
+</section>
 </section>
 <section id="what-is-not-read-and-what-to-do-instead">
 <span id="6-what-is-not-read-and-what-to-do-instead"></span><h2>6. What is not read, and what to do instead<a class="headerlink" href="#what-is-not-read-and-what-to-do-instead" title="Link to this heading">¶</a></h2>
@@ -884,11 +928,7 @@ line and the feature. Nothing is approximated without saying so.</p>
 <td><p>MPS, LP</p></td>
 <td><p>give it bounds: the binaries that model the set need them</p></td>
 </tr>
-<tr class="row-even"><td><p>indicator constraints (<code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>, INDICATORS)</p></td>
-<td><p>MPS, LP</p></td>
-<td><p>a big-M row on a binary</p></td>
-</tr>
-<tr class="row-odd"><td><p>power cones other than 3-dimensional with two parameters</p></td>
+<tr class="row-even"><td><p>power cones other than 3-dimensional with two parameters</p></td>
 <td><p>CBF</p></td>
 <td><p>write the model in cvxpy</p></td>
 </tr>
@@ -910,7 +950,7 @@ line and the feature. Nothing is approximated without saying so.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">.nl</span></code></p></td>
 <td><p>reformulate the sets with binaries; the local route then searches it</p></td>
 </tr>
-<tr class="row-odd"><td><p>imported functions, logical constraints and conditional expressions, complementarity, atan2, floor, ceil, round, trunc and remainder</p></td>
+<tr class="row-odd"><td><p>imported functions, atan2, trunc, remainder, integer division, and AMPL’s <code class="docutils literal notranslate"><span class="pre">atleast</span></code>, <code class="docutils literal notranslate"><span class="pre">atmost</span></code> and <code class="docutils literal notranslate"><span class="pre">exactly</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.nl</span></code></p></td>
 <td><p>not supported</p></td>
 </tr>
@@ -1086,6 +1126,7 @@ solves it: through cvxpy, cvxpy’s constant objective term stays with cvxpy, an
 <li><a class="reference internal" href="#quadratic-constraints">Quadratic constraints</a></li>
 <li><a class="reference internal" href="#sos-sets">SOS sets</a></li>
 <li><a class="reference internal" href="#semi-continuous-variables">Semi-continuous variables</a></li>
+<li><a class="reference internal" href="#indicator-constraints">Indicator constraints</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#what-is-not-read-and-what-to-do-instead">6. What is not read, and what to do instead</a></li>
@@ -1102,7 +1143,7 @@ solves it: through cvxpy, cvxpy’s constant objective term stays with cvxpy, an
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

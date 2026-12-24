@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="SciPy-style linprog and milp" href="scipy.html"><link rel="prev" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Horatio from Pyomo, AMPL and JuMP - Horatio 0.7.6</title>
+        <title>Horatio from Pyomo, AMPL and JuMP - Horatio 0.7.7</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.6</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.6</span>
+  <span class="sidebar-brand-text">Horatio 0.7.7</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -372,6 +372,11 @@ engine starts on a nonconvex model, and seed the search of a mixed-integer one.<
 <p><strong>SOS sets</strong> (<code class="docutils literal notranslate"><span class="pre">SOSConstraint</span></code>, types 1 and 2) are read and solved as sets. <strong>Disjunctive models</strong> (<code class="docutils literal notranslate"><span class="pre">pyomo.gdp</span></code>) are
 solved after Pyomo’s <code class="docutils literal notranslate"><span class="pre">gdp.hull</span></code> or <code class="docutils literal notranslate"><span class="pre">gdp.bigm</span></code> transformation; the hull form of a convex disjunct is a perspective,
 which Horatio solves in its exact convex form.</p>
+<p><strong>Complementarity and logical conditions.</strong> <code class="docutils literal notranslate"><span class="pre">pyomo.mpec</span></code> complementarity conditions (<code class="docutils literal notranslate"><span class="pre">complements</span></code>) and <code class="docutils literal notranslate"><span class="pre">Expr_if</span></code>
+are solved exactly, as rows with binary variables, as are <code class="docutils literal notranslate"><span class="pre">floor</span></code> and <code class="docutils literal notranslate"><span class="pre">ceil</span></code> of a linear expression. The expressions
+involved need finite bounds, given or implied by the constraints. A strict comparison on continuous values is held
+with a margin, the setting <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code> (default 0.001). Such models have no duals. <a class="reference internal" href="files.html"><span class="std std-doc">Reading and writing
+files</span></a> has the details.</p>
 </section>
 <section id="ampl">
 <h2>AMPL<a class="headerlink" href="#ampl" title="Link to this heading">¶</a></h2>
@@ -380,8 +385,14 @@ which Horatio solves in its exact convex form.</p>
 <span class="n">solve</span><span class="p">;</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">auxfiles</span> <span class="pre">rc;</span></code> writes the names that Horatio’s messages use. Duals and reduced costs come back as AMPL’s
+<p><code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code> passes the names that Horatio’s messages use (<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">auxfiles</span></code> alone
+does not reach a solver). Duals and reduced costs come back as AMPL’s
 <code class="docutils literal notranslate"><span class="pre">.dual</span></code> and <code class="docutils literal notranslate"><span class="pre">.rc</span></code> suffixes, on the same terms as above.</p>
+<p>AMPL’s <code class="docutils literal notranslate"><span class="pre">complements</span></code>, logical constraints (<code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, implications, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">numberof</span></code>) and if-then-else
+expressions are solved exactly, as rows with binary variables (<code class="docutils literal notranslate"><span class="pre">atleast</span></code>, <code class="docutils literal notranslate"><span class="pre">atmost</span></code> and <code class="docutils literal notranslate"><span class="pre">exactly</span></code> are refused,
+naming them); so are piecewise-linear terms written under <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">pl_linearize</span> <span class="pre">0;</span></code>, and <code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">ceil</span></code> and
+<code class="docutils literal notranslate"><span class="pre">round</span></code> of a linear expression. <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_options</span> <span class="pre">'objno=2';</span></code> solves the second objective, and <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code>
+(or AMPL’s <code class="docutils literal notranslate"><span class="pre">cvt:mip:eps</span></code>, at least 1e-5) sets the margin of a strict comparison on continuous values.</p>
 </section>
 <section id="jump">
 <h2>JuMP<a class="headerlink" href="#jump" title="Link to this heading">¶</a></h2>
@@ -390,7 +401,9 @@ which Horatio solves in its exact convex form.</p>
 <span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Model</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AmplNLWriter</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">(</span><span class="s">"horatio"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Pass settings with <code class="docutils literal notranslate"><span class="pre">set_attribute(model,</span> <span class="pre">&quot;time_limit&quot;,</span> <span class="pre">60)</span></code> or the <code class="docutils literal notranslate"><span class="pre">horatio_options</span></code> environment variable.</p>
+<p>Pass settings with <code class="docutils literal notranslate"><span class="pre">set_attribute(model,</span> <span class="pre">&quot;time_limit&quot;,</span> <span class="pre">60)</span></code> or the <code class="docutils literal notranslate"><span class="pre">horatio_options</span></code> environment variable.
+Complementarity constraints (<code class="docutils literal notranslate"><span class="pre">⟂</span></code>) and <code class="docutils literal notranslate"><span class="pre">ifelse</span></code> are solved exactly, as rows with binary variables, on the same terms
+as above.</p>
 </section>
 <section id="what-the-answer-means">
 <h2>What the answer means<a class="headerlink" href="#what-the-answer-means" title="Link to this heading">¶</a></h2>
@@ -550,7 +563,7 @@ recognised.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c3eff232"></script>
+</div><script src="_static/documentation_options.js?v=a7202276"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
