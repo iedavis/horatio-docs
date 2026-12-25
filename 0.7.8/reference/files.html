@@ -1,0 +1,591 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="cvxpy" href="cvxpy.html"><link rel="prev" title="Settings" href="settings.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Files - Horatio 0.7.8</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Horatio 0.7.8</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Horatio 0.7.8</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cvxpy.html">Getting started with Horatio from cvxpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide.html">Horatio user guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modelling-tools.html">Horatio from Pyomo, AMPL and JuMP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../settings.html#parameters">Parameters</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples</a><input aria-label="Toggle navigation of Examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/getting-started/index.html">Getting started</a><input aria-label="Toggle navigation of Getting started" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/first-lp.html">A first linear program</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/diet.html">The diet problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/knapsack.html">Knapsack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/matrices.html">Building from matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/scipy-functions.html">SciPy’s linprog and milp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/getting-started/cvxpy-model.html">A first cvxpy model</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/finance/index.html">Portfolio and finance</a><input aria-label="Toggle navigation of Portfolio and finance" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/mean-variance.html">Mean-variance with sector limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/factor-risk.html">A factor risk model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/efficient-frontier.html">The efficient frontier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/tracking-turnover.html">Tracking a benchmark with a turnover limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/risk-limit.html">Highest return under a risk limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/min-holding.html">A limited number of holdings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/round-lots.html">Trading in round lots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/network-flow.html">Network flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/lot-sizing.html">Production planning and lot sizing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/facility-location.html">Facility location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/workforce.html">Workforce scheduling, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/project-selection.html">Project selection rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/bin-packing.html">Bin packing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/operations/travelling-salesman.html">The travelling salesman</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/conic/index.html">Conic and nonlinear</a><input aria-label="Toggle navigation of Conic and nonlinear" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/depot-location.html">The best site for a depot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/maximum-entropy.html">Maximum entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/products.html">Products of variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/logistic-regression.html">Logistic regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/correlation-matrix.html">The nearest correlation matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/conic/market-equilibrium.html">A small market equilibrium</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/re-solve.html">Changing a model and solving again</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/parameters.html">Parameters and settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/warm-start.html">Starting from a known answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/sensitivity.html">Duals and sensitivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/infeasible.html">Finding out why a model has no solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/column-generation.html">Column generation: cutting stock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/callbacks.html">Watching and stopping a search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/working/several-objectives.html">Cost first, then overtime</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/files/read-and-solve.html">Reading and solving problem files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/files/read-indicators.html">Reading indicator constraints from a file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/in-process.html">Pyomo in the same process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/puzzles/sudoku.html">Sudoku</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/puzzles/n-queens.html">N queens</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../whats-new.html">What’s new</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solving.html">Solving and results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cvxpy.html">cvxpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="errors.html">Errors</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="files">
+<h1>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h1>
+<section id="reading-and-writing">
+<h2>Reading and writing<a class="headerlink" href="#reading-and-writing" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.read">
+<span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objno</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict_eps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonconvex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#horatio.FileProblem" title="horatio._read.FileProblem"><span class="pre">FileProblem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#horatio.LocalProblem" title="horatio._read.LocalProblem"><span class="pre">LocalProblem</span></a></span></span><a class="headerlink" href="#horatio.read" title="Link to this definition">¶</a></dt>
+<dd><p>Read an MPS, CPLEX LP, CBF or AMPL <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file into a <a class="reference internal" href="#horatio.FileProblem" title="horatio.FileProblem"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileProblem</span></code></a>, ready for <code class="docutils literal notranslate"><span class="pre">.solve()</span></code>.</p>
+<p>The format comes from the extension (<code class="docutils literal notranslate"><span class="pre">.mps</span></code> or <code class="docutils literal notranslate"><span class="pre">.qps</span></code>, <code class="docutils literal notranslate"><span class="pre">.lp</span></code>, <code class="docutils literal notranslate"><span class="pre">.cbf</span></code>, <code class="docutils literal notranslate"><span class="pre">.nl</span></code>, each optionally <code class="docutils literal notranslate"><span class="pre">.gz</span></code>,
+which is decompressed) unless <code class="docutils literal notranslate"><span class="pre">format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;mps&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cbf&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;nl&quot;</span></code>) says otherwise. A file
+Horatio cannot read, or one with a feature it does not take (non-convex quadratic constraints, power cones of other
+shapes in a CBF file, an indicator constraint whose variables lack the finite bounds its big-M rows need, …),
+raises ReadError (a ValueError) with the line and the feature.</p>
+<p>Indicator constraints (an MPS file’s <code class="docutils literal notranslate"><span class="pre">INDICATORS</span></code> section, an LP file’s <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-&gt;</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">5</span></code>) are read as
+big-M rows, M from the variables’ bounds, exact for every value the bounds allow.</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file holds a smooth nonlinear (NLP) model, possibly with integer variables. Horatio reads it when every
+nonlinear term has a convex form it recognises (exponentials, logarithms, entropy, powers, quadratics, norms,
+geometric means, ratios, perspectives), and solves it in that form; anything else is refused with the reason.
+The data then has extra variables after the model’s; <code class="docutils literal notranslate"><span class="pre">var_names</span></code> and <a class="reference internal" href="#horatio.FileProblem.solve" title="horatio.FileProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FileProblem.solve()</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">x</span></code> are over
+the model’s variables <code class="docutils literal notranslate"><span class="pre">x0</span></code>, <code class="docutils literal notranslate"><span class="pre">x1</span></code>, … in the file’s order. An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> model with no convex form and no integer
+variables comes back as a <a class="reference internal" href="#horatio.LocalProblem" title="horatio.LocalProblem"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalProblem</span></code></a>, which the local NLP engine solves to a local optimum.</p>
+<p><code class="docutils literal notranslate"><span class="pre">nonconvex</span></code> says what a model with no convex form gets: <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code> a <a class="reference internal" href="#horatio.LocalProblem" title="horatio.LocalProblem"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalProblem</span></code></a> (the default for an
+<code class="docutils literal notranslate"><span class="pre">.nl</span></code> file), <code class="docutils literal notranslate"><span class="pre">&quot;refuse&quot;</span></code> a ReadError, or for an MPS or LP file an error when solved (the default for those). An
+MPS or LP file with a quadratic constraint, or a quadratic objective, that is not convex in its sense is read
+under <code class="docutils literal notranslate"><span class="pre">nonconvex=&quot;local&quot;</span></code> as a <a class="reference internal" href="#horatio.LocalProblem" title="horatio.LocalProblem"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalProblem</span></code></a> over its own variables and rows, as an <code class="docutils literal notranslate"><span class="pre">.nl</span></code> model is: the
+local NLP engine finds a local optimum, with no bound (with integer variables, the best integer-feasible point a
+heuristic search found). Semi-continuous variables, SOS sets and indicator constraints are not taken there.</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file may hold several objectives: <code class="docutils literal notranslate"><span class="pre">objno</span></code> chooses one, as AMPL’s solvers do (1 the first, the default;
+k the k-th; 0 none, so the solve looks for a feasible point only). Its piecewise-linear terms (which AMPL writes
+under <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">pl_linearize</span> <span class="pre">0</span></code>) are read exactly: as rows where the term is convex where it is minimised or
+bounded above (concave where maximised or bounded below), otherwise with SOS2 binaries over its variable’s range.</p>
+<p>Its <code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">ceil</span></code> and <code class="docutils literal notranslate"><span class="pre">round</span></code> terms of linear expressions are read exactly (of a nonlinear one, refused):
+each value is an integer variable with rows (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&lt;=</span> <span class="pre">s</span> <span class="pre">&lt;=</span> <span class="pre">n</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">strict_eps</span></code> for <code class="docutils literal notranslate"><span class="pre">floor(s)</span></code>; <code class="docutils literal notranslate"><span class="pre">round</span></code> takes a
+halfway value to the even number, as AMPL does, by a binary for the parity). The answer’s <code class="docutils literal notranslate"><span class="pre">x</span></code> is over the file’s
+variables only.</p>
+<p>Its logical and conditional expressions (comparisons, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, <code class="docutils literal notranslate"><span class="pre">if-then-else</span></code>, <code class="docutils literal notranslate"><span class="pre">==&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;==&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">numberof</span></code>), logical constraints and complementarity constraints (Pyomo’s
+<code class="docutils literal notranslate"><span class="pre">pyomo.mpec</span></code>, AMPL’s <code class="docutils literal notranslate"><span class="pre">complements</span></code>) are read exactly, as rows with binaries: each comparison of affine
+expressions gets a binary and big-M rows, the big-Ms from the bounds the variables have or the constraints imply
+(a needed bound that is infinite is refused, naming the variable). A strict comparison (<code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code>) of
+integer values is the step to the next integer (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">4</span></code>); of continuous values it is held with
+the margin <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code> (default 1e-3, AMPL’s <code class="docutils literal notranslate"><span class="pre">cvt:mip:eps</span></code>): <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;=</span> <span class="pre">3</span> <span class="pre">+</span> <span class="pre">strict_eps</span></code>, so it
+must exceed the feasibility tolerance. A complementarity constraint <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">x</span> <span class="pre">⊥</span> <span class="pre">F(x)</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> (and its forms with an
+upper bound or two) needs F affine and finite bounds on x and F. Such a model has no duals and does not take the
+local route.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horatio.write">
+<span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cones</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binaries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#horatio.write" title="Link to this definition">¶</a></dt>
+<dd><p>Write a problem in conic form (minimize ½xᵀPx + qᵀx + offset subject to Ax + s = b, s in the cones, the bounds
+and the integer markers) to an MPS or CBF file, which <a class="reference internal" href="#horatio.read" title="horatio.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">horatio.read()</span></code></a> reads back as the same problem.</p>
+<p>The format comes from the extension (<code class="docutils literal notranslate"><span class="pre">.mps</span></code> or <code class="docutils literal notranslate"><span class="pre">.qps</span></code>, <code class="docutils literal notranslate"><span class="pre">.cbf</span></code>; with <code class="docutils literal notranslate"><span class="pre">.gz</span></code> the file is compressed) unless
+<code class="docutils literal notranslate"><span class="pre">format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;mps&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cbf&quot;</span></code>) says otherwise. MPS holds linear constraints with a quadratic objective; CBF
+holds the zero, nonnegative, second-order, exponential and power cones, with a quadratic objective written as a
+rotated second-order cone on one added variable (CBF has none of its own). A feature the format cannot hold, such
+as a cone in MPS or a semidefinite cone in either, raises UnsupportedError (a ValueError) naming it.
+<code class="docutils literal notranslate"><span class="pre">maximize=True</span></code> says the data is the negation of a maximization (as <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> gives one) and writes the
+maximization back. <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">var_names</span></code> name the MPS file’s problem and columns (<code class="docutils literal notranslate"><span class="pre">x0</span></code>, <code class="docutils literal notranslate"><span class="pre">x1</span></code>, …
+where a name will not fit).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="horatio.FileProblem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">FileProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.FileProblem" title="Link to this definition">¶</a></dt>
+<dd><p>A problem read from a file by <a class="reference internal" href="#horatio.read" title="horatio.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">horatio.read()</span></code></a>, in conic form:</p>
+<p>minimize ½xᵀPx + qᵀx + offset  subject to  Ax + s = b, s ∈ K, lower ≤ x ≤ upper, x_j integer for j in
+<code class="docutils literal notranslate"><span class="pre">integers</span></code> and <code class="docutils literal notranslate"><span class="pre">binaries</span></code>.</p>
+<p>Attributes: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">sense</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;minimize&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;maximize&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">var_names</span></code> (one per variable, in order),
+<code class="docutils literal notranslate"><span class="pre">P</span></code> (upper triangle) and <code class="docutils literal notranslate"><span class="pre">A</span></code> (<code class="docutils literal notranslate"><span class="pre">scipy.sparse.csc_array</span></code>), <code class="docutils literal notranslate"><span class="pre">q</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code> (numpy arrays,
+±inf for no bound), <code class="docutils literal notranslate"><span class="pre">cones</span></code> (<code class="docutils literal notranslate"><span class="pre">(&quot;z&quot;,</span> <span class="pre">d)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;l&quot;,</span> <span class="pre">d)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;q&quot;,</span> <span class="pre">d)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;ep&quot;,</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">(&quot;p&quot;,</span> <span class="pre">alpha)</span></code> in row
+order), <code class="docutils literal notranslate"><span class="pre">integers</span></code> (integer variables) and <code class="docutils literal notranslate"><span class="pre">binaries</span></code> (integer variables with bounds within [0, 1]), <code class="docutils literal notranslate"><span class="pre">offset</span></code>
+<code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">row_names</span></code> (an <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file’s constraint names from <code class="docutils literal notranslate"><span class="pre">stub.row</span></code>, or None) and <code class="docutils literal notranslate"><span class="pre">start</span></code> (the
+file’s start values, NaN where unknown, or None; <a class="reference internal" href="#horatio.FileProblem.solve" title="horatio.FileProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> passes them on for a
+mixed-integer problem). <code class="docutils literal notranslate"><span class="pre">var_names</span></code> names the file’s own variables, in the order of <a class="reference internal" href="#horatio.FileProblem.solve" title="horatio.FileProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">x</span></code>. A reader may
+add variables after them (a semi-continuous variable’s binary, a CBF rotated cone’s extra variable, an <code class="docutils literal notranslate"><span class="pre">.nl</span></code>
+model’s cone variables): they are in the data, and <code class="docutils literal notranslate"><span class="pre">num_vars</span></code> counts them, but not in <code class="docutils literal notranslate"><span class="pre">var_names</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span></code>.
+CBF has no quadratic objective: one written as a variable τ in the objective with a rotated cone 2·τ·β ≥ ‖g‖²
+(as <a class="reference internal" href="#horatio.write" title="horatio.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">horatio.write()</span></code></a> writes it) is read as the quadratic objective itself, so τ has no column in the data,
+and <a class="reference internal" href="#horatio.FileProblem.solve" title="horatio.FileProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> gives its value in <code class="docutils literal notranslate"><span class="pre">x</span></code>, at its place among the file’s variables. The data is always the minimization: for a maximization P, q and offset are the file’s objective
+negated, and <a class="reference internal" href="#horatio.FileProblem.solve" title="horatio.FileProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> reports the objective in the file’s own sense.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="horatio.FileProblem.P">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">P</span></span><a class="headerlink" href="#horatio.FileProblem.P" title="Link to this definition">¶</a></dt>
+<dd><p>The quadratic objective’s matrix (upper triangle), a <code class="docutils literal notranslate"><span class="pre">scipy.sparse.csc_array</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="horatio.FileProblem.A">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">A</span></span><a class="headerlink" href="#horatio.FileProblem.A" title="Link to this definition">¶</a></dt>
+<dd><p>The constraint matrix, a <code class="docutils literal notranslate"><span class="pre">scipy.sparse.csc_array</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="horatio.FileProblem.num_vars">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_vars</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#horatio.FileProblem.num_vars" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="horatio.FileProblem.num_rows">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_rows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#horatio.FileProblem.num_rows" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.FileProblem.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#horatio.FileProblem.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve it with any of Horatio’s settings (e.g. <code class="docutils literal notranslate"><span class="pre">time_limit=60</span></code>). Returns a result dict with <code class="docutils literal notranslate"><span class="pre">objective</span></code> and <code class="docutils literal notranslate"><span class="pre">bound</span></code> in the file’s own sense (negated back for a maximization, where the bound
+is then an upper bound) and <code class="docutils literal notranslate"><span class="pre">x</span></code> over the file’s variables (one value per name in <code class="docutils literal notranslate"><span class="pre">var_names</span></code>, without the
+variables a reader adds after them).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.FileProblem.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#horatio.FileProblem.write" title="Link to this definition">¶</a></dt>
+<dd><p>Write the problem to an MPS or CBF file (<a class="reference internal" href="#horatio.write" title="horatio.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">horatio.write()</span></code></a>): its own variable names in MPS, and a
+maximization written back as one.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="horatio.LocalProblem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">horatio.</span></span><span class="sig-name descname"><span class="pre">LocalProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">objno</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'nl'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horatio.LocalProblem" title="Link to this definition">¶</a></dt>
+<dd><p>An <code class="docutils literal notranslate"><span class="pre">.nl</span></code> model read by <a class="reference internal" href="#horatio.read" title="horatio.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">horatio.read()</span></code></a> that has no convex form Horatio recognises (or an MPS or LP file’s,
+read with <code class="docutils literal notranslate"><span class="pre">nonconvex=&quot;local&quot;</span></code>): <a class="reference internal" href="#horatio.LocalProblem.solve" title="horatio.LocalProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> runs
+the local NLP engine (a primal-dual interior point) from the file’s start values, and finds a local optimum, with
+no bound on the best value. Another start may find a better one. With integer variables, <a class="reference internal" href="#horatio.LocalProblem.solve" title="horatio.LocalProblem.solve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve()</span></code></a> searches
+over them by branch-and-bound with a local NLP at each node; nodes are set aside heuristically (where their local
+optimum is no better than the best point found, or where no feasible point was found), so the answer is the best
+integer-feasible point the search found, with no bound.</p>
+<p>Attributes: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;nl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;mps&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;lp&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">sense</span></code>, <code class="docutils literal notranslate"><span class="pre">maximize</span></code>, <code class="docutils literal notranslate"><span class="pre">var_names</span></code> and <code class="docutils literal notranslate"><span class="pre">row_names</span></code> (from
+<code class="docutils literal notranslate"><span class="pre">stub.col</span></code> and <code class="docutils literal notranslate"><span class="pre">stub.row</span></code> where the modelling tool wrote them, else <code class="docutils literal notranslate"><span class="pre">x0</span></code>, <code class="docutils literal notranslate"><span class="pre">x1</span></code>, … and None), <code class="docutils literal notranslate"><span class="pre">num_vars</span></code>,
+<code class="docutils literal notranslate"><span class="pre">num_rows</span></code>, <code class="docutils literal notranslate"><span class="pre">num_int</span></code> (integer variables), <code class="docutils literal notranslate"><span class="pre">start</span></code> (NaN where the file gives none), <code class="docutils literal notranslate"><span class="pre">route</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">reason</span></code> (why the exact
+route does not take the model).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="horatio.LocalProblem.route">
+<span class="sig-name descname"><span class="pre">route</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'local'</span></span><a class="headerlink" href="#horatio.LocalProblem.route" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="horatio.LocalProblem.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#horatio.LocalProblem.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve with the local NLP engine. Settings: <code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">acceptable_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">acceptable_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>,
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">work_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">mu_init</span></code>, <code class="docutils literal notranslate"><span class="pre">nlp_scaling</span></code>, <code class="docutils literal notranslate"><span class="pre">adaptive_mu</span></code>, <code class="docutils literal notranslate"><span class="pre">log_file</span></code>.
+Returns a result dict: <code class="docutils literal notranslate"><span class="pre">status</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;LocallyOptimal&quot;</span></code> at a local optimum, <code class="docutils literal notranslate"><span class="pre">inaccurate</span></code> true where it met
+only the looser tolerance; <code class="docutils literal notranslate"><span class="pre">&quot;LocallyInfeasible&quot;</span></code> where the search ended at a point that is not feasible and
+cannot move on, though another start may find one; <code class="docutils literal notranslate"><span class="pre">&quot;Unbounded&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;IterationLimit&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;TimeLimit&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;WorkLimit&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;NumericalError&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">local</span></code> (True), <code class="docutils literal notranslate"><span class="pre">objective</span></code> in the file’s sense, <code class="docutils literal notranslate"><span class="pre">bound</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gap</span></code> (NaN: none is proved), <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">row_dual</span></code> and <code class="docutils literal notranslate"><span class="pre">reduced_cost</span></code> (in the same terms as the exact
+route’s), <code class="docutils literal notranslate"><span class="pre">iterations</span></code>, <code class="docutils literal notranslate"><span class="pre">constraint_violation</span></code>, <code class="docutils literal notranslate"><span class="pre">optimality_error</span></code> (scaled), <code class="docutils literal notranslate"><span class="pre">solve_time</span></code> and
+<code class="docutils literal notranslate"><span class="pre">work</span></code>; with <code class="docutils literal notranslate"><span class="pre">&quot;NumericalError&quot;</span></code> where a function could not be evaluated, <code class="docutils literal notranslate"><span class="pre">reason</span></code> says so (at the start:
+give start values inside the functions’ domains).</p>
+<p>With integer variables, also <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> (default 1000; <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> and <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> then cover the
+whole search, the other settings each node’s solve). <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;LocallyOptimal&quot;</span></code> where the search
+finished with an integer-feasible point (heuristic pruning: no bound, and a better point may exist;
+<code class="docutils literal notranslate"><span class="pre">inaccurate</span></code> true where that point is not a converged local optimum in the continuous variables at its
+integers),
+<code class="docutils literal notranslate"><span class="pre">&quot;LocallyInfeasible&quot;</span></code> where it finished without one, else <code class="docutils literal notranslate"><span class="pre">&quot;NodeLimit&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;TimeLimit&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;WorkLimit&quot;</span></code> (with the best point found, if any); <code class="docutils literal notranslate"><span class="pre">reason</span></code> says which; <code class="docutils literal notranslate"><span class="pre">mixed_integer</span></code> is True, no
+duals are given, and <code class="docutils literal notranslate"><span class="pre">nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">solutions</span></code>, <code class="docutils literal notranslate"><span class="pre">pruned_infeasible</span></code> and <code class="docutils literal notranslate"><span class="pre">dropped_numerical</span></code> (nodes skipped
+because their solve failed from both starts) describe the search.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="cvxpy.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">cvxpy</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="settings.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Settings</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026 Ian Davis
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Files</a><ul>
+<li><a class="reference internal" href="#reading-and-writing">Reading and writing</a><ul>
+<li><a class="reference internal" href="#horatio.read"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem"><code class="docutils literal notranslate"><span class="pre">FileProblem</span></code></a><ul>
+<li><a class="reference internal" href="#horatio.FileProblem.P"><code class="docutils literal notranslate"><span class="pre">FileProblem.P</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem.A"><code class="docutils literal notranslate"><span class="pre">FileProblem.A</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem.num_vars"><code class="docutils literal notranslate"><span class="pre">FileProblem.num_vars</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem.num_rows"><code class="docutils literal notranslate"><span class="pre">FileProblem.num_rows</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem.solve"><code class="docutils literal notranslate"><span class="pre">FileProblem.solve()</span></code></a></li>
+<li><a class="reference internal" href="#horatio.FileProblem.write"><code class="docutils literal notranslate"><span class="pre">FileProblem.write()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#horatio.LocalProblem"><code class="docutils literal notranslate"><span class="pre">LocalProblem</span></code></a><ul>
+<li><a class="reference internal" href="#horatio.LocalProblem.route"><code class="docutils literal notranslate"><span class="pre">LocalProblem.route</span></code></a></li>
+<li><a class="reference internal" href="#horatio.LocalProblem.solve"><code class="docutils literal notranslate"><span class="pre">LocalProblem.solve()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=d2a29b49"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    </body>
+</html>

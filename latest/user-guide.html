@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html"><link rel="prev" title="Getting started with Horatio from cvxpy" href="cvxpy.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Horatio user guide - Horatio 0.7.7</title>
+        <title>Horatio user guide - Horatio 0.7.8</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.8</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.7</span>
+  <span class="sidebar-brand-text">Horatio 0.7.8</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -219,6 +219,7 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/min-holding.html">A limited number of holdings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/round-lots.html">Trading in round lots</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -227,6 +228,9 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/facility-location.html">Facility location</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/workforce.html">Workforce scheduling, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/project-selection.html">Project selection rules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/bin-packing.html">Bin packing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/travelling-salesman.html">The travelling salesman</a></li>
 </ul>
@@ -235,9 +239,12 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/depot-location.html">The best site for a depot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/maximum-entropy.html">Maximum entropy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/products.html">Products of variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/logistic-regression.html">Logistic regression</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/correlation-matrix.html">The nearest correlation matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/market-equilibrium.html">A small market equilibrium</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -249,15 +256,19 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/working/column-generation.html">Column generation: cutting stock</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/working/callbacks.html">Watching and stopping a search</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/several-objectives.html">Cost first, then overtime</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/files/read-and-solve.html">Reading and solving problem files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/files/read-indicators.html">Reading indicator constraints from a file</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/in-process.html">Pyomo in the same process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
@@ -536,9 +547,10 @@ string. <code class="docutils literal notranslate"><span class="pre">m.num_vars<
 and <code class="docutils literal notranslate"><span class="pre">m.num_live_constraints</span></code> do not.</p></li>
 <li><p>Expressions: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">w</span></code> (NumPy or SciPy sparse), <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">+</span> <span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">w</span></code>, <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">/</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">w.sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">w[i]</span></code>, <code class="docutils literal notranslate"><span class="pre">w[mask]</span></code>, <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&#64;</span> <span class="pre">w</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hz.vstack([...])</span></code>. Quadratic: <code class="docutils literal notranslate"><span class="pre">hz.quad_form(w,</span> <span class="pre">Q)</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.sum_squares(e)</span></code>, and the product of two one-row
-expressions.</p></li>
+expressions. A product of three or more (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">*</span> <span class="pre">z</span></code>) is a nonlinear expression (see below).</p></li>
 <li><p>Constraints: <code class="docutils literal notranslate"><span class="pre">add_constraint(e</span> <span class="pre">&lt;=</span> <span class="pre">b)</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code>, or a ranged row <code class="docutils literal notranslate"><span class="pre">add_constraint(e,</span> <span class="pre">lo=,</span> <span class="pre">hi=)</span></code>. A chained
-comparison (<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">e</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>) raises; write the ranged form. Strict <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> are refused.</p></li>
+comparison (<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">e</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>) raises; write the ranged form. Strict <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> are refused. A quadratic expression
+compared this way (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">150</span></code>) is a nonlinear constraint, under the rules of the next section.</p></li>
 <li><p>Atoms, in constraints (element by element, or summed with <code class="docutils literal notranslate"><span class="pre">.sum()</span></code>) and as objective terms: <code class="docutils literal notranslate"><span class="pre">hz.norm2</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.abs</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hz.exp</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.log</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.entr</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.pow(e,</span> <span class="pre">p)</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.max</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.min</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.sum_largest</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.quad_over_lin</span></code>. Each must
 be used in its convex direction (a convex atom <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, a concave one <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>), as in cvxpy.</p></li>
@@ -567,6 +579,12 @@ limited from above, a concave one (<code class="docutils literal notranslate"><s
 below, with any domain condition (<code class="docutils literal notranslate"><span class="pre">log(x)</span></code> needs x &gt; 0) checked on the bounds. <code class="docutils literal notranslate"><span class="pre">cosh(x)</span></code> is taken where x is
 affine or keeps one sign on the bounds. A term that no rule takes, such as <code class="docutils literal notranslate"><span class="pre">sin</span></code>, <code class="docutils literal notranslate"><span class="pre">tanh</span></code> or the inverse
 functions, makes <code class="docutils literal notranslate"><span class="pre">solve</span></code> raise <code class="docutils literal notranslate"><span class="pre">UnsupportedError</span></code>, naming the term.</p></li>
+<li><p><strong>Products and quadratic constraints.</strong> A product of factors that are nonnegative on the bounds, bounded below
+(<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">150</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">*</span> <span class="pre">z</span> <span class="pre">&gt;=</span> <span class="pre">6</span></code>, <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">+</span> <span class="pre">b)</span> <span class="pre">*</span> <span class="pre">c</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>), is read exactly, as a bound on the factors’ geometric
+mean: the set it allows is convex though the product is not. A quadratic bounded above whose matrix is positive
+semidefinite (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.sum_squares(e)</span> <span class="pre">&lt;=</span> <span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">hz.quad_form(w,</span> <span class="pre">Q)</span> <span class="pre">&lt;=</span> <span class="pre">c</span></code>) is a cone. A quadratic
+constraint that is neither, such as <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">4</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">==</span> <span class="pre">4</span></code>, is refused like any other term, or solved to a
+local optimum with <code class="docutils literal notranslate"><span class="pre">nonconvex=&quot;local&quot;</span></code>.</p></li>
 <li><p><strong>With integer or binary variables</strong> the model is solved by the same branch-and-bound as any mixed-integer
 problem, so the result has a bound and a gap, and <code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> and the other settings
 apply. <code class="docutils literal notranslate"><span class="pre">node_relax</span></code> and <code class="docutils literal notranslate"><span class="pre">nl_tol</span></code> (see Settings) control the node problems and the tolerance on each nonlinear
@@ -861,55 +879,59 @@ settings, under <em>Nonlinear problems</em> below.</p>
 <td><p>True, 3000, 0.5</p></td>
 <td><p>a mixed-integer problem of zero, nonnegative and second-order cones, with at least <code class="docutils literal notranslate"><span class="pre">presolve_columns_min_vars</span></code> variables of which bound propagation and dominance fix at least <code class="docutils literal notranslate"><span class="pre">presolve_columns_min_share</span></code>, is solved without the fixed columns, which are put back into the answer. On smaller models the reduction changes the search’s path more than its speed. The result’s <code class="docutils literal notranslate"><span class="pre">stats</span></code> report <code class="docutils literal notranslate"><span class="pre">columns_removed</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">objective_integrality</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">presolve_copies</span></code></p></td>
+<td><p>True</p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">presolve_columns</span></code>: a column tied to another by an equality row of two entries (x = β + γ·y; an integer one only where γ = ±1 and β is an integer) is substituted out and put back into the answer. Such copies count towards <code class="docutils literal notranslate"><span class="pre">presolve_columns_min_share</span></code>, and where they make up at least a fifth of the variables (and number at least 100) they are taken out at any size. A stochastic program’s extensive form, which ties each scenario’s copy of a shared decision to one variable, is built of them</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective_integrality</span></code></p></td>
 <td><p>True</p></td>
 <td><p>an objective whose costs are all integer multiples of a step on integer variables: the cutoff is a step below the incumbent and bounds are rounded up to the values it can take</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective_scaling</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">objective_scaling</span></code></p></td>
 <td><p>False</p></td>
 <td><p>a mixed-integer problem whose objective’s largest coefficient is below 1/8 (a variance in weight units, for example) is solved with the objective scaled up by a power of two that brings that coefficient into (1/2, 1], and the objective and bound reported in the problem’s own units. The search’s tolerances are fixed numbers, so a very small objective is otherwise searched at their noise. Objectives with a coefficient of 1/8 or more are left as they are. It can cut the nodes of a dense mean-variance problem severalfold, and it can also find worse answers in the same time on other shapes (cardinality-limited tracking), so try it on your own problems before relying on it. The interior-point search scales its own objective in any case (<code class="docutils literal notranslate"><span class="pre">interior_objective_scaling</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interior_objective_scaling</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interior_objective_scaling</span></code></p></td>
 <td><p>True</p></td>
 <td><p>the interior-point search (taken by dense-covariance problems) works on the objective scaled up as <code class="docutils literal notranslate"><span class="pre">objective_scaling</span></code> would scale it, with its objective and bound reported in the problem’s own units; set False to search the objective as given</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_split</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_split</span></code></p></td>
 <td><p>True</p></td>
 <td><p>a quadratic over a dense matrix root, with variables tied to binaries, has its largest diagonal moved into perspective form (see <em>Writing models that solve fast</em>, point 4)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">power_perspectives</span></code></p></td>
 <td><p>True</p></td>
 <td><p>a variable switched off by a binary, whose deviation from a constant is split into two nonnegative parts each with a convex power cost, has that cost added in perspective form, including its value when the binary is off: the same optimum, a tighter bound</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">square_tangents</span></code></p></td>
 <td><p>True</p></td>
 <td><p>a convex cost of a variable that keeps a held value unless a buy or a sell binary is on (a held position with a minimum trade) is cut in perspective form about the held value, in the binary on the side it moves to: the same optimum, a tighter bound</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perspective_cones</span></code></p></td>
 <td><p>True</p></td>
 <td><p>read 3-dimensional cones of the perspective shape ‖(βw, α(s − z))‖ ≤ α(s + z), over a binary z linked by a row w ≤ u·z (w nonnegative by its bound or a floor row w ≥ l·z), as Horatio’s own perspective terms</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eliminate_copies</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eliminate_copies</span></code></p></td>
 <td><p>True</p></td>
 <td><p>the interior point takes out a variable that is an affine copy of another, such as a difference <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">==</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">x0</span></code> used nowhere else, and puts it back after the solve, duals included. This also covers the residuals of a least-squares term (<code class="docutils literal notranslate"><span class="pre">sum_squares(A</span> <span class="pre">&#64;</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">y)</span></code> with many rows per column)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psd_schur</span></code></p></td>
 <td><p>True</p></td>
 <td><p>take a large PSD block out of the system where that is cheaper</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chordal_decomposition</span></code></p></td>
 <td><p>True</p></td>
 <td><p>split a sparse LMI into its cliques’ cones where that is cheaper</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lsq_fast_path</span></code></p></td>
 <td><p>True</p></td>
 <td><p>solve the nearest correlation matrix by semismooth Newton</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">large_system_rows</span></code></p></td>
 <td><p>1048576</p></td>
 <td><p>a continuous problem whose interior-point system has at least this many rows (variables plus constraint rows) is large: its factorisation is reordered (the same fill) so that it can run on threads. This setting, not the number of threads, decides a large problem’s arithmetic</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bar_threads</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bar_threads</span></code></p></td>
 <td><p>0</p></td>
 <td><p>threads for a large problem’s factorisation, solves and per-cone work (0: the environment variable <code class="docutils literal notranslate"><span class="pre">HORATIO_NUM_THREADS</span></code> where it is set, else one per core; 1: one thread). The answer is the same on any number of threads. Batches that run many solves side by side should use 1, or the cores divided by the workers: <code class="docutils literal notranslate"><span class="pre">HORATIO_NUM_THREADS=1</span></code> sets it without code changes</p></td>
 </tr>
@@ -1173,7 +1195,7 @@ model, the big-M links probably don’t have the plain two-variable form.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=a7202276"></script>
+</div><script src="_static/documentation_options.js?v=d2a29b49"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

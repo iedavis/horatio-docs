@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Getting started" href="getting-started/index.html"><link rel="prev" title="Settings" href="../settings.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Examples - Horatio 0.7.7</title>
+        <title>Examples - Horatio 0.7.8</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Horatio 0.7.7</div></a>
+      <a href="../index.html"><div class="brand">Horatio 0.7.8</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.7</span>
+  <span class="sidebar-brand-text">Horatio 0.7.8</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -219,6 +219,7 @@
 <li class="toctree-l3"><a class="reference internal" href="finance/min-holding.html">A limited number of holdings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="finance/round-lots.html">Trading in round lots</a></li>
 <li class="toctree-l3"><a class="reference internal" href="finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -227,6 +228,9 @@
 <li class="toctree-l3"><a class="reference internal" href="operations/facility-location.html">Facility location</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/workforce.html">Workforce scheduling, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operations/project-selection.html">Project selection rules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/bin-packing.html">Bin packing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="operations/travelling-salesman.html">The travelling salesman</a></li>
 </ul>
@@ -235,9 +239,12 @@
 <li class="toctree-l3"><a class="reference internal" href="conic/depot-location.html">The best site for a depot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="conic/maximum-entropy.html">Maximum entropy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/products.html">Products of variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="conic/logistic-regression.html">Logistic regression</a></li>
 <li class="toctree-l3"><a class="reference internal" href="conic/correlation-matrix.html">The nearest correlation matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conic/market-equilibrium.html">A small market equilibrium</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -249,15 +256,19 @@
 <li class="toctree-l3"><a class="reference internal" href="working/column-generation.html">Column generation: cutting stock</a></li>
 <li class="toctree-l3"><a class="reference internal" href="working/callbacks.html">Watching and stopping a search</a></li>
 <li class="toctree-l3"><a class="reference internal" href="working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="working/several-objectives.html">Cost first, then overtime</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="files/read-and-solve.html">Reading and solving problem files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="files/read-indicators.html">Reading indicator constraints from a file</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modelling-tools/in-process.html">Pyomo in the same process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
@@ -404,6 +415,10 @@ where there is much of it.</p>
 <td><p>LP</p></td>
 <td><p>one constraint per scenario, a parameter for the required return</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="finance/discounts-and-trading-costs.html"><span class="std std-doc">Volume discounts and convex trading costs</span></a></p></td>
+<td><p>MILP, LP</p></td>
+<td><p>add_pwl, concave pieces (binaries) against convex pieces (rows only)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -439,11 +454,23 @@ where there is much of it.</p>
 <td><p>MILP</p></td>
 <td><p>on/off and start-up variables, ramp limits, reserve</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="operations/bin-packing.html"><span class="std std-doc">Bin packing</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="operations/minimum-run.html"><span class="std std-doc">Production lines with a minimum run</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>add_indicator, the same model written with big-M rows, finite bounds</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="operations/sizes-and-cost-curves.html"><span class="std std-doc">Choosing a size and interpolating a cost curve</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>add_sos type 1 (one of a list), add_sos type 2 (along a curve), what the sets change</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="operations/project-selection.html"><span class="std std-doc">Project selection rules</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>add_and, add_or, logical rules on binaries</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="operations/bin-packing.html"><span class="std std-doc">Bin packing</span></a></p></td>
 <td><p>MILP</p></td>
 <td><p>assignment binaries, breaking symmetry, a lower bound that confirms the answer</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="operations/travelling-salesman.html"><span class="std std-doc">The travelling salesman</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="operations/travelling-salesman.html"><span class="std std-doc">The travelling salesman</span></a></p></td>
 <td><p>MILP</p></td>
 <td><p>adding constraints between solves, a model with far too many rules to write out</p></td>
 </tr>
@@ -474,17 +501,29 @@ where there is much of it.</p>
 <td><p>Power cone, LP, QP</p></td>
 <td><p>pow, abs, sum_squares</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="conic/logistic-regression.html"><span class="std std-doc">Logistic regression</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/products.html"><span class="std std-doc">Products of variables</span></a></p></td>
+<td><p>SOCP, power cone</p></td>
+<td><p>x * y &gt;= c read as a geometric mean, three factors, the same row from Pyomo with its dual</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/logistic-regression.html"><span class="std std-doc">Logistic regression</span></a></p></td>
 <td><p>Convex (exponential cones), mixed-integer</p></td>
 <td><p>exp cones, a penalty, binary switches on a convex nonlinear model</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="conic/correlation-matrix.html"><span class="std std-doc">The nearest correlation matrix</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/correlation-matrix.html"><span class="std std-doc">The nearest correlation matrix</span></a></p></td>
 <td><p>Semidefinite</p></td>
 <td><p>add_psd, a matrix variable, fixing entries</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="conic/smooth-nonlinear.html"><span class="std std-doc">Smooth nonlinear problems through cvxpy</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/smooth-nonlinear.html"><span class="std std-doc">Smooth nonlinear problems through cvxpy</span></a></p></td>
 <td><p>Smooth nonlinear (NLP)</p></td>
 <td><p>cvxpy’s nlp=True, starting points, local optima, nlfunc</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="conic/local-optima.html"><span class="std std-doc">Local optima in a Model</span></a></p></td>
+<td><p>Nonconvex QP (local)</p></td>
+<td><p>Model.solve(nonconvex=”local”), set_start, Status.LOCALLY_OPTIMAL, the default refusal</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="conic/market-equilibrium.html"><span class="std std-doc">A small market equilibrium</span></a></p></td>
+<td><p>MPEC (complementarity), solved as a MILP</p></td>
+<td><p>add_complementarity, a model with no objective, a change of data</p></td>
 </tr>
 </tbody>
 </table>
@@ -533,6 +572,14 @@ where there is much of it.</p>
 <td><p>MILP</p></td>
 <td><p>work_limit, work, repeatable, time_limit</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="working/limits.html"><span class="std std-doc">Limits and partial answers</span></a></p></td>
+<td><p>MILP, SOCP</p></td>
+<td><p>node_limit, work_limit, time_limit, Status.NODE_LIMIT, r.bound and r.gap, r.repeatable, r.stopped_short</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="working/several-objectives.html"><span class="std std-doc">Cost first, then overtime</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>set_objective_n, priorities, weights, rel_tol, r.objectives</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -556,6 +603,10 @@ where there is much of it.</p>
 <td><p>MIQP, conic</p></td>
 <td><p>Model.write, reading it back</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="files/read-indicators.html"><span class="std std-doc">Reading indicator constraints from a file</span></a></p></td>
+<td><p>MILP</p></td>
+<td><p>Model.read, the MPS INDICATORS section, the LP format’s implication rows</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -575,27 +626,31 @@ where there is much of it.</p>
 <td><p>LP</p></td>
 <td><p>SolverFactory(“horatio”), the dual and rc suffixes</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/convex-minlp.html"><span class="std std-doc">A convex mixed-integer nonlinear model from Pyomo</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/in-process.html"><span class="std std-doc">Pyomo in the same process</span></a></p></td>
+<td><p>LP, MILP</p></td>
+<td><p>import horatio.pyomo, SolverFactory(“horatio_direct”), “horatio_persistent”, results.problem bounds</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/convex-minlp.html"><span class="std std-doc">A convex mixed-integer nonlinear model from Pyomo</span></a></p></td>
 <td><p>Convex nonlinear, mixed-integer</p></td>
 <td><p>log terms recognised as convex, an exact answer with a bound</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/nonconvex-local.html"><span class="std std-doc">A nonconvex model from Pyomo: local optima</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/nonconvex-local.html"><span class="std std-doc">A nonconvex model from Pyomo: local optima</span></a></p></td>
 <td><p>Smooth nonlinear (NLP)</p></td>
 <td><p>the local route, start values, duals at a local optimum</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/nonconvex-integers.html"><span class="std std-doc">A nonconvex model with integers from Pyomo</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/nonconvex-integers.html"><span class="std std-doc">A nonconvex model with integers from Pyomo</span></a></p></td>
 <td><p>Nonconvex, mixed-integer</p></td>
 <td><p>the search over integers, node_limit, start values</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/disjunctions.html"><span class="std std-doc">Disjunctions from Pyomo.GDP</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/disjunctions.html"><span class="std std-doc">Disjunctions from Pyomo.GDP</span></a></p></td>
 <td><p>Convex, mixed-integer</p></td>
 <td><p>pyomo.gdp, gdp.hull and gdp.bigm</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/sos-settings-names.html"><span class="std std-doc">SOS sets, settings and names from Pyomo</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/sos-settings-names.html"><span class="std std-doc">SOS sets, settings and names from Pyomo</span></a></p></td>
 <td><p>MILP</p></td>
 <td><p>SOSConstraint, opt.options, symbolic_solver_labels, an unknown setting</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="modelling-tools/read-nl.html"><span class="std std-doc">The .nl file in Python</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="modelling-tools/read-nl.html"><span class="std std-doc">The .nl file in Python</span></a></p></td>
 <td><p>Convex and nonconvex, mixed-integer</p></td>
 <td><p>m.write, horatio.read, route and reason, LocalProblem</p></td>
 </tr>
@@ -704,7 +759,7 @@ where there is much of it.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a7202276"></script>
+</div><script src="../_static/documentation_options.js?v=d2a29b49"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

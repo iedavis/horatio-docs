@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Modelling" href="reference/modelling.html"><link rel="prev" title="N queens" href="examples/puzzles/n-queens.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>What’s new - Horatio 0.7.7</title>
+        <title>What’s new - Horatio 0.7.8</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.7</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.8</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.7</span>
+  <span class="sidebar-brand-text">Horatio 0.7.8</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -219,6 +219,7 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/min-holding.html">A limited number of holdings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/round-lots.html">Trading in round lots</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -227,6 +228,9 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/facility-location.html">Facility location</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/workforce.html">Workforce scheduling, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/project-selection.html">Project selection rules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/bin-packing.html">Bin packing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/operations/travelling-salesman.html">The travelling salesman</a></li>
 </ul>
@@ -235,9 +239,12 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/depot-location.html">The best site for a depot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/maximum-entropy.html">Maximum entropy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/products.html">Products of variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/logistic-regression.html">Logistic regression</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/correlation-matrix.html">The nearest correlation matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/market-equilibrium.html">A small market equilibrium</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -249,15 +256,19 @@
 <li class="toctree-l3"><a class="reference internal" href="examples/working/column-generation.html">Column generation: cutting stock</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/working/callbacks.html">Watching and stopping a search</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/several-objectives.html">Cost first, then overtime</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/files/read-and-solve.html">Reading and solving problem files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/files/read-indicators.html">Reading indicator constraints from a file</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/in-process.html">Pyomo in the same process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
 <li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
@@ -320,9 +331,115 @@
           <section id="what-s-new">
 <span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<span id="077-2026-12-24"></span><h2>0.7.7 (2026-12-24)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<span id="078-2026-12-26"></span><h2>0.7.8 (2026-12-26)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="changes-that-may-need-action">
 <h3>Changes that may need action<a class="headerlink" href="#changes-that-may-need-action" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Some answers differ from 0.7.7.</strong> Each solve still gives the same answer on every run, but these can differ
+from the answer 0.7.7 gave:</p>
+<ul>
+<li><p>A mixed-integer search with a node limit below 10,000 runs RINS more often, so it can stop at a different
+answer, often a better one (see <em>Speed</em>).</p></li>
+<li><p>A linear program with very small costs, or with small cost differences beside large costs, can end at a
+different vertex, the cheaper one, or <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> where it ended <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> (see <em>Fixes</em>).</p></li>
+<li><p>A continuous problem that ended with <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code> can now end <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code> or <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> where that is
+proved. Through cvxpy, such a solve now has the status <code class="docutils literal notranslate"><span class="pre">infeasible</span></code> or <code class="docutils literal notranslate"><span class="pre">unbounded</span></code>, where before it raised
+<code class="docutils literal notranslate"><span class="pre">SolverError</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="building-models">
+<h3>Building models<a class="headerlink" href="#building-models" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Products of variables as constraints.</strong> A quadratic expression compared with <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> or <code class="docutils literal notranslate"><span class="pre">==</span></code> is now a
+constraint in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>: <code class="docutils literal notranslate"><span class="pre">m.add_constraint(x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">150)</span></code>, or <code class="docutils literal notranslate"><span class="pre">m.add_constraint(q,</span> <span class="pre">lo=150)</span></code>. Before, it was
+refused. A product of factors that are nonnegative on their bounds, bounded below, is read exactly as a bound on
+their geometric mean, and a convex quadratic bounded above as a cone, so the solve returns a proved optimum, with
+integer variables too. A product of three or more (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span> <span class="pre">*</span> <span class="pre">z</span> <span class="pre">&gt;=</span> <span class="pre">6</span></code>) is a nonlinear expression and is read the
+same way. Other quadratic constraints (a product bounded above, or held equal to a value) are refused, or solved
+for a local optimum with <code class="docutils literal notranslate"><span class="pre">solve(nonconvex=&quot;local&quot;)</span></code>. Such a constraint has no dual in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>. Quadratic
+objectives are unchanged.</p></li>
+</ul>
+</section>
+<section id="pyomo-and-the-horatio-command">
+<h3>Pyomo and the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command<a class="headerlink" href="#pyomo-and-the-horatio-command" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Pyomo in the same process: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">horatio.pyomo</span></code>.</strong> It registers three Pyomo solvers that run in the script’s
+own process, with no command started:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">horatio_nl</span></code> reads the <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file in this process: every model the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command takes, with the same
+answers and options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horatio_direct</span></code> builds the model as a <code class="docutils literal notranslate"><span class="pre">horatio.Model</span></code> from Pyomo’s expressions: linear and quadratic
+objectives, linear and convex quadratic constraints, integer variables and SOS sets, with <code class="docutils literal notranslate"><span class="pre">dual</span></code>, <code class="docutils literal notranslate"><span class="pre">rc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">slack</span></code> suffixes and <code class="docutils literal notranslate"><span class="pre">warmstart=True</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horatio_persistent</span></code> keeps that model between solves, changed through Pyomo’s persistent interface.</p></li>
+</ul>
+<p>All three report the solve’s bound and objective in <code class="docutils literal notranslate"><span class="pre">results.problem</span></code>. Tools that solve Pyomo models many times,
+such as mpi-sppy, take these names as their solver.</p>
+</li>
+<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command starts faster.</strong> Importing <code class="docutils literal notranslate"><span class="pre">horatio</span></code> no longer imports SciPy; it is imported when a
+function first needs it, and a run of the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command does not import it at all. This matters where a tool
+such as Pyomo starts the command once for each of many small solves. <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>’s problems build their <code class="docutils literal notranslate"><span class="pre">P</span></code>
+and <code class="docutils literal notranslate"><span class="pre">A</span></code> matrices when first asked for; their answers are the same as before, bit for bit.</p></li>
+</ul>
+</section>
+<section id="speed">
+<h3>Speed<a class="headerlink" href="#speed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Mixed-integer models built of copies solve faster.</strong> Presolve now substitutes out a column tied to another by an
+equality row of two entries (x = β + γ·y) and puts it back into the answer; an integer column is substituted only
+where γ = ±1 and β is an integer. Where such copies make up at least a fifth of the variables, as in a stochastic
+program’s extensive form (each scenario’s copy of a shared decision tied to one variable), the reduction is used
+at any size. The new setting <code class="docutils literal notranslate"><span class="pre">presolve_copies</span></code> (default <code class="docutils literal notranslate"><span class="pre">True</span></code>) turns it off.</p></li>
+<li><p><strong>Mixed-integer searches under a short node limit improve their answer more often.</strong> With a node limit below
+10,000 (at the default RINS frequency), the search now runs RINS again when its best answer has not changed, a
+fifth of the node limit after the last call (then twice as long while it finds nothing), on a smaller
+neighbourhood, and within the work a work limit leaves. Before, it waited 2,000 nodes, so a search of 1,000 nodes
+rarely improved on its first answer. Searches without such a node limit, and searches on more than one thread,
+are unchanged.</p></li>
+<li><p><strong>Mixed-integer QPs with squares of wide integer variables reach small gaps.</strong> Where the objective has a convex
+term on a general integer variable (or on a variable tied to one) with more than two values, a one-thread search
+now keeps its outer-approximation cuts shared across the whole tree, instead of switching to cuts kept per branch
+after 1,000 nodes. On such models the bound could stop rising short of a small gap tolerance, as in the
+subproblems of a stochastic program’s progressive hedging. Other models search as before.</p></li>
+</ul>
+</section>
+<section id="fixes">
+<h3>Fixes<a class="headerlink" href="#fixes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Linear programs with small costs end at the right vertex.</strong> The simplex’s optimality test allowed 1e-7 in the
+costs’ own units, so with costs near 1e-6 or smaller, or with small cost differences beside a cost of 1, a
+continuous linear program could return <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> at a vertex that was not the cheapest. A program whose largest
+cost is below about 0.001 (and at least 1e-12) now has its costs scaled up for the simplex, and its duals scaled
+back; where a solve ends with a small cost difference left, it continues at a tolerance a thousand times tighter,
+and returns <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> where that shows the objective falls without limit. Other programs are solved exactly as
+before.</p></li>
+<li><p><strong>Infeasible and unbounded continuous problems are reported as such more often.</strong> Where every attempt of the
+interior point ends with no answer (a numerical failure, a stall, or its own iteration limit), or with an answer
+of reduced accuracy that clearly breaks the constraints, the solver now solves the constraints’ feasibility
+problem and returns <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code>, with a certificate, where that proves there is no point. Where every attempt
+ends with no answer and the constraints do have a point, it looks for a direction along which the objective
+falls without limit, and returns <code class="docutils literal notranslate"><span class="pre">Unbounded</span></code> where one checks on the problem as given. Before, such problems (a
+return to maximise with no bounds and a direction that carries no risk, say) could end with <code class="docutils literal notranslate"><span class="pre">NumericalError</span></code>.
+Solves that end with an answer or a verdict are unchanged.</p></li>
+</ul>
+</section>
+<section id="on-this-site">
+<h3>On this site<a class="headerlink" href="#on-this-site" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Eleven new examples:</strong> production lines with a minimum run (indicator constraints), choosing a size and
+interpolating a cost curve (SOS sets), project selection rules (AND and OR), volume discounts and convex trading
+costs (piecewise-linear functions), cost first then overtime (several objectives), limits and partial answers,
+a small market equilibrium (complementarity), local optima in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>, products of variables, reading indicator
+constraints from a file, and Pyomo in the same process. See <a class="reference internal" href="examples/index.html"><span class="doc">the examples</span></a>.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="077-2026-12-24"></span><h2>0.7.7 (2026-12-24)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<span id="changes-that-may-need-action-1"></span><h3>Changes that may need action<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A limit reached before any answer now raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code> in cvxpy.</strong> A time, node, work or iteration limit
 reached before any answer was found used to give cvxpy’s <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code>, though nothing about
@@ -365,8 +482,8 @@ only after a real improvement of the answer.</p></li>
 <li><p><strong>Statistics.</strong> The <code class="docutils literal notranslate"><span class="pre">qp_fixed_switches</span></code> entry is removed (it was always 0).</p></li>
 </ul>
 </section>
-<section id="building-models">
-<h3>Building models<a class="headerlink" href="#building-models" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<span id="building-models-1"></span><h3>Building models<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>General constraints in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">m.add_indicator(z,</span> <span class="pre">1,</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">4)</span></code> holds a constraint only where a binary
 takes a value; <code class="docutils literal notranslate"><span class="pre">m.add_sos</span></code> adds SOS1 and SOS2 sets; <code class="docutils literal notranslate"><span class="pre">m.add_pwl(x,</span> <span class="pre">y,</span> <span class="pre">xs,</span> <span class="pre">ys)</span></code> makes <code class="docutils literal notranslate"><span class="pre">y</span></code> equal to, at least or at
@@ -407,8 +524,8 @@ and LP files, and the constructs above from <code class="docutils literal notran
 AMPL, which computes <code class="docutils literal notranslate"><span class="pre">.rc</span></code> itself; <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code> passes the names to Horatio’s messages.</p></li>
 </ul>
 </section>
-<section id="fixes">
-<h3>Fixes<a class="headerlink" href="#fixes" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Model.read</span></code> keeps a file’s rotated cones (CBF <code class="docutils literal notranslate"><span class="pre">QR</span></code>, rotated quadratic rows in MPS and LP files) as power cones
 with exponent ½, as <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> does. As second-order cones they could report <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> below the true minimum
@@ -429,12 +546,12 @@ is replaced; before, a later accepted change cleared the refusal and the solve a
 </ul>
 </section>
 </section>
-<section id="id2">
-<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>0.7.6 replaces 0.7.5, which was withdrawn from PyPI on the day it was released (see the first item under Fixes).
 This list covers both, compared with 0.7.0.</p>
-<section id="id3">
-<span id="changes-that-may-need-action-1"></span><h3>Changes that may need action<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<span id="changes-that-may-need-action-2"></span><h3>Changes that may need action<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>One name for each setting.</strong> Ten earlier setting names are retired. Using one now raises <code class="docutils literal notranslate"><span class="pre">UnknownSettingError</span></code>,
 which names its replacement:</p>
@@ -594,8 +711,8 @@ the best answer improve it (setting <code class="docutils literal notranslate"><
 A new setting, <code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code>, holds back square-tangent cuts until enough of them are violated.</p></li>
 </ul>
 </section>
-<section id="id4">
-<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<span id="fixes-2"></span><h3>Fixes<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>0.7.5 could report an infeasible problem as <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> with reduced accuracy</strong> (cvxpy: <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>),
 returning a point from early in the solve that broke the constraints. Such a solve now ends with <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code>
@@ -670,20 +787,29 @@ now refused there.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">What’s new</a><ul>
-<li><a class="reference internal" href="#id1">0.7.7 (2026-12-24)</a><ul>
+<li><a class="reference internal" href="#id1">0.7.8 (2026-12-26)</a><ul>
 <li><a class="reference internal" href="#changes-that-may-need-action">Changes that may need action</a></li>
 <li><a class="reference internal" href="#building-models">Building models</a></li>
-<li><a class="reference internal" href="#files-pyomo-ampl-and-jump">Files, Pyomo, AMPL and JuMP</a></li>
+<li><a class="reference internal" href="#pyomo-and-the-horatio-command">Pyomo and the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command</a></li>
+<li><a class="reference internal" href="#speed">Speed</a></li>
 <li><a class="reference internal" href="#fixes">Fixes</a></li>
+<li><a class="reference internal" href="#on-this-site">On this site</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">0.7.6 (2026-12-19)</a><ul>
+<li><a class="reference internal" href="#id2">0.7.7 (2026-12-24)</a><ul>
 <li><a class="reference internal" href="#id3">Changes that may need action</a></li>
+<li><a class="reference internal" href="#id4">Building models</a></li>
+<li><a class="reference internal" href="#files-pyomo-ampl-and-jump">Files, Pyomo, AMPL and JuMP</a></li>
+<li><a class="reference internal" href="#id5">Fixes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">0.7.6 (2026-12-19)</a><ul>
+<li><a class="reference internal" href="#id7">Changes that may need action</a></li>
 <li><a class="reference internal" href="#pyomo-ampl-and-jump">Pyomo, AMPL and JuMP</a></li>
 <li><a class="reference internal" href="#smooth-nonlinear-nlp-models-with-integers">Smooth nonlinear (NLP) models with integers</a></li>
 <li><a class="reference internal" href="#files">Files</a></li>
 <li><a class="reference internal" href="#faster-and-stronger-mixed-integer-searches">Faster and stronger mixed-integer searches</a></li>
-<li><a class="reference internal" href="#id4">Fixes</a></li>
+<li><a class="reference internal" href="#id8">Fixes</a></li>
 </ul>
 </li>
 </ul>
@@ -697,7 +823,7 @@ now refused there.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=a7202276"></script>
+</div><script src="_static/documentation_options.js?v=d2a29b49"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

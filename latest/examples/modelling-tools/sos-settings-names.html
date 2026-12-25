@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="The .nl file in Python" href="read-nl.html"><link rel="prev" title="Disjunctions from Pyomo.GDP" href="disjunctions.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>SOS sets, settings and names from Pyomo - Horatio 0.7.7</title>
+        <title>SOS sets, settings and names from Pyomo - Horatio 0.7.8</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Horatio 0.7.7</div></a>
+      <a href="../../index.html"><div class="brand">Horatio 0.7.8</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.7</span>
+  <span class="sidebar-brand-text">Horatio 0.7.8</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -219,6 +219,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../finance/min-holding.html">A limited number of holdings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../finance/round-lots.html">Trading in round lots</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -227,6 +228,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../operations/facility-location.html">Facility location</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operations/workforce.html">Workforce scheduling, step by step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operations/project-selection.html">Project selection rules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operations/bin-packing.html">Bin packing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operations/travelling-salesman.html">The travelling salesman</a></li>
 </ul>
@@ -235,9 +239,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../conic/depot-location.html">The best site for a depot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../conic/maximum-entropy.html">Maximum entropy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conic/products.html">Products of variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../conic/logistic-regression.html">Logistic regression</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../conic/correlation-matrix.html">The nearest correlation matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conic/market-equilibrium.html">A small market equilibrium</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -249,15 +256,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../working/column-generation.html">Column generation: cutting stock</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../working/callbacks.html">Watching and stopping a search</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../working/several-objectives.html">Cost first, then overtime</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../files/read-and-solve.html">Reading and solving problem files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../files/read-indicators.html">Reading indicator constraints from a file</a></li>
 </ul>
 </li>
 <li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="in-process.html">Pyomo in the same process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
 <li class="toctree-l3"><a class="reference internal" href="nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
@@ -366,7 +377,7 @@ so Horatio’s messages name constraints by their Pyomo names.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">termination_condition</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">message</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">x3a"</span><span class="p">,</span> <span class="s2">":"</span><span class="p">))</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>internalSolverError | Horatio 0.7.7: the model was not solved: unknown Horatio setting 'no_such_setting'
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>internalSolverError | Horatio 0.7.8: the model was not solved: unknown Horatio setting 'no_such_setting'
 </pre></div>
 </div>
 </section>
@@ -419,7 +430,7 @@ so Horatio’s messages name constraints by their Pyomo names.</p>
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=a7202276"></script>
+</div><script src="../../_static/documentation_options.js?v=d2a29b49"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
