@@ -44,7 +44,7 @@ for k in cost:
 # The reduced cost of an unused route is how much cheaper it would have to be before it is used.
 
 # %%
-for c in [*m.supply.values(), *m.demand.values()]:
+for c in [*(m.supply[i] for i in plants), *(m.demand[j] for j in markets)]:
     print(f"{c.name:18} dual {m.dual[c]: .4f}")
 for k in cost:
     if pe.value(m.x[k]) <= 1e-9:

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Modelling" href="reference/modelling.html"><link rel="prev" title="N queens" href="examples/puzzles/n-queens.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>What’s new - Horatio 0.7.8</title>
+        <title>What’s new - Horatio 0.7.9</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Horatio 0.7.8</div></a>
+      <a href="index.html"><div class="brand">Horatio 0.7.9</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.8</span>
+  <span class="sidebar-brand-text">Horatio 0.7.9</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -331,9 +331,45 @@
           <section id="what-s-new">
 <span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<span id="078-2026-12-26"></span><h2>0.7.8 (2026-12-26)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<span id="079-2026-12-26"></span><h2>0.7.9 (2026-12-26)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="changes-that-may-need-action">
 <h3>Changes that may need action<a class="headerlink" href="#changes-that-may-need-action" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Small limits on quadratic expressions and norms are kept.</strong> A limit such as <code class="docutils literal notranslate"><span class="pre">x'Qx</span> <span class="pre">&lt;=</span> <span class="pre">c</span></code> with a small <code class="docutils literal notranslate"><span class="pre">c</span></code> was held to
+a fixed tolerance, so that an answer reported <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> could break it. In mixed-integer problems the break could
+reach several percent at <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">0.00001</span></code> (a daily volatility of about 0.3%, squared), and more at smaller limits. In
+continuous problems from a <code class="docutils literal notranslate"><span class="pre">Model</span></code> or a file it was a fraction of a percent at <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">0.000001</span></code>, and more below. A
+limit on a norm written directly was affected only in mixed-integer problems with coefficients of about 0.0001 or
+less. Such limits are now measured in a larger unit during the solve; the answer, and a continuous problem’s duals,
+are given in the model’s own units. If you use limits this small, solve those models again.</p></li>
+</ul>
+</section>
+<section id="mixed-integer-searches">
+<h3>Mixed-integer searches<a class="headerlink" href="#mixed-integer-searches" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Mixed-integer models with a variance in the objective and another under a limit find better answers, with a
+tighter bound.</strong> Horatio writes each variable’s own share of a variance in a stronger form where a yes-or-no
+variable switches it (a holding that is either zero or at least a smallest size, say). It did this for one variance
+of a model: the objective’s, or else the first one under a limit. Now it does it for the objective’s and for up to
+four under limits, as in a utility aim with a limit on tracking error. Where the cuts of such
+a search pile up, it goes on with each cut kept to the branch it was made for, so that later nodes stay quick.</p></li>
+<li><p><strong>A norm in the objective, with a limit on how many variables may be nonzero, gets its stronger form in more
+models.</strong> That form was left out where the norm’s coefficients were very small, or where the model also had a
+variance under a limit. A robust return with a limit on the number of holdings and on risk is both.</p></li>
+<li><p><strong>Mixed-integer problems with a small norm at a large price get a tighter bound.</strong> With a daily volatility priced by
+the year, say, the price multiplied the norm’s tolerance, and the search’s bound could stay well short of the best
+answer. Such a norm is measured in a larger unit too.</p></li>
+<li><p><strong>Searches with a small node limit and a small work limit use their work better.</strong> The improvement search at the
+root (RINS) could use up the work limit before the first node; it now leaves work for the nodes. In a model with few
+integer variables, where RINS is normally left out, it comes back once the search has passed 500 nodes under a node
+limit below 10,000.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="078-2026-12-26"></span><h2>0.7.8 (2026-12-26)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<span id="changes-that-may-need-action-1"></span><h3>Changes that may need action<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Some answers differ from 0.7.7.</strong> Each solve still gives the same answer on every run, but these can differ
 from the answer 0.7.7 gave:</p>
@@ -436,10 +472,10 @@ constraints from a file, and Pyomo in the same process. See <a class="reference 
 </ul>
 </section>
 </section>
-<section id="id2">
-<span id="077-2026-12-24"></span><h2>0.7.7 (2026-12-24)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<section id="id3">
-<span id="changes-that-may-need-action-1"></span><h3>Changes that may need action<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<span id="077-2026-12-24"></span><h2>0.7.7 (2026-12-24)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<span id="changes-that-may-need-action-2"></span><h3>Changes that may need action<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A limit reached before any answer now raises <code class="docutils literal notranslate"><span class="pre">SolverError</span></code> in cvxpy.</strong> A time, node, work or iteration limit
 reached before any answer was found used to give cvxpy’s <code class="docutils literal notranslate"><span class="pre">INFEASIBLE_INACCURATE</span></code>, though nothing about
@@ -482,8 +518,8 @@ only after a real improvement of the answer.</p></li>
 <li><p><strong>Statistics.</strong> The <code class="docutils literal notranslate"><span class="pre">qp_fixed_switches</span></code> entry is removed (it was always 0).</p></li>
 </ul>
 </section>
-<section id="id4">
-<span id="building-models-1"></span><h3>Building models<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<span id="building-models-1"></span><h3>Building models<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>General constraints in a <code class="docutils literal notranslate"><span class="pre">Model</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">m.add_indicator(z,</span> <span class="pre">1,</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">&lt;=</span> <span class="pre">4)</span></code> holds a constraint only where a binary
 takes a value; <code class="docutils literal notranslate"><span class="pre">m.add_sos</span></code> adds SOS1 and SOS2 sets; <code class="docutils literal notranslate"><span class="pre">m.add_pwl(x,</span> <span class="pre">y,</span> <span class="pre">xs,</span> <span class="pre">ys)</span></code> makes <code class="docutils literal notranslate"><span class="pre">y</span></code> equal to, at least or at
@@ -524,8 +560,8 @@ and LP files, and the constructs above from <code class="docutils literal notran
 AMPL, which computes <code class="docutils literal notranslate"><span class="pre">.rc</span></code> itself; <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code> passes the names to Horatio’s messages.</p></li>
 </ul>
 </section>
-<section id="id5">
-<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Model.read</span></code> keeps a file’s rotated cones (CBF <code class="docutils literal notranslate"><span class="pre">QR</span></code>, rotated quadratic rows in MPS and LP files) as power cones
 with exponent ½, as <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> does. As second-order cones they could report <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> below the true minimum
@@ -546,12 +582,12 @@ is replaced; before, a later accepted change cleared the refusal and the solve a
 </ul>
 </section>
 </section>
-<section id="id6">
-<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<span id="076-2026-12-19"></span><h2>0.7.6 (2026-12-19)<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <p>0.7.6 replaces 0.7.5, which was withdrawn from PyPI on the day it was released (see the first item under Fixes).
 This list covers both, compared with 0.7.0.</p>
-<section id="id7">
-<span id="changes-that-may-need-action-2"></span><h3>Changes that may need action<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<span id="changes-that-may-need-action-3"></span><h3>Changes that may need action<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>One name for each setting.</strong> Ten earlier setting names are retired. Using one now raises <code class="docutils literal notranslate"><span class="pre">UnknownSettingError</span></code>,
 which names its replacement:</p>
@@ -711,8 +747,8 @@ the best answer improve it (setting <code class="docutils literal notranslate"><
 A new setting, <code class="docutils literal notranslate"><span class="pre">square_tangents_from</span></code>, holds back square-tangent cuts until enough of them are violated.</p></li>
 </ul>
 </section>
-<section id="id8">
-<span id="fixes-2"></span><h3>Fixes<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<span id="fixes-2"></span><h3>Fixes<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>0.7.5 could report an infeasible problem as <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> with reduced accuracy</strong> (cvxpy: <code class="docutils literal notranslate"><span class="pre">OPTIMAL_INACCURATE</span></code>),
 returning a point from early in the solve that broke the constraints. Such a solve now ends with <code class="docutils literal notranslate"><span class="pre">Infeasible</span></code>
@@ -787,8 +823,13 @@ now refused there.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">What’s new</a><ul>
-<li><a class="reference internal" href="#id1">0.7.8 (2026-12-26)</a><ul>
+<li><a class="reference internal" href="#id1">0.7.9 (2026-12-26)</a><ul>
 <li><a class="reference internal" href="#changes-that-may-need-action">Changes that may need action</a></li>
+<li><a class="reference internal" href="#mixed-integer-searches">Mixed-integer searches</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">0.7.8 (2026-12-26)</a><ul>
+<li><a class="reference internal" href="#id3">Changes that may need action</a></li>
 <li><a class="reference internal" href="#building-models">Building models</a></li>
 <li><a class="reference internal" href="#pyomo-and-the-horatio-command">Pyomo and the <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command</a></li>
 <li><a class="reference internal" href="#speed">Speed</a></li>
@@ -796,20 +837,20 @@ now refused there.</p></li>
 <li><a class="reference internal" href="#on-this-site">On this site</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">0.7.7 (2026-12-24)</a><ul>
-<li><a class="reference internal" href="#id3">Changes that may need action</a></li>
-<li><a class="reference internal" href="#id4">Building models</a></li>
+<li><a class="reference internal" href="#id4">0.7.7 (2026-12-24)</a><ul>
+<li><a class="reference internal" href="#id5">Changes that may need action</a></li>
+<li><a class="reference internal" href="#id6">Building models</a></li>
 <li><a class="reference internal" href="#files-pyomo-ampl-and-jump">Files, Pyomo, AMPL and JuMP</a></li>
-<li><a class="reference internal" href="#id5">Fixes</a></li>
+<li><a class="reference internal" href="#id7">Fixes</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id6">0.7.6 (2026-12-19)</a><ul>
-<li><a class="reference internal" href="#id7">Changes that may need action</a></li>
+<li><a class="reference internal" href="#id8">0.7.6 (2026-12-19)</a><ul>
+<li><a class="reference internal" href="#id9">Changes that may need action</a></li>
 <li><a class="reference internal" href="#pyomo-ampl-and-jump">Pyomo, AMPL and JuMP</a></li>
 <li><a class="reference internal" href="#smooth-nonlinear-nlp-models-with-integers">Smooth nonlinear (NLP) models with integers</a></li>
 <li><a class="reference internal" href="#files">Files</a></li>
 <li><a class="reference internal" href="#faster-and-stronger-mixed-integer-searches">Faster and stronger mixed-integer searches</a></li>
-<li><a class="reference internal" href="#id8">Fixes</a></li>
+<li><a class="reference internal" href="#id10">Fixes</a></li>
 </ul>
 </li>
 </ul>
@@ -823,7 +864,7 @@ now refused there.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=d2a29b49"></script>
+</div><script src="_static/documentation_options.js?v=b66d4b0d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

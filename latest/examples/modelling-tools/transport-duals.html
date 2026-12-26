@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Pyomo in the same process" href="in-process.html"><link rel="prev" title="Pyomo" href="index.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>A transportation LP from Pyomo, with duals - Horatio 0.7.8</title>
+        <title>A transportation LP from Pyomo, with duals - Horatio 0.7.9</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Horatio 0.7.8</div></a>
+      <a href="../../index.html"><div class="brand">Horatio 0.7.9</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Horatio 0.7.8</span>
+  <span class="sidebar-brand-text">Horatio 0.7.9</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -372,7 +372,7 @@ variables.</p>
 </div>
 <p>A row’s dual is the change in cost per unit change of its limit: one more case demanded in Chicago costs 0.153.
 The reduced cost of an unused route is how much cheaper it would have to be before it is used.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">m</span><span class="o">.</span><span class="n">supply</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">m</span><span class="o">.</span><span class="n">demand</span><span class="o">.</span><span class="n">values</span><span class="p">()]:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">supply</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">plants</span><span class="p">),</span> <span class="o">*</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">demand</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">markets</span><span class="p">)]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> dual </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">dual</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">:</span><span class="s2"> .4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">cost</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">pe</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mf">1e-9</span><span class="p">:</span>
@@ -381,9 +381,9 @@ The reduced cost of an unused route is how much cheaper it would have to be befo
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>supply[Seattle]    dual  0.0000
 supply[San Diego]  dual  0.0000
-demand[Topeka]     dual  0.1260
-demand[Chicago]    dual  0.1530
 demand[New York]   dual  0.2250
+demand[Chicago]    dual  0.1530
+demand[Topeka]     dual  0.1260
 Seattle -&gt; New York: reduced cost 0.0000
 Seattle -&gt; Topeka: reduced cost 0.0360
 San Diego -&gt; Chicago: reduced cost 0.0090
@@ -439,7 +439,7 @@ San Diego -&gt; Chicago: reduced cost 0.0090
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=d2a29b49"></script>
+</div><script src="../../_static/documentation_options.js?v=b66d4b0d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

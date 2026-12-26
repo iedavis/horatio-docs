@@ -1,0 +1,639 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="SciPy-style linprog and milp" href="scipy.html"><link rel="prev" title="Reading and writing problem files with Horatio (horatio.read, horatio.write)" href="files.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Horatio from Pyomo, AMPL and JuMP - Horatio 0.7.9</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Horatio 0.7.9</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Horatio 0.7.9</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cvxpy.html">Getting started with Horatio from cvxpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user-guide.html">Horatio user guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Horatio from Pyomo, AMPL and JuMP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scipy.html">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html#parameters">Parameters</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Examples</a><input aria-label="Toggle navigation of Examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/getting-started/index.html">Getting started</a><input aria-label="Toggle navigation of Getting started" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/first-lp.html">A first linear program</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/diet.html">The diet problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/knapsack.html">Knapsack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/matrices.html">Building from matrices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/scipy-functions.html">SciPy’s linprog and milp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/getting-started/cvxpy-model.html">A first cvxpy model</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/finance/index.html">Portfolio and finance</a><input aria-label="Toggle navigation of Portfolio and finance" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/mean-variance.html">Mean-variance with sector limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/factor-risk.html">A factor risk model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/efficient-frontier.html">The efficient frontier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/tracking-turnover.html">Tracking a benchmark with a turnover limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/risk-limit.html">Highest return under a risk limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/min-holding.html">A limited number of holdings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/round-lots.html">Trading in round lots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/cvar.html">Limiting bad outcomes (CVaR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/finance/discounts-and-trading-costs.html">Volume discounts and convex trading costs</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/operations/index.html">Planning and operations</a><input aria-label="Toggle navigation of Planning and operations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/network-flow.html">Network flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/lot-sizing.html">Production planning and lot sizing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/facility-location.html">Facility location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/workforce.html">Workforce scheduling, step by step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/unit-commitment.html">Unit commitment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/minimum-run.html">Production lines with a minimum run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/sizes-and-cost-curves.html">Choosing a size and interpolating a cost curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/project-selection.html">Project selection rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/bin-packing.html">Bin packing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/operations/travelling-salesman.html">The travelling salesman</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/conic/index.html">Conic and nonlinear</a><input aria-label="Toggle navigation of Conic and nonlinear" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/depot-location.html">The best site for a depot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/maximum-entropy.html">Maximum entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/power-cones.html">Fitting with other powers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/products.html">Products of variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/logistic-regression.html">Logistic regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/correlation-matrix.html">The nearest correlation matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/smooth-nonlinear.html">Smooth nonlinear problems through cvxpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/local-optima.html">Local optima in a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/conic/market-equilibrium.html">A small market equilibrium</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/working/index.html">Working with a model</a><input aria-label="Toggle navigation of Working with a model" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/re-solve.html">Changing a model and solving again</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/parameters.html">Parameters and settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/warm-start.html">Starting from a known answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/sensitivity.html">Duals and sensitivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/infeasible.html">Finding out why a model has no solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/column-generation.html">Column generation: cutting stock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/callbacks.html">Watching and stopping a search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/repeatable.html">Limits and repeatable runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/limits.html">Limits and partial answers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/working/several-objectives.html">Cost first, then overtime</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/files/index.html">Files</a><input aria-label="Toggle navigation of Files" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/files/read-and-solve.html">Reading and solving problem files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/files/write-model.html">Writing a model to a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/files/read-indicators.html">Reading indicator constraints from a file</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/modelling-tools/index.html">Pyomo</a><input aria-label="Toggle navigation of Pyomo" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/transport-duals.html">A transportation LP from Pyomo, with duals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/in-process.html">Pyomo in the same process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/convex-minlp.html">A convex mixed-integer nonlinear model from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-local.html">A nonconvex model from Pyomo: local optima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/nonconvex-integers.html">A nonconvex model with integers from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/disjunctions.html">Disjunctions from Pyomo.GDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/sos-settings-names.html">SOS sets, settings and names from Pyomo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/modelling-tools/read-nl.html">The .nl file in Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="examples/puzzles/index.html">Puzzles</a><input aria-label="Toggle navigation of Puzzles" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples/puzzles/sudoku.html">Sudoku</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples/puzzles/n-queens.html">N queens</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="whats-new.html">What’s new</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/modelling.html">Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/solving.html">Solving and results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/cvxpy.html">cvxpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/errors.html">Errors</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="horatio-from-pyomo-ampl-and-jump">
+<h1>Horatio from Pyomo, AMPL and JuMP<a class="headerlink" href="#horatio-from-pyomo-ampl-and-jump" title="Link to this heading">¶</a></h1>
+<p>Pyomo, AMPL and JuMP hand a model to a solver as an AMPL <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file and read the answer back from a <code class="docutils literal notranslate"><span class="pre">.sol</span></code> file.
+Horatio’s Python package installs a <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command that follows that convention, so these tools use Horatio the
+way they use any other solver that does: no plug-in, only the command on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>horatio-solver<span class="w"> </span>pyomo
+horatio<span class="w"> </span>-v<span class="w">                      </span><span class="c1"># the command is installed with the package</span>
+</pre></div>
+</div>
+<p>The command is in the environment’s <code class="docutils literal notranslate"><span class="pre">bin</span></code> folder (<code class="docutils literal notranslate"><span class="pre">Scripts</span></code> on Windows), which is on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> when the environment is
+active. A Jupyter kernel started from another environment may not see it; <code class="docutils literal notranslate"><span class="pre">!which</span> <span class="pre">horatio</span></code> in a notebook cell shows
+whether it does.</p>
+<section id="pyomo">
+<h2>Pyomo<a class="headerlink" href="#pyomo" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyomo.environ</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pe</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">ConcreteModel</span><span class="p">()</span>
+<span class="n">m</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Var</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">within</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">NonNegativeIntegers</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">m</span><span class="o">.</span><span class="n">cap</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">17</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Objective</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">sense</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">maximize</span><span class="p">)</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">SolverFactory</span><span class="p">(</span><span class="s2">"horatio"</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">termination_condition</span><span class="p">,</span> <span class="n">pe</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SolverFactory(&quot;horatio&quot;)</span></code> finds the command on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> and runs it through Pyomo’s generic AMPL interface.</p>
+<p><strong>Settings.</strong> <code class="docutils literal notranslate"><span class="pre">opt.options[&quot;name&quot;]</span> <span class="pre">=</span> <span class="pre">value</span></code> passes any Horatio setting: <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> (seconds), <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">threads</span></code>,
+<code class="docutils literal notranslate"><span class="pre">verbose</span></code> and the rest of <a class="reference internal" href="settings.html"><span class="std std-doc">the settings</span></a>, and on the local route the NLP engine’s <code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>
+and <code class="docutils literal notranslate"><span class="pre">node_limit</span></code> (below). IPOPT’s option names for the same things (<code class="docutils literal notranslate"><span class="pre">max_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">tol</span></code>, <code class="docutils literal notranslate"><span class="pre">max_cpu_time</span></code>) and AMPL’s
+<code class="docutils literal notranslate"><span class="pre">timelim</span></code> are accepted, so options written for other local solvers mostly carry over. A name Horatio does not know is reported, not
+ignored: Pyomo’s termination is then <code class="docutils literal notranslate"><span class="pre">internalSolverError</span></code> and the message names the setting.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">opt</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">SolverFactory</span><span class="p">(</span><span class="s2">"horatio"</span><span class="p">)</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">"time_limit"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">"mip_gap"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e-6</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">tee</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Output.</strong> With <code class="docutils literal notranslate"><span class="pre">tee=True</span></code> Pyomo shows what the command prints: one line with the outcome and the objective. Set
+<code class="docutils literal notranslate"><span class="pre">verbose</span></code> to 1 as well to see the solve’s log.</p>
+<p><strong>Duals and reduced costs.</strong> Declare Pyomo’s <code class="docutils literal notranslate"><span class="pre">dual</span></code> and <code class="docutils literal notranslate"><span class="pre">rc</span></code> suffixes before solving:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">dual</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Suffix</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Suffix</span><span class="o">.</span><span class="n">IMPORT</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">rc</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Suffix</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Suffix</span><span class="o">.</span><span class="n">IMPORT</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">dual</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">cap</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">rc</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>They come back for continuous models solved to an optimum (a local one included), in the model’s own terms: a row’s
+dual is the change in the objective per unit change of its bound. A mixed-integer model has none.</p>
+<p><strong>Names.</strong> <code class="docutils literal notranslate"><span class="pre">opt.solve(m,</span> <span class="pre">symbolic_solver_labels=True)</span></code> writes the model’s names beside the file; Horatio’s messages
+then name the constraints (<code class="docutils literal notranslate"><span class="pre">row</span> <span class="pre">3</span> <span class="pre">(cap)</span></code> rather than <code class="docutils literal notranslate"><span class="pre">row</span> <span class="pre">3</span></code>).</p>
+<p><strong>Start values.</strong> The values given with <code class="docutils literal notranslate"><span class="pre">initialize</span></code> (or set on the variables before solving) are where the local
+engine starts on a nonconvex model, and seed the search of a mixed-integer one.</p>
+<p><strong>SOS sets</strong> (<code class="docutils literal notranslate"><span class="pre">SOSConstraint</span></code>, types 1 and 2) are read and solved as sets. <strong>Disjunctive models</strong> (<code class="docutils literal notranslate"><span class="pre">pyomo.gdp</span></code>) are
+solved after Pyomo’s <code class="docutils literal notranslate"><span class="pre">gdp.hull</span></code> or <code class="docutils literal notranslate"><span class="pre">gdp.bigm</span></code> transformation; the hull form of a convex disjunct is a perspective,
+which Horatio solves in its exact convex form.</p>
+<p><strong>Complementarity and logical conditions.</strong> <code class="docutils literal notranslate"><span class="pre">pyomo.mpec</span></code> complementarity conditions (<code class="docutils literal notranslate"><span class="pre">complements</span></code>) and <code class="docutils literal notranslate"><span class="pre">Expr_if</span></code>
+are solved exactly, as rows with binary variables, as are <code class="docutils literal notranslate"><span class="pre">floor</span></code> and <code class="docutils literal notranslate"><span class="pre">ceil</span></code> of a linear expression. The expressions
+involved need finite bounds, given or implied by the constraints. A strict comparison on continuous values is held
+with a margin, the setting <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code> (default 0.001). Such models have no duals. <a class="reference internal" href="files.html"><span class="std std-doc">Reading and writing
+files</span></a> has the details.</p>
+<p><strong>In the same process (<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">horatio.pyomo</span></code>).</strong> <code class="docutils literal notranslate"><span class="pre">SolverFactory(&quot;horatio&quot;)</span></code> starts the command once per solve. A
+script that solves many models, or one model many times, can register three solvers that run in its own Python
+process instead:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>How the model reaches Horatio</p></th>
+<th class="head"><p>Takes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horatio_nl</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">.nl</span></code> file, read in this process</p></td>
+<td><p>everything the command takes, with the same answers, messages and options</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">horatio_direct</span></code></p></td>
+<td><p>built as a <code class="docutils literal notranslate"><span class="pre">horatio.Model</span></code> from Pyomo’s expressions, with no file</p></td>
+<td><p>linear and quadratic objectives, linear and convex quadratic constraints, integer variables, SOS sets</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horatio_persistent</span></code></p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">horatio_direct</span></code>, kept between solves</p></td>
+<td><p>the same, changed in place through Pyomo’s persistent interface</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">horatio.pyomo</span>  <span class="c1"># registers horatio_nl, horatio_direct and horatio_persistent</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">SolverFactory</span><span class="p">(</span><span class="s2">"horatio_direct"</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+<span class="n">opt</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">SolverFactory</span><span class="p">(</span><span class="s2">"horatio_persistent"</span><span class="p">)</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">set_instance</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">extra</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">extra</span><span class="p">)</span>                   <span class="c1"># the model changes in place</span>
+<span class="n">opt</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>All three put the solve’s bound and objective in <code class="docutils literal notranslate"><span class="pre">res.problem.lower_bound</span></code> and <code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> (for a minimization
+the bound is the lower one), except where the answer is a local optimum, which has no bound.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horatio_direct</span></code> and <code class="docutils literal notranslate"><span class="pre">horatio_persistent</span></code> give the <code class="docutils literal notranslate"><span class="pre">dual</span></code>, <code class="docutils literal notranslate"><span class="pre">rc</span></code> and <code class="docutils literal notranslate"><span class="pre">slack</span></code> suffixes for continuous models, and
+<code class="docutils literal notranslate"><span class="pre">warmstart=True</span></code> passes the variables’ current values as a start for a mixed-integer search. <code class="docutils literal notranslate"><span class="pre">tee=True</span></code> prints
+Horatio’s log. Settings go through <code class="docutils literal notranslate"><span class="pre">opt.options</span></code>, as above.</p></li>
+<li><p>A quadratic constraint must be convex as written: <code class="docutils literal notranslate"><span class="pre">x'Qx</span> <span class="pre">+</span> <span class="pre">a'x</span> <span class="pre">&lt;=</span> <span class="pre">b</span></code> with <code class="docutils literal notranslate"><span class="pre">Q</span></code> positive semidefinite, or the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> form
+with <code class="docutils literal notranslate"><span class="pre">Q</span></code> negative semidefinite. Expressions of degree above 2, and quadratic constraints that are not convex, raise
+<code class="docutils literal notranslate"><span class="pre">horatio.pyomo.DegreeError</span></code>; <code class="docutils literal notranslate"><span class="pre">horatio_nl</span></code> takes those models.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horatio_persistent</span></code> supports <code class="docutils literal notranslate"><span class="pre">add_constraint</span></code>, <code class="docutils literal notranslate"><span class="pre">remove_constraint</span></code>, <code class="docutils literal notranslate"><span class="pre">add_var</span></code>, <code class="docutils literal notranslate"><span class="pre">remove_var</span></code>, <code class="docutils literal notranslate"><span class="pre">set_objective</span></code>,
+<code class="docutils literal notranslate"><span class="pre">add_column</span></code> and <code class="docutils literal notranslate"><span class="pre">update_var</span></code>. <code class="docutils literal notranslate"><span class="pre">update_var</span></code> changes a variable’s bounds, fixing and unfixing included, but not its type.</p></li>
+<li><p>Tools that solve Pyomo models many times, such as mpi-sppy’s progressive hedging, take these names as their solver
+name once <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">horatio.pyomo</span></code> has run in the script. A program that starts its own processes, such as
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mpisppy.generic_cylinders</span> <span class="pre">--module-name</span> <span class="pre">farmer</span> <span class="pre">--solver-name</span> <span class="pre">horatio_persistent</span></code>, does not run your
+script: put the import in the model module it loads (<code class="docutils literal notranslate"><span class="pre">farmer.py</span></code> here).</p></li>
+</ul>
+</section>
+<section id="ampl">
+<h2>AMPL<a class="headerlink" href="#ampl" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">option</span> <span class="n">solver</span> <span class="n">horatio</span><span class="p">;</span>
+<span class="n">option</span> <span class="n">horatio_options</span> <span class="s1">'time_limit=60 mip_gap=1e-6'</span><span class="p">;</span>
+<span class="n">solve</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_auxfiles</span> <span class="pre">rc;</span></code> passes the names that Horatio’s messages use (<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">auxfiles</span></code> alone
+does not reach a solver). Duals and reduced costs come back as AMPL’s
+<code class="docutils literal notranslate"><span class="pre">.dual</span></code> and <code class="docutils literal notranslate"><span class="pre">.rc</span></code> suffixes, on the same terms as above.</p>
+<p>AMPL’s <code class="docutils literal notranslate"><span class="pre">complements</span></code>, logical constraints (<code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, implications, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">numberof</span></code>) and if-then-else
+expressions are solved exactly, as rows with binary variables (<code class="docutils literal notranslate"><span class="pre">atleast</span></code>, <code class="docutils literal notranslate"><span class="pre">atmost</span></code> and <code class="docutils literal notranslate"><span class="pre">exactly</span></code> are refused,
+naming them); so are piecewise-linear terms written under <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">pl_linearize</span> <span class="pre">0;</span></code>, and <code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">ceil</span></code> and
+<code class="docutils literal notranslate"><span class="pre">round</span></code> of a linear expression. <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_options</span> <span class="pre">'objno=2';</span></code> solves the second objective, and <code class="docutils literal notranslate"><span class="pre">strict_eps</span></code>
+(or AMPL’s <code class="docutils literal notranslate"><span class="pre">cvt:mip:eps</span></code>, at least 1e-5) sets the margin of a strict comparison on continuous values.</p>
+</section>
+<section id="jump">
+<h2>JuMP<a class="headerlink" href="#jump" title="Link to this heading">¶</a></h2>
+<p>Through the AmplNLWriter package:</p>
+<div class="highlight-julia notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">JuMP</span><span class="p">,</span><span class="w"> </span><span class="n">AmplNLWriter</span>
+<span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Model</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AmplNLWriter</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">(</span><span class="s">"horatio"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Pass settings with <code class="docutils literal notranslate"><span class="pre">set_attribute(model,</span> <span class="pre">&quot;time_limit&quot;,</span> <span class="pre">60)</span></code> or the <code class="docutils literal notranslate"><span class="pre">horatio_options</span></code> environment variable.
+Complementarity constraints (<code class="docutils literal notranslate"><span class="pre">⟂</span></code>) and <code class="docutils literal notranslate"><span class="pre">ifelse</span></code> are solved exactly, as rows with binary variables, on the same terms
+as above.</p>
+</section>
+<section id="what-the-answer-means">
+<h2>What the answer means<a class="headerlink" href="#what-the-answer-means" title="Link to this heading">¶</a></h2>
+<p>Horatio decides how to solve each model from the model itself, and the message says which way it went.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>model</p></th>
+<th class="head"><p>how it is solved</p></th>
+<th class="head"><p>message</p></th>
+<th class="head"><p>Pyomo’s termination</p></th>
+<th class="head"><p>duals</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>linear, quadratic or convex nonlinear, with or without integers</p></td>
+<td><p>exactly, in convex (conic) form</p></td>
+<td><p>“optimal solution”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimal</span></code></p></td>
+<td><p>continuous models</p></td>
+</tr>
+<tr class="row-odd"><td><p>nonconvex, no integers</p></td>
+<td><p>by the local NLP engine from the start values</p></td>
+<td><p>“locally optimal solution (the model is not convex: a local optimum, no bound)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimal</span></code></p></td>
+<td><p>yes, at the local optimum</p></td>
+</tr>
+<tr class="row-even"><td><p>nonconvex, with integers</p></td>
+<td><p>branch-and-bound over the integers with the local NLP engine at each node</p></td>
+<td><p>“best integer-feasible point found (the model is not convex; … heuristic pruning, no bound)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimal</span></code></p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>nonconvex, with SOS sets</p></td>
+<td><p>not solved</p></td>
+<td><p>“the model was not solved: …” with the reason</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">internalSolverError</span></code></p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pyomo reports <code class="docutils literal notranslate"><span class="pre">optimal</span></code> in all three solved cases, as it does for any local solver. Where it matters whether an
+answer is proved, check <code class="docutils literal notranslate"><span class="pre">res.solver.message</span></code>, or read the file in Python with <code class="docutils literal notranslate"><span class="pre">horatio.read</span></code> (below), whose status
+words say so: <code class="docutils literal notranslate"><span class="pre">Optimal</span></code> is proved, <code class="docutils literal notranslate"><span class="pre">LocallyOptimal</span></code> is not.</p>
+<p>A <strong>local optimum</strong> is a point with no better point near it. Another start may find a better one; nothing is proved
+about points further away, so no bound or gap is given. The <strong>search over integers</strong> solves each node to a local
+optimum and sets nodes aside heuristically (where a node’s local optimum is no better than the best point found, or
+where no feasible point was found), so its answer is the best integer point it found, again with no bound.
+<code class="docutils literal notranslate"><span class="pre">node_limit</span></code> (default 1000), <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> and <code class="docutils literal notranslate"><span class="pre">work_limit</span></code> cap it; without a time limit it repeats exactly. Where the
+best point is not a converged local optimum in the continuous variables at its integers (a rounded point, or one
+whose re-solve with the integers fixed stalled), the code is 100 and the message says “accuracy reduced”.</p>
+<p><strong>A model you know to be convex.</strong> Horatio proves optimality only for convex terms it recognises. A convex model
+written with other terms (a softplus <code class="docutils literal notranslate"><span class="pre">log(1</span> <span class="pre">+</span> <span class="pre">exp(x))</span></code> in an upper bound, say) goes to the local route. Pass the
+option <code class="docutils literal notranslate"><span class="pre">convex=1</span></code> (<code class="docutils literal notranslate"><span class="pre">opt.options[&quot;convex&quot;]</span> <span class="pre">=</span> <span class="pre">1</span></code> in Pyomo, <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">horatio_options</span> <span class="pre">&quot;convex=1&quot;;</span></code> in AMPL) to declare
+it convex: the search then proves, giving an optimum within <code class="docutils literal notranslate"><span class="pre">mip_gap</span></code> (default 0.0001) with a bound, and the message
+says “optimal solution (optimal within the gap; the bound is valid if the model is convex as declared)”. The bound
+is only as good as the declaration: on a model that is not convex it can be wrong. Where the search cannot close a
+part of the tree (a node’s solve fails, or a variable with no bound leaves a node without one), the code is 102 and
+the message says the gap was not reached. With no integers, the root alone is solved and bounded. A model whose
+terms Horatio recognises is already solved exactly, and <code class="docutils literal notranslate"><span class="pre">convex=1</span></code> changes nothing there.</p>
+<p>A model with no convex form is refused only when it has SOS sets; the message names the constraint and the reason.
+<a class="reference internal" href="files.html"><span class="std std-doc">Reading and writing files</span></a> lists which terms have a convex form and what is not read at all.</p>
+</section>
+<section id="reading-the-file-in-python">
+<h2>Reading the file in Python<a class="headerlink" href="#reading-the-file-in-python" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">horatio.read(&quot;model.nl&quot;)</span></code> reads the same file in Python and gives Horatio’s own result: which route took the model
+(<code class="docutils literal notranslate"><span class="pre">FileProblem</span></code> for the convex form, <code class="docutils literal notranslate"><span class="pre">LocalProblem</span></code> for the local engine, with <code class="docutils literal notranslate"><span class="pre">reason</span></code> saying why), the status words,
+bound and gap, and for the search over integers its counts (<code class="docutils literal notranslate"><span class="pre">nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">solutions</span></code>, <code class="docutils literal notranslate"><span class="pre">pruned_infeasible</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dropped_numerical</span></code>). Pyomo writes the file with <code class="docutils literal notranslate"><span class="pre">m.write(&quot;model.nl&quot;,</span> <span class="pre">io_options={&quot;symbolic_solver_labels&quot;:</span> <span class="pre">True})</span></code>.</p>
+</section>
+<section id="the-horatio-command">
+<h2>The <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command<a class="headerlink" href="#the-horatio-command" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>horatio<span class="w"> </span>stub<span class="w"> </span>-AMPL<span class="w"> </span><span class="o">[</span><span class="nv">name</span><span class="o">=</span>value<span class="w"> </span>...<span class="o">]</span><span class="w">    </span><span class="c1"># read stub.nl (or stub), solve, write stub.sol</span>
+horatio<span class="w"> </span>-s<span class="w"> </span>stub<span class="w">                        </span><span class="c1"># the same (flags may come before or after the stub)</span>
+horatio<span class="w"> </span>-v<span class="w">                             </span><span class="c1"># the version</span>
+horatio<span class="w"> </span>-<span class="o">=</span><span class="w">                             </span><span class="c1"># the settings, with a line on each</span>
+</pre></div>
+</div>
+<p>Settings come from the environment variables <code class="docutils literal notranslate"><span class="pre">HORATIO_OPTIONS</span></code> then <code class="docutils literal notranslate"><span class="pre">horatio_options</span></code>, then the command line; a
+later one wins. The <code class="docutils literal notranslate"><span class="pre">.sol</span></code> file’s <code class="docutils literal notranslate"><span class="pre">solve_result_num</span></code> codes are listed in
+<a class="reference internal" href="files.html"><span class="std std-doc">Reading and writing files</span></a>: 0 optimal, 100 and 102 an answer with a doubt (accuracy reduced, gap not
+reached), 200 infeasible, 300 unbounded, 400-405 a limit, 500-501 a failure, 510 not solved, 511 a setting not
+recognised.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="scipy.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">SciPy-style <code class="docutils literal notranslate"><span class="pre">linprog</span></code> and <code class="docutils literal notranslate"><span class="pre">milp</span></code></div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="files.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Reading and writing problem files with Horatio (<code class="docutils literal notranslate"><span class="pre">horatio.read</span></code>, <code class="docutils literal notranslate"><span class="pre">horatio.write</span></code>)</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026 Ian Davis
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Horatio from Pyomo, AMPL and JuMP</a><ul>
+<li><a class="reference internal" href="#pyomo">Pyomo</a></li>
+<li><a class="reference internal" href="#ampl">AMPL</a></li>
+<li><a class="reference internal" href="#jump">JuMP</a></li>
+<li><a class="reference internal" href="#what-the-answer-means">What the answer means</a></li>
+<li><a class="reference internal" href="#reading-the-file-in-python">Reading the file in Python</a></li>
+<li><a class="reference internal" href="#the-horatio-command">The <code class="docutils literal notranslate"><span class="pre">horatio</span></code> command</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=b66d4b0d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=ccdb6887"></script>
+    </body>
+</html>
